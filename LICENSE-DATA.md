@@ -21,8 +21,8 @@ Copyright (c) 2026 Gustavo Guimarães Zardo.
 
 ## Como atribuir
 
-> Gustavo Guimarães Zardo, *Grafo de conhecimento de Gênesis 1–50 (Vulgata Clementina)*, versão 1.0.0,
-> <A PREENCHER: DOI do Zenodo>, CC BY 4.0. Texto latino: *Biblia Sacra juxta Vulgatam Clementinam*, ed. Michael
+> Gustavo Guimarães Zardo, *Grafo de conhecimento de Gênesis 1–50 (Vulgata Clementina)*, Zenodo,
+> <https://doi.org/10.5281/zenodo.24563581>, CC BY 4.0. Texto latino: *Biblia Sacra juxta Vulgatam Clementinam*, ed. Michael
 > Tweedale, Clementine Text Project (domínio público).
 
 Indique se você modificou os dados.

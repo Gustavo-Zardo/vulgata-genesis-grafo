@@ -6,16 +6,21 @@ abstract: >-
   (ed. Michael Tweedale) por detectores determinísticos; cada relação traz o versículo, o trecho latino literal, as
   formas das duas pontas e a modalidade (narração, fala divina, ordem, fala de personagem).
 type: dataset
-version: 1.0.0
-# date-released: <A PREENCHER: data da release, AAAA-MM-DD>
+version: 1.0.1
+date-released: 2026-11-26
+doi: 10.5281/zenodo.24563581
 license: CC-BY-4.0
 authors:
   - given-names: "Gustavo"
     family-names: "Guimarães Zardo"
 repository-code: "https://github.com/Gustavo-Zardo/vulgata-genesis-grafo"
-# identifiers:
-#   - type: doi
-#     value: <A PREENCHER: DOI do Zenodo>
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24563581
+    description: "DOI do conceito (todas as versões; aponta para a mais recente)"
+  - type: doi
+    value: 10.5281/zenodo.24563582
+    description: "DOI da versão 1.0.0"
 keywords:
   - Vulgate
   - Genesis

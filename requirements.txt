@@ -1,0 +1,7 @@
+# Testado com Python 3.14. O pipeline (importado pela montagem do grafo e pela consulta) importa estes pacotes no
+# topo; a consulta por código não chama nenhum serviço (nem Ollama nem Neo4j).
+ollama>=0.6       # chamado só no modo com modelo de linguagem (Pipe/Ollama)
+neo4j>=5.20       # carga e consulta no Neo4j (codigo/tools/carregar_neo4j.py, consulta.grafo.GrafoNeo4j)
+pydantic>=2       # esquemas do pipeline e valves da Pipe
+# Opcional:
+# pypdf>=7.0      # ingestão: extrair o texto do PDF da edição (codigo/ingestao/extrair_biblia.py)

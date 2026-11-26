@@ -1,0 +1,147 @@
+{
+ "regra": "Só camada de consulta (respostas em português); NUNCA no grafo. Nós que não são pessoas nem lugares. O nome do nó e a citação latina continuam valendo; a glosa só traduz para a resposta.",
+ "gerado_por": "tools/gerar_glosas_pt.py",
+ "status": "revisadas pelo usuário (2026-11-14): 31 de nó + 3 por versículo, e «estrelas» (Stellae); «caverna dupla» (SpeluncaDuplex, lugar, exceção explícita, 2026-11-17)",
+ "sem_glosa": [],
+ "glosas": {
+  "Altare": {
+   "glosa": "altar",
+   "revisado": true
+  },
+  "AnimaVivens": {
+   "glosa": "seres vivos",
+   "revisado": true
+  },
+  "AnimaVivens@Gen1:24": {
+   "glosa": "seres vivos da terra",
+   "revisado": true
+  },
+  "AnimantiaTerrae": {
+   "glosa": "animais da terra",
+   "revisado": true
+  },
+  "Aquæ": {
+   "glosa": "águas",
+   "revisado": true
+  },
+  "Arida": {
+   "glosa": "terra seca",
+   "revisado": true
+  },
+  "BestiaeTerrae": {
+   "glosa": "animais selvagens da terra",
+   "revisado": true
+  },
+  "CeteGrandia": {
+   "glosa": "grandes animais marinhos",
+   "revisado": true
+  },
+  "CongregationesAquarum": {
+   "glosa": "ajuntamentos das águas",
+   "revisado": true
+  },
+  "Cælum": {
+   "glosa": "céu",
+   "revisado": true
+  },
+  "Diem": {
+   "glosa": "dia",
+   "revisado": true
+  },
+  "Firmamentum": {
+   "glosa": "firmamento",
+   "revisado": true
+  },
+  "Herba": {
+   "glosa": "erva",
+   "revisado": true,
+   "por_referencia": {
+    "Genesis 1:11": "erva verde"
+   }
+  },
+  "Homo": {
+   "glosa": "homem",
+   "revisado": true
+  },
+  "Jumenta": {
+   "glosa": "animais domésticos",
+   "revisado": true
+  },
+  "Lignum": {
+   "glosa": "árvore",
+   "revisado": true,
+   "por_referencia": {
+    "Genesis 2:9": "toda árvore",
+    "Genesis 1:11": "árvore frutífera"
+   }
+  },
+  "LignumScientiaeBoniEtMali": {
+   "glosa": "árvore do conhecimento do bem e do mal",
+   "revisado": true
+  },
+  "LignumVitae": {
+   "glosa": "árvore da vida",
+   "revisado": true
+  },
+  "Luminaria": {
+   "glosa": "luzeiros",
+   "revisado": true
+  },
+  "Lux": {
+   "glosa": "luz",
+   "revisado": true
+  },
+  "Maria": {
+   "glosa": "mares",
+   "revisado": true
+  },
+  "Mulier": {
+   "glosa": "mulher",
+   "revisado": true
+  },
+  "Noctem": {
+   "glosa": "noite",
+   "revisado": true
+  },
+  "Paradisus": {
+   "glosa": "paraíso",
+   "revisado": true
+  },
+  "ReptileAnimaeViventis": {
+   "glosa": "répteis de alma vivente",
+   "revisado": true
+  },
+  "ReptileTerrae": {
+   "glosa": "répteis da terra",
+   "revisado": true
+  },
+  "SpeluncaDuplex": {
+   "glosa": "caverna dupla",
+   "revisado": true
+  },
+  "Stellae": {
+   "glosa": "estrelas",
+   "revisado": true
+  },
+  "Tenebræ": {
+   "glosa": "trevas",
+   "revisado": true
+  },
+  "Terra": {
+   "glosa": "terra",
+   "revisado": true
+  },
+  "TunicaePelliceae": {
+   "glosa": "túnicas de pele",
+   "revisado": true
+  },
+  "Volatile": {
+   "glosa": "aves",
+   "revisado": true
+  },
+  "VolatiliaCaeli": {
+   "glosa": "aves do céu",
+   "revisado": true
+  }
+ }
+}

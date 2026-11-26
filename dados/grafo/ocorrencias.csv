@@ -1,0 +1,562 @@
+aresta_id,ocorrencia,origem,relacao,destino,referencia,evidencia,conta_como_fato,forma_origem,referencia_origem,fonte_origem,forma_destino,referencia_destino,fonte_destino
+A0001,1,Abel,FILIUS_DE,Adam,Genesis 4:2,Rursumque peperit fratrem ejus Abel,true,Abel,Genesis 4:2,evidencia_relacao,Adam,Genesis 4:1,atributo_detector
+A0002,1,Abel,FRATER_DE,Cain,Genesis 4:2,Rursumque peperit fratrem ejus Abel,true,Abel,Genesis 4:2,evidencia_relacao,Cain,Genesis 4:1,atributo_detector
+A0003,1,Abida,FILIUS_DE,Madian,Genesis 25:4,"ex Madian ortus est Epha, et Opher, et Henoch, et Abida",true,Abida,Genesis 25:4,evidencia_relacao,Madian,Genesis 25:4,evidencia_relacao
+A0004,1,Abimelech,REX_DE,Gerara,Genesis 20:2,Abimelech rex Geraræ,true,Abimelech,Genesis 20:2,evidencia_relacao,Geraræ,Genesis 20:2,evidencia_relacao
+A0005,1,Abimelech,REX_DE,Palaestini,Genesis 26:1,Abimelech regem Palæstinorum,true,Abimelech,Genesis 26:1,evidencia_relacao,Palæstinorum,Genesis 26:1,evidencia_relacao
+A0006,1,Abraham,GENUIT,Isaac,Genesis 25:19,Abraham genuit Isaac,true,Abraham,Genesis 25:19,evidencia_relacao,Isaac,Genesis 25:19,evidencia_relacao
+A0007,1,Abraham,HABITAVIT_IN,Gerara,Genesis 20:1,"Abraham in terram australem, habitavit inter Cades et Sur: et peregrinatus est in Geraris",true,Abraham,Genesis 20:1,evidencia_relacao,Geraris,Genesis 20:1,evidencia_relacao
+A0008,1,Abraham,NOMINAVIT,Isaac,Genesis 21:3,"Vocavitque Abraham nomen filii sui, quem genuit ei Sara, Isaac",true,Abraham,Genesis 21:3,evidencia_relacao,Isaac,Genesis 21:3,evidencia_relacao
+A0009,1,Abraham,SEPULTUS_IN,SpeluncaDuplex,Genesis 25:9,Et sepelierunt eum Isaac et Ismaël filii sui in spelunca duplici,true,Abrahæ,Genesis 25:7,atributo_detector,spelunca duplici,Genesis 25:9,evidencia_relacao
+A0009,2,Abraham,SEPULTUS_IN,SpeluncaDuplex,Genesis 49:31,Ibi sepelierunt eum,false,Abraham,Genesis 49:30,versiculo_anterior,spelunca duplici,Genesis 49:29,versiculo_anterior
+A0010,1,Abram,FILIUS_DE,Thare,Genesis 11:31,Thare Abram filium suum,true,Abram,Genesis 11:31,evidencia_relacao,Thare,Genesis 11:31,evidencia_relacao
+A0011,1,Abram,HABITAVIT_IN,ConvallisMambre,Genesis 13:18,"Abram, venit, et habitavit juxta convallem Mambre",true,Abram,Genesis 13:18,evidencia_relacao,convallem Mambre,Genesis 13:18,evidencia_relacao
+A0011,2,Abram,HABITAVIT_IN,ConvallisMambre,Genesis 14:13,"Abram Hebræo, qui habitabat in convalle Mambre",true,Abram,Genesis 14:13,evidencia_relacao,convalle Mambre,Genesis 14:13,evidencia_relacao
+A0012,1,Abram,HABITAVIT_IN,TerraChanaan,Genesis 13:12,Abram habitavit in terra Chanaan,true,Abram,Genesis 13:12,evidencia_relacao,terra Chanaan,Genesis 13:12,evidencia_relacao
+A0013,1,Abram,HAS_NAME,Abraham,Genesis 17:4-5,"Dixitque ei Deus: Ego sum, et pactum meum tecum, erisque pater multarum gentium. 5 Nec ultra vocabitur nomen tuum Abram, sed appellaberis Abraham",true,Abram,Genesis 17:4-5,evidencia_relacao,Abraham,Genesis 17:4-5,evidencia_relacao
+A0014,1,Abram,MIGRAVIT_AD,Ægyptus,Genesis 12:10,descenditque Abram in Ægyptum,true,Abram,Genesis 12:10,evidencia_relacao,Ægyptum,Genesis 12:10,evidencia_relacao
+A0015,1,Abram,MIGRAVIT_DE,Ægyptus,Genesis 13:1,Ascendit ergo Abram de Ægypto,true,Abram,Genesis 13:1,evidencia_relacao,Ægypto,Genesis 13:1,evidencia_relacao
+A0016,1,Abram,RENAMED,Abraham,Genesis 17:5,"vocabitur nomen tuum Abram, sed appellaberis Abraham",true,Abram,Genesis 17:5,evidencia_relacao,Abraham,Genesis 17:5,evidencia_relacao
+A0017,1,Acan,FILIUS_DE,Eser,Genesis 36:27,"filii Eser: Balaan, et Zavan, et Acan",true,Acan,Genesis 36:27,evidencia_relacao,Eser,Genesis 36:27,evidencia_relacao
+A0018,1,Ada@Gen36:2,FILIA_DE,Elon@Gen26:34,Genesis 36:2,Ada filiam Elon,true,Ada,Genesis 36:2,evidencia_relacao,Elon,Genesis 36:2,evidencia_relacao
+A0019,1,Ada@Gen36:2,PEPERIT,Eliphaz,Genesis 36:4,Peperit autem Ada Eliphaz,true,Ada,Genesis 36:4,evidencia_relacao,Eliphaz,Genesis 36:4,evidencia_relacao
+A0020,1,Ada@Gen36:2,UXOR_DE,Esau,Genesis 36:2,Esau accepit uxores de filiabus Chanaan: Ada,true,Ada,Genesis 36:2,evidencia_relacao,Esau,Genesis 36:2,evidencia_relacao
+A0021,1,Ada@Gen4:19,GENUIT,Jabel,Genesis 4:20,Genuitque Ada Jabel,true,Ada,Genesis 4:20,evidencia_relacao,Jabel,Genesis 4:20,evidencia_relacao
+A0022,1,Ada@Gen4:19,UXOR_DE,Lamech@Gen4:18,Genesis 4:19,"Qui accepit duas uxores, nomen uni Ada",true,Ada,Genesis 4:19,evidencia_relacao,Lamech,Genesis 4:18,versiculo_anterior
+A0023,1,Adad,FILIUS_DE,Badad,Genesis 36:35,Adad filius Badad,true,Adad,Genesis 36:35,evidencia_relacao,Badad,Genesis 36:35,evidencia_relacao
+A0024,1,Adad,REX_DE,Edom@Gen32:3,Genesis 36:35,"Hoc quoque mortuo, regnavit pro eo Adad",true,Adad,Genesis 36:35,evidencia_relacao,Edom,Genesis 36:31,atributo_detector
+A0025,1,Adam,GENUIT,Seth,Genesis 5:4,"Adam, postquam genuit Seth",true,Adam,Genesis 5:4,evidencia_relacao,Seth,Genesis 5:4,evidencia_relacao
+A0026,1,Adam,NAMED,Mulier,Genesis 3:20,"vocavit Adam nomen uxoris suæ, Heva",true,Adam,Genesis 3:20,evidencia_relacao,uxoris suæ,Genesis 3:20,evidencia_relacao
+A0027,1,Adam,NOMINAVIT,Seth,Genesis 5:3,"Adam centum triginta annis: et genuit ad imaginem et similitudinem suam, vocavitque nomen ejus Seth",true,Adam,Genesis 5:3,evidencia_relacao,Seth,Genesis 5:3,evidencia_relacao
+A0028,1,Adar,REX_DE,Edom@Gen32:3,Genesis 36:39,Isto quoque mortuo regnavit pro eo Adar,true,Adar,Genesis 36:39,evidencia_relacao,Edom,Genesis 36:31,atributo_detector
+A0029,1,Adbeel,FILIUS_DE,Ismael,Genesis 25:13,"Primogenitus Ismaëlis Nabaioth, deinde Cedar, et Adbeel",true,Adbeel,Genesis 25:13,evidencia_relacao,Ismaëlis,Genesis 25:13,evidencia_relacao
+A0030,1,Agar,ANCILLA_DE,Sara,Genesis 25:12,"Agar Ægyptia, famula Saræ",true,Agar,Genesis 25:12,evidencia_relacao,Saræ,Genesis 25:12,evidencia_relacao
+A0031,1,Agar,ANCILLA_DE,Sarai,Genesis 16:1,"Sarai, uxor Abram, non genuerat liberos: sed habens ancillam ægyptiam nomine Agar",true,Agar,Genesis 16:1,evidencia_relacao,Sarai,Genesis 16:1,evidencia_relacao
+A0032,1,Agar,PEPERIT,Ismael,Genesis 16:15,Peperitque Agar Abræ filium: qui vocavit nomen ejus Ismaël,true,Agar,Genesis 16:15,evidencia_relacao,Ismaël,Genesis 16:15,evidencia_relacao
+A0033,1,Agar,UXOR_DE,Abram,Genesis 16:3,Agar ægyptiam ancillam suam post annos decem quam habitare cœperant in terra Chanaan: et dedit eam viro suo uxorem,true,Agar,Genesis 16:3,evidencia_relacao,Abram,Genesis 16:1,versiculo_anterior
+A0034,1,Ahod,FILIUS_DE,Simeon,Genesis 46:10,Filii Simeon: Jamuel et Jamin et Ahod,true,Ahod,Genesis 46:10,evidencia_relacao,Simeon,Genesis 46:10,evidencia_relacao
+A0035,1,Aja,FILIUS_DE,Sebeon,Genesis 36:24,filii Sebeon: Aja,true,Aja,Genesis 36:24,evidencia_relacao,Sebeon,Genesis 36:24,evidencia_relacao
+A0036,1,Alvan,FILIUS_DE,Sobal,Genesis 36:23,filii Sobal: Alvan,true,Alvan,Genesis 36:23,evidencia_relacao,Sobal,Genesis 36:23,evidencia_relacao
+A0037,1,Amalech,FILIUS_DE,Eliphaz,Genesis 36:12,Erat autem Thamna concubina Eliphaz filii Esau: quæ peperit ei Amalech,true,Amalech,Genesis 36:12,evidencia_relacao,Eliphaz,Genesis 36:12,evidencia_relacao
+A0038,1,Ammon,FILIUS_DE,Lot,Genesis 19:38,"Minor quoque peperit filium, et vocavit nomen ejus Ammon",true,Ammon,Genesis 19:38,evidencia_relacao,Lot,Genesis 19:36,atributo_detector
+A0039,1,Ammon,PATER_GENTIS,Ammonitae,Genesis 19:38,"Ammon, id est, Filius populi mei: ipse est pater Ammonitarum",true,Ammon,Genesis 19:38,evidencia_relacao,Ammonitarum,Genesis 19:38,evidencia_relacao
+A0040,1,Amraphel,REX_DE,Sennaar,Genesis 14:1,Amraphel rex Senaar,true,Amraphel,Genesis 14:1,evidencia_relacao,Senaar,Genesis 14:1,evidencia_relacao
+A0040,2,Amraphel,REX_DE,Sennaar,Genesis 14:9,Amraphel regem Sennaar,true,Amraphel,Genesis 14:9,evidencia_relacao,Sennaar,Genesis 14:9,evidencia_relacao
+A0041,1,Ana,FILIUS_DE,Sebeon,Genesis 36:24,filii Sebeon: Aja et Ana,true,Ana,Genesis 36:24,evidencia_relacao,Sebeon,Genesis 36:24,evidencia_relacao
+A0042,1,Ana@Gen36:20,FILIUS_DE,Seir@Gen36:20,Genesis 36:20,"Isti sunt filii Seir Horræi, habitatores terræ: Lotan, et Sobal, et Sebeon, et Ana",true,Ana,Genesis 36:20,evidencia_relacao,Seir,Genesis 36:20,evidencia_relacao
+A0043,1,Aquæ,PRODUCES,AnimaVivens,Genesis 1:21,"omnem animam viventem atque motabilem, quam produxerant aquæ",true,aquæ,Genesis 1:21,evidencia_relacao,animam viventem,Genesis 1:21,evidencia_relacao
+A0044,1,Aram,FILIUS_DE,Sem,Genesis 10:22,"Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram",true,Aram,Genesis 10:22,evidencia_relacao,Sem,Genesis 10:22,evidencia_relacao
+A0045,1,Aram@Gen36:28,FILIUS_DE,Disan,Genesis 36:28,Habuit autem filios Disan: Hus et Aram,true,Aram,Genesis 36:28,evidencia_relacao,Disan,Genesis 36:28,evidencia_relacao
+A0046,1,Aran,GENUIT,Lot,Genesis 11:27,Aran genuit Lot,true,Aran,Genesis 11:27,evidencia_relacao,Lot,Genesis 11:27,evidencia_relacao
+A0047,1,Aran,MORTUUS_IN,UrChaldaeorum,Genesis 11:28,"Mortuusque est Aran ante Thare patrem suum, in terra nativitatis suæ, in Ur Chaldæorum",true,Aran,Genesis 11:28,evidencia_relacao,Ur Chaldæorum,Genesis 11:28,evidencia_relacao
+A0048,1,Aran,PATER_DE,Jescha,Genesis 11:29,"Aran, patris Melchæ, et patris Jeschæ",true,Aran,Genesis 11:29,evidencia_relacao,Jeschæ,Genesis 11:29,evidencia_relacao
+A0049,1,Aran,PATER_DE,Melcha,Genesis 11:29,"Aran, patris Melchæ",true,Aran,Genesis 11:29,evidencia_relacao,Melchæ,Genesis 11:29,evidencia_relacao
+A0050,1,Ared,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel et Gera et Naaman et Echi et Ros et Mophim et Ophim et Ared,true,Ared,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0051,1,Areli,FILIUS_DE,Gad,Genesis 46:16,Filii Gad: Sephion et Haggi et Suni et Esebon et Heri et Arodi et Areli,true,Areli,Genesis 46:16,evidencia_relacao,Gad,Genesis 46:16,evidencia_relacao
+A0052,1,Arida,HAS_NAME,Terra,Genesis 1:10,vocavit Deus aridam Terram,true,aridam,Genesis 1:10,evidencia_relacao,Terram,Genesis 1:10,evidencia_relacao
+A0053,1,Arioch,REX_DE,Pontus,Genesis 14:1,Arioch rex Ponti,true,Arioch,Genesis 14:1,evidencia_relacao,Ponti,Genesis 14:1,evidencia_relacao
+A0053,2,Arioch,REX_DE,Pontus,Genesis 14:9,Arioch regem Ponti,true,Arioch,Genesis 14:9,evidencia_relacao,Ponti,Genesis 14:9,evidencia_relacao
+A0054,1,Arodi,FILIUS_DE,Gad,Genesis 46:16,Filii Gad: Sephion et Haggi et Suni et Esebon et Heri et Arodi,true,Arodi,Genesis 46:16,evidencia_relacao,Gad,Genesis 46:16,evidencia_relacao
+A0055,1,Arphaxad,FILIUS_DE,Sem,Genesis 10:22,"Filii Sem: Ælam, et Assur, et Arphaxad",true,Arphaxad,Genesis 10:22,evidencia_relacao,Sem,Genesis 10:22,evidencia_relacao
+A0056,1,Arphaxad,GENUIT,Sale,Genesis 10:24,Arphaxad genuit Sale,true,Arphaxad,Genesis 10:24,evidencia_relacao,Sale,Genesis 10:24,evidencia_relacao
+A0056,2,Arphaxad,GENUIT,Sale,Genesis 11:12,"Arphaxad vixit triginta quinque annis, et genuit Sale",true,Arphaxad,Genesis 11:12,evidencia_relacao,Sale,Genesis 11:12,evidencia_relacao
+A0057,1,Asbel,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel,true,Asbel,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0058,1,Ascenez,FILIUS_DE,Gomer,Genesis 10:3,Porro filii Gomer: Ascenez,true,Ascenez,Genesis 10:3,evidencia_relacao,Gomer,Genesis 10:3,evidencia_relacao
+A0059,1,Aseneth,FILIA_DE,Putiphare,Genesis 41:50,Aseneth filia Putiphare,true,Aseneth,Genesis 41:50,evidencia_relacao,Putiphare,Genesis 41:50,evidencia_relacao
+A0059,2,Aseneth,FILIA_DE,Putiphare,Genesis 46:20,Aseneth filia Putiphare,true,Aseneth,Genesis 46:20,evidencia_relacao,Putiphare,Genesis 46:20,evidencia_relacao
+A0060,1,Aseneth,UXOR_DE,Joseph,Genesis 41:45,Deditque illi uxorem Aseneth,true,Aseneth,Genesis 41:45,evidencia_relacao,Joseph,Genesis 41:45,versiculo
+A0061,1,Aser,FILIUS_DE,Jacob,Genesis 35:26,Filii Zelphæ ancillæ Liæ: Gad et Aser: hi sunt filii Jacob,true,Aser,Genesis 35:26,evidencia_relacao,Jacob,Genesis 35:26,evidencia_relacao
+A0062,1,Aser,FILIUS_DE,Zelpha,Genesis 35:26,Filii Zelphæ ancillæ Liæ: Gad et Aser,true,Aser,Genesis 35:26,evidencia_relacao,Zelphæ,Genesis 35:26,evidencia_relacao
+A0063,1,Assur,FILIUS_DE,Sem,Genesis 10:22,"Filii Sem: Ælam, et Assur",true,Assur,Genesis 10:22,evidencia_relacao,Sem,Genesis 10:22,evidencia_relacao
+A0064,1,Assurim,FILIUS_DE,Dadan@Gen25:3,Genesis 25:3,Filii Dadan fuerunt Assurim,true,Assurim,Genesis 25:3,evidencia_relacao,Dadan,Genesis 25:3,evidencia_relacao
+A0065,1,Azau,FILIUS_DE,Nachor@Gen11:26,Genesis 22:22,"Cased, et Azau",true,Azau,Genesis 22:22,evidencia_relacao,Nachor,Genesis 22:20,atributo_detector
+A0066,1,Bala,ANCILLA_DE,Rachel,Genesis 29:29,cui pater servam Balam,true,Balam,Genesis 29:29,evidencia_relacao,Rachel,Genesis 29:28,atributo_detector
+A0066,2,Bala,ANCILLA_DE,Rachel,Genesis 35:25,Balæ ancillæ Rachelis,true,Balæ,Genesis 35:25,evidencia_relacao,Rachelis,Genesis 35:25,evidencia_relacao
+A0067,1,Bala,CONCUBINA_DE,Jacob,Genesis 35:22,Bala concubina patris sui: quod illum minime latuit. Erant autem filii Jacob,true,Bala,Genesis 35:22,evidencia_relacao,Jacob,Genesis 35:22,evidencia_relacao
+A0068,1,Bala,PEPERIT,Dan,Genesis 30:5,"ingresso ad se viro, concepit, et peperit",true,Balam,Genesis 30:4,atributo_detector,Dan,Genesis 30:6,atributo_detector
+A0069,1,Bala,PEPERIT,Nephthali,Genesis 30:7,"Rursumque Bala concipiens, peperit",true,Bala,Genesis 30:7,evidencia_relacao,Nephthali,Genesis 30:8,atributo_detector
+A0070,1,Bala,UXOR_DE,Jacob,Genesis 30:4,Deditque illi Balam in conjugium,true,Balam,Genesis 30:4,evidencia_relacao,Jacob,Genesis 30:2,atributo_detector
+A0070,2,Bala,UXOR_DE,Jacob,Genesis 37:2,Balæ et Zelphæ uxorum patris sui,true,Balæ,Genesis 37:2,evidencia_relacao,Jacob,Genesis 37:1,atributo_detector
+A0071,1,Balaan,FILIUS_DE,Eser,Genesis 36:27,filii Eser: Balaan,true,Balaan,Genesis 36:27,evidencia_relacao,Eser,Genesis 36:27,evidencia_relacao
+A0072,1,Balanan,FILIUS_DE,Achobor,Genesis 36:38,Balanan filius Achobor,true,Balanan,Genesis 36:38,evidencia_relacao,Achobor,Genesis 36:38,evidencia_relacao
+A0073,1,Balanan,REX_DE,Edom@Gen32:3,Genesis 36:38,"Cumque et hic obiisset, successit in regnum Balanan",true,Balanan,Genesis 36:38,evidencia_relacao,Edom,Genesis 36:31,atributo_detector
+A0074,1,Bara,REX_DE,Sodoma,Genesis 14:2,Bara regem Sodomorum,true,Bara,Genesis 14:2,evidencia_relacao,Sodomorum,Genesis 14:2,evidencia_relacao
+A0075,1,Basemath,FILIA_DE,Elon@Gen26:34,Genesis 26:34,Basemath filiam Elon,true,Basemath,Genesis 26:34,evidencia_relacao,Elon,Genesis 26:34,evidencia_relacao
+A0076,1,Basemath,FILIA_DE,Ismael,Genesis 36:3,Basemath quoque filiam Ismaël,true,Basemath,Genesis 36:3,evidencia_relacao,Ismaël,Genesis 36:3,evidencia_relacao
+A0077,1,Basemath,GENUIT,Rahuel,Genesis 36:4,Basemath genuit Rahuel,true,Basemath,Genesis 36:4,evidencia_relacao,Rahuel,Genesis 36:4,evidencia_relacao
+A0078,1,Basemath,SOROR_DE,Nabaioth,Genesis 36:3,Basemath quoque filiam Ismaël sororem Nabaioth,true,Basemath,Genesis 36:3,evidencia_relacao,Nabaioth,Genesis 36:3,evidencia_relacao
+A0079,1,Basemath,UXOR_DE,Esau,Genesis 26:34,"Esau vero quadragenarius duxit uxores, Judith filiam Beeri Hethæi, et Basemath",true,Basemath,Genesis 26:34,evidencia_relacao,Esau,Genesis 26:34,evidencia_relacao
+A0080,1,Bathuel,FILIUS_DE,Melcha,Genesis 24:15,"Bathuel, filii Melchæ",true,Bathuel,Genesis 24:15,evidencia_relacao,Melchæ,Genesis 24:15,evidencia_relacao
+A0081,1,Bathuel,FILIUS_DE,Nachor@Gen11:26,Genesis 22:23,"Bathuel, de quo nata est Rebecca: octo istos genuit Melcha, Nachor",true,Bathuel,Genesis 22:23,evidencia_relacao,Nachor,Genesis 22:23,evidencia_relacao
+A0082,1,Bechor,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor,true,Bechor,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0083,1,Bela@Gen36:32,FILIUS_DE,Beor,Genesis 36:32,Bela filius Beor,true,Bela,Genesis 36:32,evidencia_relacao,Beor,Genesis 36:32,evidencia_relacao
+A0084,1,Bela@Gen36:32,REX_DE,Edom@Gen32:3,Genesis 36:31-32,"Reges autem qui regnaverunt in terra Edom antequam haberent regem filii Israël, fuerunt hi: 32 Bela",true,Bela,Genesis 36:31-32,evidencia_relacao,Edom,Genesis 36:31-32,evidencia_relacao
+A0085,1,Bela@Gen46:21,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela,true,Bela,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0086,1,Benjamin,FILIUS_DE,Jacob,Genesis 35:24,Filii Rachel: Joseph et Benjamin,true,Benjamin,Genesis 35:24,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0086,2,Benjamin,FILIUS_DE,Jacob,Genesis 46:19,Filii Rachel uxoris Jacob: Joseph et Benjamin,true,Benjamin,Genesis 46:19,evidencia_relacao,Jacob,Genesis 46:19,evidencia_relacao
+A0087,1,Benjamin,FILIUS_DE,Rachel,Genesis 35:24,Filii Rachel: Joseph et Benjamin,true,Benjamin,Genesis 35:24,evidencia_relacao,Rachel,Genesis 35:24,evidencia_relacao
+A0087,2,Benjamin,FILIUS_DE,Rachel,Genesis 46:19,Filii Rachel uxoris Jacob: Joseph et Benjamin,true,Benjamin,Genesis 46:19,evidencia_relacao,Rachel,Genesis 46:19,evidencia_relacao
+A0088,1,Beria,FILIUS_DE,Aser,Genesis 46:17,Filii Aser: Jamne et Jesua et Jessui et Beria,true,Beria,Genesis 46:17,evidencia_relacao,Aser,Genesis 46:17,evidencia_relacao
+A0089,1,Bersa,REX_DE,Gomorrha,Genesis 14:2,Bersa regem Gomorrhæ,true,Bersa,Genesis 14:2,evidencia_relacao,Gomorrhæ,Genesis 14:2,evidencia_relacao
+A0090,1,Buz,FILIUS_DE,Nachor@Gen11:26,Genesis 22:21,"Hus primogenitum, et Buz",true,Buz,Genesis 22:21,evidencia_relacao,Nachor,Genesis 22:20,atributo_detector
+A0091,1,Buz,FRATER_DE,Hus@Gen22:21,Genesis 22:21,"Hus primogenitum, et Buz fratrem ejus",true,Buz,Genesis 22:21,evidencia_relacao,Hus,Genesis 22:21,evidencia_relacao
+A0092,1,Caath,FILIUS_DE,Levi,Genesis 46:11,Filii Levi: Gerson et Caath,true,Caath,Genesis 46:11,evidencia_relacao,Levi,Genesis 46:11,evidencia_relacao
+A0093,1,Cain,FILIUS_DE,Adam,Genesis 4:1,"Adam vero cognovit uxorem suam Hevam, quæ concepit et peperit Cain",true,Cain,Genesis 4:1,evidencia_relacao,Adam,Genesis 4:1,evidencia_relacao
+A0094,1,Cainan,GENUIT,Malaleel,Genesis 5:12,"Cainan septuaginta annis, et genuit Malaleel",true,Cainan,Genesis 5:12,evidencia_relacao,Malaleel,Genesis 5:12,evidencia_relacao
+A0095,1,Camuel,FILIUS_DE,Nachor@Gen11:26,Genesis 22:21,"Hus primogenitum, et Buz fratrem ejus, et Camuel",true,Camuel,Genesis 22:21,evidencia_relacao,Nachor,Genesis 22:20,atributo_detector
+A0096,1,Camuel,PATER_GENTIS,Syri,Genesis 22:21,Camuel patrem Syrorum,true,Camuel,Genesis 22:21,evidencia_relacao,Syrorum,Genesis 22:21,evidencia_relacao
+A0097,1,Cased,FILIUS_DE,Nachor@Gen11:26,Genesis 22:22,Cased,true,Cased,Genesis 22:22,evidencia_relacao,Nachor,Genesis 22:20,atributo_detector
+A0098,1,Cedar,FILIUS_DE,Ismael,Genesis 25:13,"Primogenitus Ismaëlis Nabaioth, deinde Cedar",true,Cedar,Genesis 25:13,evidencia_relacao,Ismaëlis,Genesis 25:13,evidencia_relacao
+A0099,1,Cedma,FILIUS_DE,Ismael,Genesis 25:15,"Hadar, et Thema, et Jethur, et Naphis, et Cedma",true,Cedma,Genesis 25:15,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0100,1,Cenez,FILIUS_DE,Eliphaz,Genesis 36:11,"Fueruntque Eliphaz filii: Theman, Omar, Sepho, et Gatham, et Cenez",true,Cenez,Genesis 36:11,evidencia_relacao,Eliphaz,Genesis 36:11,evidencia_relacao
+A0101,1,Cetthim,FILIUS_DE,Javan,Genesis 10:4,"Filii autem Javan: Elisa et Tharsis, Cetthim",true,Cetthim,Genesis 10:4,evidencia_relacao,Javan,Genesis 10:4,evidencia_relacao
+A0102,1,Cetura,PEPERIT,Jecsan,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc, et Sue",true,Ceturam,Genesis 25:1,atributo_detector,Jecsan,Genesis 25:2,evidencia_relacao
+A0103,1,Cetura,PEPERIT,Jesboc,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc, et Sue",true,Ceturam,Genesis 25:1,atributo_detector,Jesboc,Genesis 25:2,evidencia_relacao
+A0104,1,Cetura,PEPERIT,Madan,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc, et Sue",true,Ceturam,Genesis 25:1,atributo_detector,Madan,Genesis 25:2,evidencia_relacao
+A0105,1,Cetura,PEPERIT,Madian,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc, et Sue",true,Ceturam,Genesis 25:1,atributo_detector,Madian,Genesis 25:2,evidencia_relacao
+A0106,1,Cetura,PEPERIT,Sue,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc, et Sue",true,Ceturam,Genesis 25:1,atributo_detector,Sue,Genesis 25:2,evidencia_relacao
+A0107,1,Cetura,PEPERIT,Zamran,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc, et Sue",true,Ceturam,Genesis 25:1,atributo_detector,Zamran,Genesis 25:2,evidencia_relacao
+A0108,1,Cetura,UXOR_DE,Abraham,Genesis 25:1,Abraham vero aliam duxit uxorem nomine Ceturam,true,Ceturam,Genesis 25:1,evidencia_relacao,Abraham,Genesis 25:1,evidencia_relacao
+A0109,1,Cham,FILIUS_DE,Noe,Genesis 9:18,"filii Noë, qui egressi sunt de arca, Sem, Cham",true,Cham,Genesis 9:18,evidencia_relacao,Noë,Genesis 9:18,evidencia_relacao
+A0110,1,Cham,PATER_DE,Chanaan,Genesis 9:18,Cham ipse est pater Chanaan,true,Cham,Genesis 9:18,evidencia_relacao,Chanaan,Genesis 9:18,evidencia_relacao
+A0111,1,Chanaan,FILIUS_DE,Cham,Genesis 10:6,"Filii autem Cham: Chus, et Mesraim, et Phuth, et Chanaan",true,Chanaan,Genesis 10:6,evidencia_relacao,Cham,Genesis 10:6,evidencia_relacao
+A0112,1,Chanaan,GENUIT,Sidon,Genesis 10:15,Chanaan autem genuit Sidonem,true,Chanaan,Genesis 10:15,evidencia_relacao,Sidonem,Genesis 10:15,evidencia_relacao
+A0113,1,Chanaan,PATER_GENTIS,Amathæi,Genesis 10:18,"Aradium, Samaræum, et Amathæum",true,Chanaan,Genesis 10:15,atributo_detector,Amathæum,Genesis 10:18,evidencia_relacao
+A0114,1,Chanaan,PATER_GENTIS,Amorrhæi,Genesis 10:16,"Jebusæum, et Amorrhæum",true,Chanaan,Genesis 10:15,atributo_detector,Amorrhæum,Genesis 10:16,evidencia_relacao
+A0115,1,Chanaan,PATER_GENTIS,Aracæi,Genesis 10:17,"Hevæum, et Aracæum",true,Chanaan,Genesis 10:15,atributo_detector,Aracæum,Genesis 10:17,evidencia_relacao
+A0116,1,Chanaan,PATER_GENTIS,Aradii,Genesis 10:18,Aradium,true,Chanaan,Genesis 10:15,atributo_detector,Aradium,Genesis 10:18,evidencia_relacao
+A0117,1,Chanaan,PATER_GENTIS,Gergesæi,Genesis 10:16,"Jebusæum, et Amorrhæum, Gergesæum",true,Chanaan,Genesis 10:15,atributo_detector,Gergesæum,Genesis 10:16,evidencia_relacao
+A0118,1,Chanaan,PATER_GENTIS,Hethæi,Genesis 10:15,Chanaan autem genuit Sidonem primogenitum suum. Hethæum,true,Chanaan,Genesis 10:15,evidencia_relacao,Hethæum,Genesis 10:15,evidencia_relacao
+A0119,1,Chanaan,PATER_GENTIS,Hevæi,Genesis 10:17,Hevæum,true,Chanaan,Genesis 10:15,atributo_detector,Hevæum,Genesis 10:17,evidencia_relacao
+A0120,1,Chanaan,PATER_GENTIS,Jebusæi,Genesis 10:16,Jebusæum,true,Chanaan,Genesis 10:15,atributo_detector,Jebusæum,Genesis 10:16,evidencia_relacao
+A0121,1,Chanaan,PATER_GENTIS,Samaræi,Genesis 10:18,"Aradium, Samaræum",true,Chanaan,Genesis 10:15,atributo_detector,Samaræum,Genesis 10:18,evidencia_relacao
+A0122,1,Chanaan,PATER_GENTIS,Sinæi,Genesis 10:17,"Hevæum, et Aracæum: Sinæum",true,Chanaan,Genesis 10:15,atributo_detector,Sinæum,Genesis 10:17,evidencia_relacao
+A0123,1,Charan,FILIUS_DE,Dison,Genesis 36:26,"filii Dison: Hamdan, et Eseban, et Jethram, et Charan",true,Charan,Genesis 36:26,evidencia_relacao,Dison,Genesis 36:26,evidencia_relacao
+A0124,1,Charmi,FILIUS_DE,Ruben,Genesis 46:9,Filii Ruben: Henoch et Phallu et Hesron et Charmi,true,Charmi,Genesis 46:9,evidencia_relacao,Ruben,Genesis 46:9,evidencia_relacao
+A0125,1,Chodorlahomor,REX_DE,Elamitae,Genesis 14:1,Chodorlahomor rex Elamitarum,true,Chodorlahomor,Genesis 14:1,evidencia_relacao,Elamitarum,Genesis 14:1,evidencia_relacao
+A0125,2,Chodorlahomor,REX_DE,Elamitae,Genesis 14:9,Chodorlahomor regem Elamitarum,true,Chodorlahomor,Genesis 14:9,evidencia_relacao,Elamitarum,Genesis 14:9,evidencia_relacao
+A0126,1,Chus,FILIUS_DE,Cham,Genesis 10:6,Filii autem Cham: Chus,true,Chus,Genesis 10:6,evidencia_relacao,Cham,Genesis 10:6,evidencia_relacao
+A0127,1,Chus,GENUIT,Nemrod,Genesis 10:8,Chus genuit Nemrod,true,Chus,Genesis 10:8,evidencia_relacao,Nemrod,Genesis 10:8,evidencia_relacao
+A0128,1,CongregationesAquarum,HAS_NAME,Maria,Genesis 1:10,"vocavit Deus aridam Terram, congregationesque aquarum appellavit Maria",true,congregationesque aquarum,Genesis 1:10,evidencia_relacao,Maria,Genesis 1:10,evidencia_relacao
+A0129,1,Dadan@Gen10:7,FILIUS_DE,Regma,Genesis 10:7,Filii Regma: Saba et Dadan,true,Dadan,Genesis 10:7,evidencia_relacao,Regma,Genesis 10:7,evidencia_relacao
+A0130,1,Dan,FILIUS_DE,Bala,Genesis 35:25,Filii Balæ ancillæ Rachelis: Dan,true,Dan,Genesis 35:25,evidencia_relacao,Balæ,Genesis 35:25,evidencia_relacao
+A0131,1,Dan,FILIUS_DE,Jacob,Genesis 35:25,Filii Balæ ancillæ Rachelis: Dan,true,Dan,Genesis 35:25,evidencia_relacao,Jacob,Genesis 35:26,atributo_detector
+A0132,1,Debora,SEPULTUS_IN,Bethel,Genesis 35:8,"mortua est Debora nutrix Rebeccæ, et sepulta est ad radices Bethel",true,Debora,Genesis 35:8,evidencia_relacao,Bethel,Genesis 35:8,evidencia_relacao
+A0133,1,Deus,CAUSES_APPEARANCE_OF,Arida,Genesis 1:9,"Dixit vero Deus: Congregentur aquæ, quæ sub cælo sunt, in locum unum: et appareat arida",true,Deus,Genesis 1:9,evidencia_relacao,arida,Genesis 1:9,evidencia_relacao
+A0134,1,Deus,COMMANDS_EXISTENCE_OF,AnimaVivens@Gen1:24,Genesis 1:24,Dixit quoque Deus: Producat terra animam viventem,true,Deus,Genesis 1:24,evidencia_relacao,animam viventem,Genesis 1:24,evidencia_relacao
+A0135,1,Deus,COMMANDS_EXISTENCE_OF,BestiaeTerrae,Genesis 1:24,"Dixit quoque Deus: Producat terra animam viventem in genere suo, jumenta, et reptilia, et bestias terræ",true,Deus,Genesis 1:24,evidencia_relacao,bestias terræ,Genesis 1:24,evidencia_relacao
+A0136,1,Deus,COMMANDS_EXISTENCE_OF,Firmamentum,Genesis 1:6,Dixit quoque Deus: Fiat firmamentum,true,Deus,Genesis 1:6,evidencia_relacao,firmamentum,Genesis 1:6,evidencia_relacao
+A0137,1,Deus,COMMANDS_EXISTENCE_OF,Herba,Genesis 1:11,Et ait: Germinet terra herbam virentem,true,Deus,Genesis 1:10,versiculo_anterior,herbam,Genesis 1:11,evidencia_relacao
+A0138,1,Deus,COMMANDS_EXISTENCE_OF,Homo,Genesis 1:26,et ait: Faciamus hominem,true,Deus,Genesis 1:25,versiculo_anterior,hominem,Genesis 1:26,evidencia_relacao
+A0139,1,Deus,COMMANDS_EXISTENCE_OF,Jumenta,Genesis 1:24,"Dixit quoque Deus: Producat terra animam viventem in genere suo, jumenta",true,Deus,Genesis 1:24,evidencia_relacao,jumenta,Genesis 1:24,evidencia_relacao
+A0140,1,Deus,COMMANDS_EXISTENCE_OF,Lignum,Genesis 1:11,"Et ait: Germinet terra herbam virentem, et facientem semen, et lignum pomiferum",true,Deus,Genesis 1:10,versiculo_anterior,lignum,Genesis 1:11,evidencia_relacao
+A0141,1,Deus,COMMANDS_EXISTENCE_OF,Luminaria,Genesis 1:14,Dixit autem Deus: Fiant luminaria,true,Deus,Genesis 1:14,evidencia_relacao,luminaria,Genesis 1:14,evidencia_relacao
+A0142,1,Deus,COMMANDS_EXISTENCE_OF,Lux,Genesis 1:3,Dixitque Deus: Fiat lux,true,Deus,Genesis 1:3,evidencia_relacao,lux,Genesis 1:3,evidencia_relacao
+A0143,1,Deus,COMMANDS_EXISTENCE_OF,ReptileAnimaeViventis,Genesis 1:20,Dixit etiam Deus: Producant aquæ reptile animæ viventis,true,Deus,Genesis 1:20,evidencia_relacao,reptile animæ viventis,Genesis 1:20,evidencia_relacao
+A0144,1,Deus,COMMANDS_EXISTENCE_OF,ReptileTerrae,Genesis 1:24,"Dixit quoque Deus: Producat terra animam viventem in genere suo, jumenta, et reptilia",true,Deus,Genesis 1:24,evidencia_relacao,reptilia,Genesis 1:24,evidencia_relacao
+A0145,1,Deus,COMMANDS_EXISTENCE_OF,Volatile,Genesis 1:20,"Dixit etiam Deus: Producant aquæ reptile animæ viventis, et volatile",true,Deus,Genesis 1:20,evidencia_relacao,volatile,Genesis 1:20,evidencia_relacao
+A0146,1,Deus,CREATED,AnimaVivens,Genesis 1:21,"Creavitque Deus cete grandia, et omnem animam viventem atque motabilem",true,Deus,Genesis 1:21,evidencia_relacao,animam viventem,Genesis 1:21,evidencia_relacao
+A0147,1,Deus,CREATED,AnimantiaTerrae,Genesis 2:19,Formatis igitur Dominus Deus de humo cunctis animantibus terræ,true,Dominus Deus,Genesis 2:19,evidencia_relacao,animantibus terræ,Genesis 2:19,evidencia_relacao
+A0148,1,Deus,CREATED,BestiaeTerrae,Genesis 1:25,fecit Deus bestias terræ,true,Deus,Genesis 1:25,evidencia_relacao,bestias terræ,Genesis 1:25,evidencia_relacao
+A0149,1,Deus,CREATED,CeteGrandia,Genesis 1:21,Creavitque Deus cete grandia,true,Deus,Genesis 1:21,evidencia_relacao,cete grandia,Genesis 1:21,evidencia_relacao
+A0150,1,Deus,CREATED,Cælum,Genesis 1:1,creavit Deus cælum et terram,true,Deus,Genesis 1:1,evidencia_relacao,cælum,Genesis 1:1,evidencia_relacao
+A0150,2,Deus,CREATED,Cælum,Genesis 2:4,fecit Dominus Deus cælum et terram,true,Dominus Deus,Genesis 2:4,evidencia_relacao,cælum,Genesis 2:4,evidencia_relacao
+A0150,3,Deus,CREATED,Cælum,Genesis 14:19,"Deo excelso, qui creavit cælum",false,Deo excelso,Genesis 14:19,evidencia_relacao,cælum,Genesis 14:19,evidencia_relacao
+A0151,1,Deus,CREATED,Firmamentum,Genesis 1:7,fecit Deus firmamentum,true,Deus,Genesis 1:7,evidencia_relacao,firmamentum,Genesis 1:7,evidencia_relacao
+A0152,1,Deus,CREATED,Homo,Genesis 1:27,creavit Deus hominem,true,Deus,Genesis 1:27,evidencia_relacao,hominem,Genesis 1:27,evidencia_relacao
+A0152,2,Deus,CREATED,Homo,Genesis 2:7,Formavit igitur Dominus Deus hominem,true,Dominus Deus,Genesis 2:7,evidencia_relacao,hominem,Genesis 2:7,evidencia_relacao
+A0152,3,Deus,CREATED,Homo,Genesis 5:1,creavit Deus hominem,true,Deus,Genesis 5:1,evidencia_relacao,hominem,Genesis 5:1,evidencia_relacao
+A0153,1,Deus,CREATED,Jumenta,Genesis 1:25,"fecit Deus bestias terræ juxta species suas, et jumenta",true,Deus,Genesis 1:25,evidencia_relacao,jumenta,Genesis 1:25,evidencia_relacao
+A0154,1,Deus,CREATED,Lignum,Genesis 2:9,Produxitque Dominus Deus de humo omne lignum,true,Dominus Deus,Genesis 2:9,evidencia_relacao,lignum,Genesis 2:9,evidencia_relacao
+A0155,1,Deus,CREATED,LignumScientiaeBoniEtMali,Genesis 2:9,"Produxitque Dominus Deus de humo omne lignum pulchrum visu, et ad vescendum suave lignum etiam vitæ in medio paradisi, lignumque scientiæ boni et mali",true,Dominus Deus,Genesis 2:9,evidencia_relacao,lignumque scientiæ boni et mali,Genesis 2:9,evidencia_relacao
+A0156,1,Deus,CREATED,LignumVitae,Genesis 2:9,"Produxitque Dominus Deus de humo omne lignum pulchrum visu, et ad vescendum suave lignum etiam vitæ",true,Dominus Deus,Genesis 2:9,evidencia_relacao,lignum etiam vitæ,Genesis 2:9,evidencia_relacao
+A0157,1,Deus,CREATED,Luminaria,Genesis 1:16,Fecitque Deus duo luminaria magna,true,Deus,Genesis 1:16,evidencia_relacao,luminaria,Genesis 1:16,evidencia_relacao
+A0158,1,Deus,CREATED,Mulier,Genesis 2:22,"ædificavit Dominus Deus costam, quam tulerat de Adam, in mulierem",true,Dominus Deus,Genesis 2:22,evidencia_relacao,mulierem,Genesis 2:22,evidencia_relacao
+A0159,1,Deus,CREATED,Paradisus,Genesis 2:8,Plantaverat autem Dominus Deus paradisum,true,Dominus Deus,Genesis 2:8,evidencia_relacao,paradisum,Genesis 2:8,evidencia_relacao
+A0160,1,Deus,CREATED,ReptileTerrae,Genesis 1:25,"fecit Deus bestias terræ juxta species suas, et jumenta, et omne reptile terræ",true,Deus,Genesis 1:25,evidencia_relacao,reptile terræ,Genesis 1:25,evidencia_relacao
+A0161,1,Deus,CREATED,Stellae,Genesis 1:16,"Fecitque Deus duo luminaria magna: luminare majus, ut præesset diei: et luminare minus, ut præesset nocti: et stellas",true,Deus,Genesis 1:16,evidencia_relacao,stellas,Genesis 1:16,evidencia_relacao
+A0162,1,Deus,CREATED,Terra,Genesis 1:1,creavit Deus cælum et terram,true,Deus,Genesis 1:1,evidencia_relacao,terram,Genesis 1:1,evidencia_relacao
+A0162,2,Deus,CREATED,Terra,Genesis 2:4,fecit Dominus Deus cælum et terram,true,Dominus Deus,Genesis 2:4,evidencia_relacao,terram,Genesis 2:4,evidencia_relacao
+A0162,3,Deus,CREATED,Terra,Genesis 14:19,"Deo excelso, qui creavit cælum et terram",false,Deo excelso,Genesis 14:19,evidencia_relacao,terram,Genesis 14:19,evidencia_relacao
+A0163,1,Deus,CREATED,TunicaePelliceae,Genesis 3:21,Fecit quoque Dominus Deus Adæ et uxori ejus tunicas pelliceas,true,Dominus Deus,Genesis 3:21,evidencia_relacao,tunicas pelliceas,Genesis 3:21,evidencia_relacao
+A0164,1,Deus,CREATED,Volatile,Genesis 1:21,"Creavitque Deus cete grandia, et omnem animam viventem atque motabilem, quam produxerant aquæ in species suas, et omne volatile",true,Deus,Genesis 1:21,evidencia_relacao,volatile,Genesis 1:21,evidencia_relacao
+A0165,1,Deus,CREATED,VolatiliaCaeli,Genesis 2:19,"Formatis igitur Dominus Deus de humo cunctis animantibus terræ, et universis volatilibus cæli",true,Dominus Deus,Genesis 2:19,evidencia_relacao,volatilibus cæli,Genesis 2:19,evidencia_relacao
+A0166,1,Deus,NAMED,Abram,Genesis 17:4-5,"Dixitque ei Deus: Ego sum, et pactum meum tecum, erisque pater multarum gentium. 5 Nec ultra vocabitur nomen tuum Abram, sed appellaberis Abraham",true,Deus,Genesis 17:4-5,evidencia_relacao,Abram,Genesis 17:4-5,evidencia_relacao
+A0167,1,Deus,NAMED,Arida,Genesis 1:10,vocavit Deus aridam Terram,true,Deus,Genesis 1:10,evidencia_relacao,aridam,Genesis 1:10,evidencia_relacao
+A0168,1,Deus,NAMED,CongregationesAquarum,Genesis 1:10,"vocavit Deus aridam Terram, congregationesque aquarum appellavit Maria",true,Deus,Genesis 1:10,evidencia_relacao,congregationesque aquarum,Genesis 1:10,evidencia_relacao
+A0169,1,Deus,NAMED,Firmamentum,Genesis 1:8,"Vocavitque Deus firmamentum, Cælum",true,Deus,Genesis 1:8,evidencia_relacao,firmamentum,Genesis 1:8,evidencia_relacao
+A0170,1,Deus,NAMED,Lux,Genesis 1:5,"Appellavitque lucem Diem, et tenebras Noctem",true,Deus,Genesis 1:4,versiculo_anterior,lucem,Genesis 1:5,evidencia_relacao
+A0171,1,Deus,NAMED,Tenebræ,Genesis 1:5,"Appellavitque lucem Diem, et tenebras Noctem",true,Deus,Genesis 1:4,versiculo_anterior,tenebras,Genesis 1:5,evidencia_relacao
+A0172,1,Dina,FILIA_DE,Lia,Genesis 34:1,Dina filia Liæ,true,Dina,Genesis 34:1,evidencia_relacao,Liæ,Genesis 34:1,evidencia_relacao
+A0173,1,Disan,FILIUS_DE,Seir@Gen36:20,Genesis 36:20-21,"Isti sunt filii Seir Horræi, habitatores terræ: Lotan, et Sobal, et Sebeon, et Ana, 21 et Dison, et Eser, et Disan",true,Disan,Genesis 36:20-21,evidencia_relacao,Seir,Genesis 36:20-21,evidencia_relacao
+A0174,1,Dison,FILIUS_DE,Seir@Gen36:20,Genesis 36:20-21,"Isti sunt filii Seir Horræi, habitatores terræ: Lotan, et Sobal, et Sebeon, et Ana, 21 et Dison",true,Dison,Genesis 36:20-21,evidencia_relacao,Seir,Genesis 36:20-21,evidencia_relacao
+A0175,1,Dison@Gen36:25,FILIUS_DE,Ana,Genesis 36:25,habuitque filium Dison,true,Dison,Genesis 36:25,evidencia_relacao,Ana,Genesis 36:24,versiculo_anterior
+A0176,1,Dodanim,FILIUS_DE,Javan,Genesis 10:4,"Filii autem Javan: Elisa et Tharsis, Cetthim et Dodanim",true,Dodanim,Genesis 10:4,evidencia_relacao,Javan,Genesis 10:4,evidencia_relacao
+A0177,1,Duma,FILIUS_DE,Ismael,Genesis 25:14,"Masma quoque, et Duma",true,Duma,Genesis 25:14,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0178,1,Ebal,FILIUS_DE,Sobal,Genesis 36:23,filii Sobal: Alvan et Manahat et Ebal,true,Ebal,Genesis 36:23,evidencia_relacao,Sobal,Genesis 36:23,evidencia_relacao
+A0179,1,Echi,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel et Gera et Naaman et Echi,true,Echi,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0180,1,Eldaa,FILIUS_DE,Madian,Genesis 25:4,"ex Madian ortus est Epha, et Opher, et Henoch, et Abida, et Eldaa",true,Eldaa,Genesis 25:4,evidencia_relacao,Madian,Genesis 25:4,evidencia_relacao
+A0181,1,Eliphaz,FILIUS_DE,Ada@Gen36:2,Genesis 36:10,Eliphaz filius Ada,true,Eliphaz,Genesis 36:10,evidencia_relacao,Ada,Genesis 36:10,evidencia_relacao
+A0182,1,Eliphaz,FILIUS_DE,Esau,Genesis 36:12,Eliphaz filii Esau,true,Eliphaz,Genesis 36:12,evidencia_relacao,Esau,Genesis 36:12,evidencia_relacao
+A0183,1,Elisa,FILIUS_DE,Javan,Genesis 10:4,Filii autem Javan: Elisa,true,Elisa,Genesis 10:4,evidencia_relacao,Javan,Genesis 10:4,evidencia_relacao
+A0184,1,Elon,FILIUS_DE,Zabulon,Genesis 46:14,Filii Zabulon: Sared et Elon,true,Elon,Genesis 46:14,evidencia_relacao,Zabulon,Genesis 46:14,evidencia_relacao
+A0185,1,Enos,GENUIT,Cainan,Genesis 5:9,"Enos nonaginta annis, et genuit Cainan",true,Enos,Genesis 5:9,evidencia_relacao,Cainan,Genesis 5:9,evidencia_relacao
+A0186,1,Epha,FILIUS_DE,Madian,Genesis 25:4,ex Madian ortus est Epha,true,Epha,Genesis 25:4,evidencia_relacao,Madian,Genesis 25:4,evidencia_relacao
+A0187,1,Ephraim,FILIUS_DE,Aseneth,Genesis 41:50-52,"Nati sunt autem Joseph filii duo antequam veniret fames: quos peperit ei Aseneth filia Putiphare sacerdotis Heliopoleos. 51 Vocavitque nomen primogeniti Manasses, dicens: Oblivisci me fecit Deus omnium laborum meorum, et domus patris mei. 52 Nomen quoque secundi appellavit Ephraim",true,Ephraim,Genesis 41:50-52,evidencia_relacao,Aseneth,Genesis 41:50-52,evidencia_relacao
+A0187,2,Ephraim,FILIUS_DE,Aseneth,Genesis 46:20,"Natique sunt Joseph filii in terra Ægypti, quos genuit ei Aseneth filia Putiphare sacerdotis Heliopoleos: Manasses et Ephraim",true,Ephraim,Genesis 46:20,evidencia_relacao,Aseneth,Genesis 46:20,evidencia_relacao
+A0188,1,Ephraim,FILIUS_DE,Joseph,Genesis 41:50-52,"Nati sunt autem Joseph filii duo antequam veniret fames: quos peperit ei Aseneth filia Putiphare sacerdotis Heliopoleos. 51 Vocavitque nomen primogeniti Manasses, dicens: Oblivisci me fecit Deus omnium laborum meorum, et domus patris mei. 52 Nomen quoque secundi appellavit Ephraim",true,Ephraim,Genesis 41:50-52,evidencia_relacao,Joseph,Genesis 41:50-52,evidencia_relacao
+A0188,2,Ephraim,FILIUS_DE,Joseph,Genesis 46:20,"Natique sunt Joseph filii in terra Ægypti, quos genuit ei Aseneth filia Putiphare sacerdotis Heliopoleos: Manasses et Ephraim",true,Ephraim,Genesis 46:20,evidencia_relacao,Joseph,Genesis 46:20,evidencia_relacao
+A0189,1,Ephron,FILIUS_DE,Seor,Genesis 25:9,Ephron filii Seor,true,Ephron,Genesis 25:9,evidencia_relacao,Seor,Genesis 25:9,evidencia_relacao
+A0190,1,Esau,FILIUS_DE,Isaac,Genesis 27:1,"Senuit autem Isaac, et caligaverunt oculi ejus, et videre non poterat: vocavitque Esau filium suum majorem",true,Esau,Genesis 27:1,evidencia_relacao,Isaac,Genesis 27:1,evidencia_relacao
+A0190,2,Esau,FILIUS_DE,Isaac,Genesis 35:29,Esau et Jacob filii sui,true,Esau,Genesis 35:29,evidencia_relacao,Isaac,Genesis 35:28,versiculo_anterior
+A0191,1,Esau,FILIUS_DE,Rebecca,Genesis 25:25,"Qui prior egressus est, rufus erat, et totus in morem pellis hispidus: vocatumque est nomen ejus Esau",true,Esau,Genesis 25:25,evidencia_relacao,Rebeccæ,Genesis 25:21,atributo_detector
+A0192,1,Esau,FRATER_DE,Jacob,Genesis 36:6,"Esau uxores suas et filios et filias, et omnem animam domus suæ, et substantiam, et pecora, et cuncta quæ habere poterat in terra Chanaan: et abiit in alteram regionem, recessitque a fratre suo Jacob",true,Esau,Genesis 36:6,evidencia_relacao,Jacob,Genesis 36:6,evidencia_relacao
+A0193,1,Esau,HABITAVIT_IN,Seir@Gen14:6,Genesis 36:8,Habitavitque Esau in monte Seir,true,Esau,Genesis 36:8,evidencia_relacao,monte Seir,Genesis 36:8,evidencia_relacao
+A0194,1,Eseban,FILIUS_DE,Dison,Genesis 36:26,"filii Dison: Hamdan, et Eseban",true,Eseban,Genesis 36:26,evidencia_relacao,Dison,Genesis 36:26,evidencia_relacao
+A0195,1,Esebon,FILIUS_DE,Gad,Genesis 46:16,Filii Gad: Sephion et Haggi et Suni et Esebon,true,Esebon,Genesis 46:16,evidencia_relacao,Gad,Genesis 46:16,evidencia_relacao
+A0196,1,Eser,FILIUS_DE,Seir@Gen36:20,Genesis 36:20-21,"Isti sunt filii Seir Horræi, habitatores terræ: Lotan, et Sobal, et Sebeon, et Ana, 21 et Dison, et Eser",true,Eser,Genesis 36:20-21,evidencia_relacao,Seir,Genesis 36:20-21,evidencia_relacao
+A0197,1,Firmamentum,HAS_NAME,Cælum,Genesis 1:8,"Vocavitque Deus firmamentum, Cælum",true,firmamentum,Genesis 1:8,evidencia_relacao,Cælum,Genesis 1:8,evidencia_relacao
+A0198,1,Gad,FILIUS_DE,Jacob,Genesis 35:26,Filii Zelphæ ancillæ Liæ: Gad et Aser: hi sunt filii Jacob,true,Gad,Genesis 35:26,evidencia_relacao,Jacob,Genesis 35:26,evidencia_relacao
+A0199,1,Gad,FILIUS_DE,Zelpha,Genesis 35:26,Filii Zelphæ ancillæ Liæ: Gad,true,Gad,Genesis 35:26,evidencia_relacao,Zelphæ,Genesis 35:26,evidencia_relacao
+A0200,1,Gatham,FILIUS_DE,Eliphaz,Genesis 36:11,"Fueruntque Eliphaz filii: Theman, Omar, Sepho, et Gatham",true,Gatham,Genesis 36:11,evidencia_relacao,Eliphaz,Genesis 36:11,evidencia_relacao
+A0201,1,Gera,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel et Gera,true,Gera,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0202,1,Gerson,FILIUS_DE,Levi,Genesis 46:11,Filii Levi: Gerson,true,Gerson,Genesis 46:11,evidencia_relacao,Levi,Genesis 46:11,evidencia_relacao
+A0203,1,Gether,FILIUS_DE,Aram,Genesis 10:23,"Filii Aram: Us, et Hul, et Gether",true,Gether,Genesis 10:23,evidencia_relacao,Aram,Genesis 10:23,evidencia_relacao
+A0204,1,Gomer,FILIUS_DE,Japheth,Genesis 10:2,Filii Japheth: Gomer,true,Gomer,Genesis 10:2,evidencia_relacao,Japheth,Genesis 10:2,evidencia_relacao
+A0205,1,Guni,FILIUS_DE,Nephthali,Genesis 46:24,Filii Nephthali: Jasiel et Guni,true,Guni,Genesis 46:24,evidencia_relacao,Nephthali,Genesis 46:24,evidencia_relacao
+A0206,1,Hadar,FILIUS_DE,Ismael,Genesis 25:15,Hadar,true,Hadar,Genesis 25:15,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0207,1,Haggi,FILIUS_DE,Gad,Genesis 46:16,Filii Gad: Sephion et Haggi,true,Haggi,Genesis 46:16,evidencia_relacao,Gad,Genesis 46:16,evidencia_relacao
+A0208,1,Hamdan,FILIUS_DE,Dison,Genesis 36:26,filii Dison: Hamdan,true,Hamdan,Genesis 36:26,evidencia_relacao,Dison,Genesis 36:26,evidencia_relacao
+A0209,1,Hamul,FILIUS_DE,Phares,Genesis 46:12,filii Phares: Hesron et Hamul,true,Hamul,Genesis 46:12,evidencia_relacao,Phares,Genesis 46:12,evidencia_relacao
+A0210,1,Heber@Gen10:21,GENUIT,Phaleg,Genesis 11:16,"Heber triginta quatuor annis, et genuit Phaleg",true,Heber,Genesis 11:16,evidencia_relacao,Phaleg,Genesis 11:16,evidencia_relacao
+A0210,2,Heber@Gen10:21,GENUIT,Phaleg,Genesis 11:17,Heber postquam genuit Phaleg,true,Heber,Genesis 11:17,evidencia_relacao,Phaleg,Genesis 11:17,evidencia_relacao
+A0211,1,Heber@Gen46:17,FILIUS_DE,Beria,Genesis 46:17,Filii Beria: Heber,true,Heber,Genesis 46:17,evidencia_relacao,Beria,Genesis 46:17,evidencia_relacao
+A0212,1,Heman,FILIUS_DE,Lotan,Genesis 36:22,filii Lotan: Hori et Heman,true,Heman,Genesis 36:22,evidencia_relacao,Lotan,Genesis 36:22,evidencia_relacao
+A0213,1,Henoch@Gen25:4,FILIUS_DE,Madian,Genesis 25:4,"ex Madian ortus est Epha, et Opher, et Henoch",true,Henoch,Genesis 25:4,evidencia_relacao,Madian,Genesis 25:4,evidencia_relacao
+A0214,1,Henoch@Gen46:9,FILIUS_DE,Ruben,Genesis 46:9,Filii Ruben: Henoch,true,Henoch,Genesis 46:9,evidencia_relacao,Ruben,Genesis 46:9,evidencia_relacao
+A0215,1,Henoch@Gen4:17,FILIUS_DE,Cain,Genesis 4:17,"Cognovit autem Cain uxorem suam, quæ concepit, et peperit Henoch",true,Henoch,Genesis 4:17,evidencia_relacao,Cain,Genesis 4:17,evidencia_relacao
+A0216,1,Henoch@Gen4:17,GENUIT,Irad,Genesis 4:18,Henoch genuit Irad,true,Henoch,Genesis 4:18,evidencia_relacao,Irad,Genesis 4:18,evidencia_relacao
+A0217,1,Henoch@Gen5:18,GENUIT,Mathusala,Genesis 5:21,"Henoch vixit sexaginta quinque annis, et genuit Mathusalam",true,Henoch,Genesis 5:21,evidencia_relacao,Mathusalam,Genesis 5:21,evidencia_relacao
+A0218,1,Her,FILIUS_DE,Juda,Genesis 46:12,Filii Juda: Her,true,Her,Genesis 46:12,evidencia_relacao,Juda,Genesis 46:12,evidencia_relacao
+A0219,1,Her,MORTUUS_IN,TerraChanaan,Genesis 46:12,mortui sunt autem Her et Onan in terra Chanaan,true,Her,Genesis 46:12,evidencia_relacao,terra Chanaan,Genesis 46:12,evidencia_relacao
+A0220,1,Heri,FILIUS_DE,Gad,Genesis 46:16,Filii Gad: Sephion et Haggi et Suni et Esebon et Heri,true,Heri,Genesis 46:16,evidencia_relacao,Gad,Genesis 46:16,evidencia_relacao
+A0221,1,Hesron@Gen46:12,FILIUS_DE,Phares,Genesis 46:12,filii Phares: Hesron,true,Hesron,Genesis 46:12,evidencia_relacao,Phares,Genesis 46:12,evidencia_relacao
+A0222,1,Hesron@Gen46:9,FILIUS_DE,Ruben,Genesis 46:9,Filii Ruben: Henoch et Phallu et Hesron,true,Hesron,Genesis 46:9,evidencia_relacao,Ruben,Genesis 46:9,evidencia_relacao
+A0223,1,Heva,NOMINAVIT,Seth,Genesis 4:25,"Cognovit quoque adhuc Adam uxorem suam: et peperit filium, vocavitque nomen ejus Seth",true,Hevam,Genesis 4:1,atributo_detector,Seth,Genesis 4:25,evidencia_relacao
+A0224,1,Heva,PEPERIT,Abel,Genesis 4:2,Rursumque peperit fratrem ejus Abel,true,Hevam,Genesis 4:1,atributo_detector,Abel,Genesis 4:2,evidencia_relacao
+A0225,1,Heva,PEPERIT,Cain,Genesis 4:1,"Adam vero cognovit uxorem suam Hevam, quæ concepit et peperit Cain",true,Hevam,Genesis 4:1,evidencia_relacao,Cain,Genesis 4:1,evidencia_relacao
+A0226,1,Heva,PEPERIT,Seth,Genesis 4:25,"Cognovit quoque adhuc Adam uxorem suam: et peperit filium, vocavitque nomen ejus Seth",true,Hevam,Genesis 4:1,atributo_detector,Seth,Genesis 4:25,evidencia_relacao
+A0227,1,Heva,UXOR_DE,Adam,Genesis 4:1,Adam vero cognovit uxorem suam Hevam,true,Hevam,Genesis 4:1,evidencia_relacao,Adam,Genesis 4:1,evidencia_relacao
+A0228,1,Hevila@Gen10:7,FILIUS_DE,Chus,Genesis 10:7,"Filii Chus: Saba, et Hevila",true,Hevila,Genesis 10:7,evidencia_relacao,Chus,Genesis 10:7,evidencia_relacao
+A0229,1,Hori,FILIUS_DE,Lotan,Genesis 36:22,filii Lotan: Hori,true,Hori,Genesis 36:22,evidencia_relacao,Lotan,Genesis 36:22,evidencia_relacao
+A0230,1,Hul,FILIUS_DE,Aram,Genesis 10:23,"Filii Aram: Us, et Hul",true,Hul,Genesis 10:23,evidencia_relacao,Aram,Genesis 10:23,evidencia_relacao
+A0231,1,Hus@Gen22:21,FILIUS_DE,Nachor@Gen11:26,Genesis 22:21,Hus,true,Hus,Genesis 22:21,evidencia_relacao,Nachor,Genesis 22:20,atributo_detector
+A0232,1,Hus@Gen36:28,FILIUS_DE,Disan,Genesis 36:28,Habuit autem filios Disan: Hus,true,Hus,Genesis 36:28,evidencia_relacao,Disan,Genesis 36:28,evidencia_relacao
+A0233,1,Husam,REX_DE,Edom@Gen32:3,Genesis 36:34,"Cumque mortuus esset Jobab, regnavit pro eo Husam",true,Husam,Genesis 36:34,evidencia_relacao,Edom,Genesis 36:31,atributo_detector
+A0234,1,Husim,FILIUS_DE,Dan,Genesis 46:23,Filii Dan: Husim,true,Husim,Genesis 46:23,evidencia_relacao,Dan,Genesis 46:23,evidencia_relacao
+A0235,1,Irad,GENUIT,Maviael,Genesis 4:18,Irad genuit Maviaël,true,Irad,Genesis 4:18,evidencia_relacao,Maviaël,Genesis 4:18,evidencia_relacao
+A0236,1,Isaac,FILIUS_DE,Abraham,Genesis 22:3,"Igitur Abraham de nocte consurgens, stravit asinum suum, ducens secum duos juvenes, et Isaac filium suum",true,Isaac,Genesis 22:3,evidencia_relacao,Abraham,Genesis 22:3,evidencia_relacao
+A0236,2,Isaac,FILIUS_DE,Abraham,Genesis 22:9,Isaac filium suum,true,Isaac,Genesis 22:9,evidencia_relacao,Abraham,Genesis 22:8,versiculo_anterior
+A0236,3,Isaac,FILIUS_DE,Abraham,Genesis 25:6,Isaac filio suo,true,Isaac,Genesis 25:6,evidencia_relacao,Abraham,Genesis 25:5,versiculo_anterior
+A0236,4,Isaac,FILIUS_DE,Abraham,Genesis 25:9,Isaac et Ismaël filii sui,true,Isaac,Genesis 25:9,evidencia_relacao,Abrahæ,Genesis 25:7,versiculo_anterior
+A0237,1,Isaac,SEPULTUS_IN,SpeluncaDuplex,Genesis 49:31,"Ibi sepelierunt eum, et Saram uxorem ejus: ibi sepultus est Isaac",false,Isaac,Genesis 49:31,evidencia_relacao,spelunca duplici,Genesis 49:29,versiculo_anterior
+A0238,1,Ismael,FILIUS_DE,Abraham,Genesis 25:12,Ismaël filii Abrahæ,true,Ismaël,Genesis 25:12,evidencia_relacao,Abrahæ,Genesis 25:12,evidencia_relacao
+A0238,2,Ismael,FILIUS_DE,Abraham,Genesis 28:9,Ismaël filii Abraham,true,Ismaël,Genesis 28:9,evidencia_relacao,Abraham,Genesis 28:9,evidencia_relacao
+A0239,1,Israel,HABITAVIT_IN,Ægyptus,Genesis 47:27,Habitavit ergo Israël in Ægypto,true,Israël,Genesis 47:27,evidencia_relacao,Ægypto,Genesis 47:27,evidencia_relacao
+A0240,1,Issachar,FILIUS_DE,Jacob,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas, et Issachar",true,Issachar,Genesis 35:23,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0241,1,Issachar,FILIUS_DE,Lia,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas, et Issachar",true,Issachar,Genesis 35:23,evidencia_relacao,Liæ,Genesis 35:23,evidencia_relacao
+A0242,1,Jachin,FILIUS_DE,Simeon,Genesis 46:10,"Filii Simeon: Jamuel et Jamin et Ahod, et Jachin",true,Jachin,Genesis 46:10,evidencia_relacao,Simeon,Genesis 46:10,evidencia_relacao
+A0243,1,Jacob,FILIUS_DE,Isaac,Genesis 35:29,Esau et Jacob filii sui,true,Jacob,Genesis 35:29,evidencia_relacao,Isaac,Genesis 35:28,versiculo_anterior
+A0244,1,Jacob,FILIUS_DE,Rebecca,Genesis 27:6,dixit filio suo Jacob,true,Jacob,Genesis 27:6,evidencia_relacao,Rebecca,Genesis 27:5,atributo_detector
+A0244,2,Jacob,FILIUS_DE,Rebecca,Genesis 27:42,Nuntiata sunt hæc Rebeccæ: quæ mittens et vocans Jacob filium suum,true,Jacob,Genesis 27:42,evidencia_relacao,Rebeccæ,Genesis 27:42,evidencia_relacao
+A0245,1,Jacob,HABITAVIT_IN,TerraChanaan,Genesis 37:1,Habitavit autem Jacob in terra Chanaan,true,Jacob,Genesis 37:1,evidencia_relacao,terra Chanaan,Genesis 37:1,evidencia_relacao
+A0246,1,Jacob,MIGRAVIT_AD,PuteusJuramenti,Genesis 46:1,"Israël cum omnibus quæ habebat, venit ad Puteum juramenti",true,Israël,Genesis 46:1,evidencia_relacao,Puteum juramenti,Genesis 46:1,evidencia_relacao
+A0247,1,Jacob,MIGRAVIT_AD,Socoth,Genesis 33:17,Jacob venit in Socoth,true,Jacob,Genesis 33:17,evidencia_relacao,Socoth,Genesis 33:17,evidencia_relacao
+A0248,1,Jacob,NOMINAVIT,Benjamin,Genesis 35:18,pater vero appellavit eum Benjamin,true,Jacob,Genesis 35:26,atributo_detector,Benjamin,Genesis 35:18,evidencia_relacao
+A0249,1,Jacob,RENAMED,Israel,Genesis 32:28,"Jacob appellabitur nomen tuum, sed Israël",true,Jacob,Genesis 32:28,evidencia_relacao,Israël,Genesis 32:28,evidencia_relacao
+A0249,2,Jacob,RENAMED,Israel,Genesis 35:10,"vocaberis ultra Jacob, sed Israël erit nomen tuum",true,Jacob,Genesis 35:10,evidencia_relacao,Israël,Genesis 35:10,evidencia_relacao
+A0250,1,Jacob,SEPULTUS_IN,SpeluncaDuplex,Genesis 50:13,sepelierunt eum in spelunca duplici,true,Jacob,Genesis 50:12,atributo_detector,spelunca duplici,Genesis 50:13,evidencia_relacao
+A0251,1,Jahelel,FILIUS_DE,Zabulon,Genesis 46:14,Filii Zabulon: Sared et Elon et Jahelel,true,Jahelel,Genesis 46:14,evidencia_relacao,Zabulon,Genesis 46:14,evidencia_relacao
+A0252,1,Jamin,FILIUS_DE,Simeon,Genesis 46:10,Filii Simeon: Jamuel et Jamin,true,Jamin,Genesis 46:10,evidencia_relacao,Simeon,Genesis 46:10,evidencia_relacao
+A0253,1,Jamne,FILIUS_DE,Aser,Genesis 46:17,Filii Aser: Jamne,true,Jamne,Genesis 46:17,evidencia_relacao,Aser,Genesis 46:17,evidencia_relacao
+A0254,1,Jamuel,FILIUS_DE,Simeon,Genesis 46:10,Filii Simeon: Jamuel,true,Jamuel,Genesis 46:10,evidencia_relacao,Simeon,Genesis 46:10,evidencia_relacao
+A0255,1,Japheth,FILIUS_DE,Noe,Genesis 9:18,"filii Noë, qui egressi sunt de arca, Sem, Cham et Japheth",true,Japheth,Genesis 9:18,evidencia_relacao,Noë,Genesis 9:18,evidencia_relacao
+A0256,1,Jared,GENUIT,Henoch@Gen5:18,Genesis 5:18,"Jared centum sexaginta duobus annis, et genuit Henoch",true,Jared,Genesis 5:18,evidencia_relacao,Henoch,Genesis 5:18,evidencia_relacao
+A0257,1,Jasiel,FILIUS_DE,Nephthali,Genesis 46:24,Filii Nephthali: Jasiel,true,Jasiel,Genesis 46:24,evidencia_relacao,Nephthali,Genesis 46:24,evidencia_relacao
+A0258,1,Javan,FILIUS_DE,Japheth,Genesis 10:2,"Filii Japheth: Gomer, et Magog, et Madai, et Javan",true,Javan,Genesis 10:2,evidencia_relacao,Japheth,Genesis 10:2,evidencia_relacao
+A0259,1,Jecsan,FILIUS_DE,Abraham,Genesis 25:2,quæ peperit ei Zamran et Jecsan,true,Jecsan,Genesis 25:2,evidencia_relacao,Abraham,Genesis 25:1,atributo_detector
+A0260,1,Jecsan,GENUIT,Dadan@Gen25:3,Genesis 25:3,Jecsan quoque genuit Saba et Dadan,true,Jecsan,Genesis 25:3,evidencia_relacao,Dadan,Genesis 25:3,evidencia_relacao
+A0261,1,Jecsan,GENUIT,Saba@Gen25:3,Genesis 25:3,Jecsan quoque genuit Saba,true,Jecsan,Genesis 25:3,evidencia_relacao,Saba,Genesis 25:3,evidencia_relacao
+A0262,1,Jectan,FILIUS_DE,Heber@Gen10:21,Genesis 10:25,"Natique sunt Heber filii duo: nomen uni Phaleg, eo quod in diebus ejus divisa sit terra: et nomen fratris ejus Jectan",true,Jectan,Genesis 10:25,evidencia_relacao,Heber,Genesis 10:25,evidencia_relacao
+A0263,1,Jectan,FRATER_DE,Phaleg,Genesis 10:25,"Phaleg, eo quod in diebus ejus divisa sit terra: et nomen fratris ejus Jectan",true,Jectan,Genesis 10:25,evidencia_relacao,Phaleg,Genesis 10:25,evidencia_relacao
+A0264,1,Jectan,GENUIT,Abimael,Genesis 10:28,"Ebal, et Abimaël",true,Jectan,Genesis 10:26,atributo_detector,Abimaël,Genesis 10:28,evidencia_relacao
+A0265,1,Jectan,GENUIT,Aduram,Genesis 10:27,Aduram,true,Jectan,Genesis 10:26,atributo_detector,Aduram,Genesis 10:27,evidencia_relacao
+A0266,1,Jectan,GENUIT,Asarmoth,Genesis 10:26,"Jectan genuit Elmodad, et Saleph, et Asarmoth",true,Jectan,Genesis 10:26,evidencia_relacao,Asarmoth,Genesis 10:26,evidencia_relacao
+A0267,1,Jectan,GENUIT,Decla,Genesis 10:27,"Aduram, et Uzal, et Decla",true,Jectan,Genesis 10:26,atributo_detector,Decla,Genesis 10:27,evidencia_relacao
+A0268,1,Jectan,GENUIT,Ebal@Gen10:28,Genesis 10:28,Ebal,true,Jectan,Genesis 10:26,atributo_detector,Ebal,Genesis 10:28,evidencia_relacao
+A0269,1,Jectan,GENUIT,Elmodad,Genesis 10:26,Jectan genuit Elmodad,true,Jectan,Genesis 10:26,evidencia_relacao,Elmodad,Genesis 10:26,evidencia_relacao
+A0270,1,Jectan,GENUIT,Hevila@Gen10:29,Genesis 10:29,"Ophir, et Hevila",true,Jectan,Genesis 10:26,atributo_detector,Hevila,Genesis 10:29,evidencia_relacao
+A0271,1,Jectan,GENUIT,Jare,Genesis 10:26,"Jectan genuit Elmodad, et Saleph, et Asarmoth, Jare",true,Jectan,Genesis 10:26,evidencia_relacao,Jare,Genesis 10:26,evidencia_relacao
+A0272,1,Jectan,GENUIT,Jobab,Genesis 10:29,"Ophir, et Hevila, et Jobab",true,Jectan,Genesis 10:26,atributo_detector,Jobab,Genesis 10:29,evidencia_relacao
+A0273,1,Jectan,GENUIT,Ophir,Genesis 10:29,Ophir,true,Jectan,Genesis 10:26,atributo_detector,Ophir,Genesis 10:29,evidencia_relacao
+A0274,1,Jectan,GENUIT,Saba@Gen10:28,Genesis 10:28,"Ebal, et Abimaël, Saba",true,Jectan,Genesis 10:26,atributo_detector,Saba,Genesis 10:28,evidencia_relacao
+A0275,1,Jectan,GENUIT,Saleph,Genesis 10:26,"Jectan genuit Elmodad, et Saleph",true,Jectan,Genesis 10:26,evidencia_relacao,Saleph,Genesis 10:26,evidencia_relacao
+A0276,1,Jectan,GENUIT,Uzal,Genesis 10:27,"Aduram, et Uzal",true,Jectan,Genesis 10:26,atributo_detector,Uzal,Genesis 10:27,evidencia_relacao
+A0277,1,Jedlaph,FILIUS_DE,Nachor@Gen11:26,Genesis 22:22,"Cased, et Azau, Pheldas quoque et Jedlaph",true,Jedlaph,Genesis 22:22,evidencia_relacao,Nachor,Genesis 22:20,atributo_detector
+A0278,1,Jesboc,FILIUS_DE,Abraham,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc",true,Jesboc,Genesis 25:2,evidencia_relacao,Abraham,Genesis 25:1,atributo_detector
+A0279,1,Jeser,FILIUS_DE,Nephthali,Genesis 46:24,Filii Nephthali: Jasiel et Guni et Jeser,true,Jeser,Genesis 46:24,evidencia_relacao,Nephthali,Genesis 46:24,evidencia_relacao
+A0280,1,Jessui,FILIUS_DE,Aser,Genesis 46:17,Filii Aser: Jamne et Jesua et Jessui,true,Jessui,Genesis 46:17,evidencia_relacao,Aser,Genesis 46:17,evidencia_relacao
+A0281,1,Jesua,FILIUS_DE,Aser,Genesis 46:17,Filii Aser: Jamne et Jesua,true,Jesua,Genesis 46:17,evidencia_relacao,Aser,Genesis 46:17,evidencia_relacao
+A0282,1,Jethram,FILIUS_DE,Dison,Genesis 36:26,"filii Dison: Hamdan, et Eseban, et Jethram",true,Jethram,Genesis 36:26,evidencia_relacao,Dison,Genesis 36:26,evidencia_relacao
+A0283,1,Jethur,FILIUS_DE,Ismael,Genesis 25:15,"Hadar, et Thema, et Jethur",true,Jethur,Genesis 25:15,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0284,1,Job,FILIUS_DE,Issachar,Genesis 46:13,Filii Issachar: Thola et Phua et Job,true,Job,Genesis 46:13,evidencia_relacao,Issachar,Genesis 46:13,evidencia_relacao
+A0285,1,Jobab@Gen36:33,FILIUS_DE,Zara@Gen36:33,Genesis 36:33,Jobab filius Zaræ,true,Jobab,Genesis 36:33,evidencia_relacao,Zaræ,Genesis 36:33,evidencia_relacao
+A0286,1,Jobab@Gen36:33,REX_DE,Edom@Gen32:3,Genesis 36:33,"Mortuus est autem Bela, et regnavit pro eo Jobab",true,Jobab,Genesis 36:33,evidencia_relacao,Edom,Genesis 36:31,atributo_detector
+A0287,1,Joseph,FILIUS_DE,Jacob,Genesis 35:24,Filii Rachel: Joseph,true,Joseph,Genesis 35:24,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0287,2,Joseph,FILIUS_DE,Jacob,Genesis 46:19,Filii Rachel uxoris Jacob: Joseph,true,Joseph,Genesis 46:19,evidencia_relacao,Jacob,Genesis 46:19,evidencia_relacao
+A0288,1,Joseph,FILIUS_DE,Rachel,Genesis 35:24,Filii Rachel: Joseph,true,Joseph,Genesis 35:24,evidencia_relacao,Rachel,Genesis 35:24,evidencia_relacao
+A0288,2,Joseph,FILIUS_DE,Rachel,Genesis 46:19,Filii Rachel uxoris Jacob: Joseph,true,Joseph,Genesis 46:19,evidencia_relacao,Rachel,Genesis 46:19,evidencia_relacao
+A0289,1,Jubal,FRATER_DE,Jabel,Genesis 4:21,Et nomen fratris ejus Jubal,true,Jubal,Genesis 4:21,evidencia_relacao,Jabel,Genesis 4:20,atributo_detector
+A0290,1,Juda,FILIUS_DE,Jacob,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas",true,Judas,Genesis 35:23,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0291,1,Juda,FILIUS_DE,Lia,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas",true,Judas,Genesis 35:23,evidencia_relacao,Liæ,Genesis 35:23,evidencia_relacao
+A0292,1,Judith,FILIA_DE,Beeri,Genesis 26:34,Judith filiam Beeri,true,Judith,Genesis 26:34,evidencia_relacao,Beeri,Genesis 26:34,evidencia_relacao
+A0293,1,Judith,UXOR_DE,Esau,Genesis 26:34,"Esau vero quadragenarius duxit uxores, Judith",true,Judith,Genesis 26:34,evidencia_relacao,Esau,Genesis 26:34,evidencia_relacao
+A0294,1,Laban,FILIUS_DE,Bathuel,Genesis 28:5,Laban filium Bathuel,true,Laban,Genesis 28:5,evidencia_relacao,Bathuel,Genesis 28:5,evidencia_relacao
+A0295,1,Laban,FRATER_DE,Rebecca,Genesis 24:29,Habebat autem Rebecca fratrem nomine Laban,true,Laban,Genesis 24:29,evidencia_relacao,Rebecca,Genesis 24:29,evidencia_relacao
+A0295,2,Laban,FRATER_DE,Rebecca,Genesis 28:5,"Laban filium Bathuel Syri, fratrem Rebeccæ",true,Laban,Genesis 28:5,evidencia_relacao,Rebeccæ,Genesis 28:5,evidencia_relacao
+A0296,1,Lamech@Gen5:25,GENUIT,Noe,Genesis 5:30,"Lamech, postquam genuit Noë",true,Lamech,Genesis 5:30,evidencia_relacao,Noë,Genesis 5:30,evidencia_relacao
+A0297,1,Lamech@Gen5:25,NOMINAVIT,Noe,Genesis 5:29,vocavitque nomen ejus Noë,true,Lamech,Genesis 5:28,atributo_detector,Noë,Genesis 5:29,evidencia_relacao
+A0298,1,Latusim,FILIUS_DE,Dadan@Gen25:3,Genesis 25:3,"Filii Dadan fuerunt Assurim, et Latusim",true,Latusim,Genesis 25:3,evidencia_relacao,Dadan,Genesis 25:3,evidencia_relacao
+A0299,1,Levi,FILIUS_DE,Jacob,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi",true,Levi,Genesis 35:23,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0300,1,Levi,FILIUS_DE,Lia,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi",true,Levi,Genesis 35:23,evidencia_relacao,Liæ,Genesis 35:23,evidencia_relacao
+A0301,1,Lia,NOMINAVIT,Aser,Genesis 30:12,Peperit,true,Lia,Genesis 30:13,atributo_detector,Aser,Genesis 30:13,atributo_detector
+A0302,1,Lia,NOMINAVIT,Issachar,Genesis 30:17,"Et exaudivit Deus preces ejus, concepitque et peperit",true,Lia,Genesis 30:16,atributo_detector,Issachar,Genesis 30:18,atributo_detector
+A0303,1,Lia,NOMINAVIT,Juda,Genesis 29:35,"Quarto concepit, et peperit filium, et ait: Modo confitebor Domino, et ob hoc vocavit eum Judam",true,Liam,Genesis 29:31,atributo_detector,Judam,Genesis 29:35,evidencia_relacao
+A0304,1,Lia,NOMINAVIT,Levi,Genesis 29:34,"Concepitque tertio, et genuit alium filium: dixitque: Nunc quoque copulabitur mihi maritus meus: eo quod pepererim ei tres filios: et idcirco appellavit nomen ejus Levi",true,Liam,Genesis 29:31,atributo_detector,Levi,Genesis 29:34,evidencia_relacao
+A0305,1,Lia,NOMINAVIT,Ruben,Genesis 29:32,"Quæ conceptum genuit filium, vocavitque nomen ejus Ruben",true,Liam,Genesis 29:31,atributo_detector,Ruben,Genesis 29:32,evidencia_relacao
+A0306,1,Lia,NOMINAVIT,Simeon,Genesis 29:33,"Rursumque concepit et peperit filium, et ait: Quoniam audivit me Dominus haberi contemptui, dedit etiam istum mihi; vocavitque nomen ejus Simeon",true,Liam,Genesis 29:31,atributo_detector,Simeon,Genesis 29:33,evidencia_relacao
+A0307,1,Lia,NOMINAVIT,Zabulon,Genesis 30:19,"Rursum Lia concipiens, peperit",true,Lia,Genesis 30:19,evidencia_relacao,Zabulon,Genesis 30:20,atributo_detector
+A0308,1,Lia,PEPERIT,Dina,Genesis 30:21,"Post quem peperit filiam, nomine Dinam",true,Lia,Genesis 30:19,atributo_detector,Dinam,Genesis 30:21,evidencia_relacao
+A0309,1,Lia,PEPERIT,Issachar,Genesis 30:17,"Et exaudivit Deus preces ejus, concepitque et peperit",true,Lia,Genesis 30:16,atributo_detector,Issachar,Genesis 30:18,atributo_detector
+A0310,1,Lia,PEPERIT,Juda,Genesis 29:35,"Quarto concepit, et peperit filium, et ait: Modo confitebor Domino, et ob hoc vocavit eum Judam",true,Liam,Genesis 29:31,atributo_detector,Judam,Genesis 29:35,evidencia_relacao
+A0311,1,Lia,PEPERIT,Levi,Genesis 29:34,"Concepitque tertio, et genuit alium filium: dixitque: Nunc quoque copulabitur mihi maritus meus: eo quod pepererim ei tres filios: et idcirco appellavit nomen ejus Levi",true,Liam,Genesis 29:31,atributo_detector,Levi,Genesis 29:34,evidencia_relacao
+A0312,1,Lia,PEPERIT,Ruben,Genesis 29:32,"Quæ conceptum genuit filium, vocavitque nomen ejus Ruben",true,Liam,Genesis 29:31,atributo_detector,Ruben,Genesis 29:32,evidencia_relacao
+A0313,1,Lia,PEPERIT,Simeon,Genesis 29:33,"Rursumque concepit et peperit filium, et ait: Quoniam audivit me Dominus haberi contemptui, dedit etiam istum mihi; vocavitque nomen ejus Simeon",true,Liam,Genesis 29:31,atributo_detector,Simeon,Genesis 29:33,evidencia_relacao
+A0314,1,Lia,PEPERIT,Zabulon,Genesis 30:19,"Rursum Lia concipiens, peperit",true,Lia,Genesis 30:19,evidencia_relacao,Zabulon,Genesis 30:20,atributo_detector
+A0315,1,Lia,SEPULTUS_IN,SpeluncaDuplex,Genesis 49:31,"Ibi sepelierunt eum, et Saram uxorem ejus: ibi sepultus est Isaac cum Rebecca conjuge sua: ibi et Lia condita jacet",false,Lia,Genesis 49:31,evidencia_relacao,spelunca duplici,Genesis 49:29,versiculo_anterior
+A0316,1,Lia,UXOR_DE,Jacob,Genesis 29:22-23,fecit nuptias. 23 Et vespere Liam filiam suam introduxit ad eum,true,Liam,Genesis 29:22-23,evidencia_relacao,Jacob,Genesis 29:20,atributo_detector
+A0317,1,Loomin,FILIUS_DE,Dadan@Gen25:3,Genesis 25:3,"Filii Dadan fuerunt Assurim, et Latusim, et Loomin",true,Loomin,Genesis 25:3,evidencia_relacao,Dadan,Genesis 25:3,evidencia_relacao
+A0318,1,Lot,FILIUS_DE,Aran,Genesis 11:31,Lot filium Aran,true,Lot,Genesis 11:31,evidencia_relacao,Aran,Genesis 11:31,evidencia_relacao
+A0319,1,Lot,HABITAVIT_IN,Sodoma,Genesis 13:12,"Lot vero moratus est in oppidis, quæ erant circa Jordanem, et habitavit in Sodomis",true,Lot,Genesis 13:12,evidencia_relacao,Sodomis,Genesis 13:12,evidencia_relacao
+A0319,2,Lot,HABITAVIT_IN,Sodoma,Genesis 14:12,"Lot, et substantiam ejus, filium fratris Abram, qui habitabat in Sodomis",true,Lot,Genesis 14:12,evidencia_relacao,Sodomis,Genesis 14:12,evidencia_relacao
+A0320,1,Lot,MIGRAVIT_AD,Segor,Genesis 19:23,Lot ingressus est Segor,true,Lot,Genesis 19:23,evidencia_relacao,Segor,Genesis 19:23,evidencia_relacao
+A0321,1,Lot,MIGRAVIT_DE,Segor,Genesis 19:30,Ascenditque Lot de Segor,true,Lot,Genesis 19:30,evidencia_relacao,Segor,Genesis 19:30,evidencia_relacao
+A0322,1,Lotan,FILIUS_DE,Seir@Gen36:20,Genesis 36:20,"Isti sunt filii Seir Horræi, habitatores terræ: Lotan",true,Lotan,Genesis 36:20,evidencia_relacao,Seir,Genesis 36:20,evidencia_relacao
+A0323,1,Lud,FILIUS_DE,Sem,Genesis 10:22,"Filii Sem: Ælam, et Assur, et Arphaxad, et Lud",true,Lud,Genesis 10:22,evidencia_relacao,Sem,Genesis 10:22,evidencia_relacao
+A0324,1,Lux,HAS_NAME,Diem,Genesis 1:5,"Appellavitque lucem Diem, et tenebras Noctem",true,lucem,Genesis 1:5,evidencia_relacao,Diem,Genesis 1:5,evidencia_relacao
+A0325,1,Mabsam,FILIUS_DE,Ismael,Genesis 25:13,"Primogenitus Ismaëlis Nabaioth, deinde Cedar, et Adbeel, et Mabsam",true,Mabsam,Genesis 25:13,evidencia_relacao,Ismaëlis,Genesis 25:13,evidencia_relacao
+A0326,1,Machir,FILIUS_DE,Manasses,Genesis 50:22,Machir filii Manasse,true,Machir,Genesis 50:22,evidencia_relacao,Manasse,Genesis 50:22,evidencia_relacao
+A0327,1,Madai,FILIUS_DE,Japheth,Genesis 10:2,"Filii Japheth: Gomer, et Magog, et Madai",true,Madai,Genesis 10:2,evidencia_relacao,Japheth,Genesis 10:2,evidencia_relacao
+A0328,1,Madan,FILIUS_DE,Abraham,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan",true,Madan,Genesis 25:2,evidencia_relacao,Abraham,Genesis 25:1,atributo_detector
+A0329,1,Madian,FILIUS_DE,Abraham,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian",true,Madian,Genesis 25:2,evidencia_relacao,Abraham,Genesis 25:1,atributo_detector
+A0330,1,Magog,FILIUS_DE,Japheth,Genesis 10:2,"Filii Japheth: Gomer, et Magog",true,Magog,Genesis 10:2,evidencia_relacao,Japheth,Genesis 10:2,evidencia_relacao
+A0331,1,Maheleth,FILIA_DE,Ismael,Genesis 28:9,Maheleth filiam Ismaël,true,Maheleth,Genesis 28:9,evidencia_relacao,Ismaël,Genesis 28:9,evidencia_relacao
+A0332,1,Maheleth,SOROR_DE,Nabaioth,Genesis 28:9,"Maheleth filiam Ismaël filii Abraham, sororem Nabaioth",true,Maheleth,Genesis 28:9,evidencia_relacao,Nabaioth,Genesis 28:9,evidencia_relacao
+A0333,1,Maheleth,UXOR_DE,Esau,Genesis 28:9,"duxit uxorem absque iis, quas prius habebat, Maheleth",true,Maheleth,Genesis 28:9,evidencia_relacao,Esau,Genesis 28:6,atributo_detector
+A0334,1,Malaleel,GENUIT,Jared,Genesis 5:15,"Malaleel sexaginta quinque annis, et genuit Jared",true,Malaleel,Genesis 5:15,evidencia_relacao,Jared,Genesis 5:15,evidencia_relacao
+A0335,1,Mambre@Gen14:13,FRATER_DE,Aner,Genesis 14:13,"Mambre Amorrhæi, fratris Escol, et fratris Aner",true,Mambre,Genesis 14:13,evidencia_relacao,Aner,Genesis 14:13,evidencia_relacao
+A0336,1,Mambre@Gen14:13,FRATER_DE,Escol,Genesis 14:13,"Mambre Amorrhæi, fratris Escol",true,Mambre,Genesis 14:13,evidencia_relacao,Escol,Genesis 14:13,evidencia_relacao
+A0337,1,Manahat,FILIUS_DE,Sobal,Genesis 36:23,filii Sobal: Alvan et Manahat,true,Manahat,Genesis 36:23,evidencia_relacao,Sobal,Genesis 36:23,evidencia_relacao
+A0338,1,Manasses,FILIUS_DE,Aseneth,Genesis 41:50-51,Nati sunt autem Joseph filii duo antequam veniret fames: quos peperit ei Aseneth filia Putiphare sacerdotis Heliopoleos. 51 Vocavitque nomen primogeniti Manasses,true,Manasses,Genesis 41:50-51,evidencia_relacao,Aseneth,Genesis 41:50-51,evidencia_relacao
+A0338,2,Manasses,FILIUS_DE,Aseneth,Genesis 46:20,"Natique sunt Joseph filii in terra Ægypti, quos genuit ei Aseneth filia Putiphare sacerdotis Heliopoleos: Manasses",true,Manasses,Genesis 46:20,evidencia_relacao,Aseneth,Genesis 46:20,evidencia_relacao
+A0339,1,Manasses,FILIUS_DE,Joseph,Genesis 41:50-51,Nati sunt autem Joseph filii duo antequam veniret fames: quos peperit ei Aseneth filia Putiphare sacerdotis Heliopoleos. 51 Vocavitque nomen primogeniti Manasses,true,Manasses,Genesis 41:50-51,evidencia_relacao,Joseph,Genesis 41:50-51,evidencia_relacao
+A0339,2,Manasses,FILIUS_DE,Joseph,Genesis 46:20,"Natique sunt Joseph filii in terra Ægypti, quos genuit ei Aseneth filia Putiphare sacerdotis Heliopoleos: Manasses",true,Manasses,Genesis 46:20,evidencia_relacao,Joseph,Genesis 46:20,evidencia_relacao
+A0340,1,Masma,FILIUS_DE,Ismael,Genesis 25:14,Masma,true,Masma,Genesis 25:14,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0341,1,Massa,FILIUS_DE,Ismael,Genesis 25:14,"Masma quoque, et Duma, et Massa",true,Massa,Genesis 25:14,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0342,1,Mathusael,GENUIT,Lamech@Gen4:18,Genesis 4:18,Mathusaël genuit Lamech,true,Mathusaël,Genesis 4:18,evidencia_relacao,Lamech,Genesis 4:18,evidencia_relacao
+A0343,1,Mathusala,GENUIT,Lamech@Gen5:25,Genesis 5:25,"Mathusala centum octoginta septem annis, et genuit Lamech",true,Mathusala,Genesis 5:25,evidencia_relacao,Lamech,Genesis 5:25,evidencia_relacao
+A0344,1,Matred,FILIA_DE,Mezaab,Genesis 36:39,Matred filiæ Mezaab,true,Matred,Genesis 36:39,evidencia_relacao,Mezaab,Genesis 36:39,evidencia_relacao
+A0345,1,Maviael,GENUIT,Mathusael,Genesis 4:18,Maviaël genuit Mathusaël,true,Maviaël,Genesis 4:18,evidencia_relacao,Mathusaël,Genesis 4:18,evidencia_relacao
+A0346,1,Meetabel,FILIA_DE,Matred,Genesis 36:39,"Meetabel, filia Matred",true,Meetabel,Genesis 36:39,evidencia_relacao,Matred,Genesis 36:39,evidencia_relacao
+A0347,1,Meetabel,UXOR_DE,Adar,Genesis 36:39,"Adar, nomenque urbis ejus Phau: et appellabatur uxor ejus Meetabel",true,Meetabel,Genesis 36:39,evidencia_relacao,Adar,Genesis 36:39,evidencia_relacao
+A0348,1,Melcha,FILIA_DE,Aran,Genesis 11:29,Melcha filia Aran,true,Melcha,Genesis 11:29,evidencia_relacao,Aran,Genesis 11:29,evidencia_relacao
+A0349,1,Melcha,GENUIT,Azau,Genesis 22:22,"Cased, et Azau",true,Melcha,Genesis 22:20,atributo_detector,Azau,Genesis 22:22,evidencia_relacao
+A0350,1,Melcha,GENUIT,Bathuel,Genesis 22:23,"Bathuel, de quo nata est Rebecca: octo istos genuit Melcha",true,Melcha,Genesis 22:23,evidencia_relacao,Bathuel,Genesis 22:23,evidencia_relacao
+A0351,1,Melcha,GENUIT,Buz,Genesis 22:21,"Hus primogenitum, et Buz",true,Melcha,Genesis 22:20,atributo_detector,Buz,Genesis 22:21,evidencia_relacao
+A0352,1,Melcha,GENUIT,Camuel,Genesis 22:21,"Hus primogenitum, et Buz fratrem ejus, et Camuel",true,Melcha,Genesis 22:20,atributo_detector,Camuel,Genesis 22:21,evidencia_relacao
+A0353,1,Melcha,GENUIT,Cased,Genesis 22:22,Cased,true,Melcha,Genesis 22:20,atributo_detector,Cased,Genesis 22:22,evidencia_relacao
+A0354,1,Melcha,GENUIT,Hus@Gen22:21,Genesis 22:21,Hus,true,Melcha,Genesis 22:20,atributo_detector,Hus,Genesis 22:21,evidencia_relacao
+A0355,1,Melcha,GENUIT,Jedlaph,Genesis 22:22,"Cased, et Azau, Pheldas quoque et Jedlaph",true,Melcha,Genesis 22:20,atributo_detector,Jedlaph,Genesis 22:22,evidencia_relacao
+A0356,1,Melcha,GENUIT,Pheldas,Genesis 22:22,"Cased, et Azau, Pheldas",true,Melcha,Genesis 22:20,atributo_detector,Pheldas,Genesis 22:22,evidencia_relacao
+A0357,1,Melcha,UXOR_DE,Nachor@Gen11:26,Genesis 11:29,"nomen uxoris Nachor, Melcha",true,Melcha,Genesis 11:29,evidencia_relacao,Nachor,Genesis 11:29,evidencia_relacao
+A0357,2,Melcha,UXOR_DE,Nachor@Gen11:26,Genesis 24:15,Melchæ uxoris Nachor,true,Melchæ,Genesis 24:15,evidencia_relacao,Nachor,Genesis 24:15,evidencia_relacao
+A0358,1,Melchiel,FILIUS_DE,Beria,Genesis 46:17,Filii Beria: Heber et Melchiel,true,Melchiel,Genesis 46:17,evidencia_relacao,Beria,Genesis 46:17,evidencia_relacao
+A0359,1,Melchisedech,REX_DE,Salem,Genesis 14:18,Melchisedech rex Salem,true,Melchisedech,Genesis 14:18,evidencia_relacao,Salem,Genesis 14:18,evidencia_relacao
+A0360,1,Merari,FILIUS_DE,Levi,Genesis 46:11,Filii Levi: Gerson et Caath et Merari,true,Merari,Genesis 46:11,evidencia_relacao,Levi,Genesis 46:11,evidencia_relacao
+A0361,1,Mes,FILIUS_DE,Aram,Genesis 10:23,"Filii Aram: Us, et Hul, et Gether, et Mes",true,Mes,Genesis 10:23,evidencia_relacao,Aram,Genesis 10:23,evidencia_relacao
+A0362,1,Mesraim,FILIUS_DE,Cham,Genesis 10:6,"Filii autem Cham: Chus, et Mesraim",true,Mesraim,Genesis 10:6,evidencia_relacao,Cham,Genesis 10:6,evidencia_relacao
+A0363,1,Mesraim,GENUIT,Anamim,Genesis 10:13,"Mesraim genuit Ludim, et Anamim",true,Mesraim,Genesis 10:13,evidencia_relacao,Anamim,Genesis 10:13,evidencia_relacao
+A0364,1,Mesraim,GENUIT,Chasluim,Genesis 10:14,"Phetrusim, et Chasluim",true,Mesraim,Genesis 10:13,atributo_detector,Chasluim,Genesis 10:14,evidencia_relacao
+A0365,1,Mesraim,GENUIT,Laabim,Genesis 10:13,"Mesraim genuit Ludim, et Anamim et Laabim",true,Mesraim,Genesis 10:13,evidencia_relacao,Laabim,Genesis 10:13,evidencia_relacao
+A0366,1,Mesraim,GENUIT,Ludim,Genesis 10:13,Mesraim genuit Ludim,true,Mesraim,Genesis 10:13,evidencia_relacao,Ludim,Genesis 10:13,evidencia_relacao
+A0367,1,Mesraim,GENUIT,Nephthuim,Genesis 10:13,"Mesraim genuit Ludim, et Anamim et Laabim, Nephthuim",true,Mesraim,Genesis 10:13,evidencia_relacao,Nephthuim,Genesis 10:13,evidencia_relacao
+A0368,1,Mesraim,GENUIT,Phetrusim,Genesis 10:14,Phetrusim,true,Mesraim,Genesis 10:13,atributo_detector,Phetrusim,Genesis 10:14,evidencia_relacao
+A0369,1,Meza,FILIUS_DE,Rahuel,Genesis 36:13,"Filii autem Rahuel: Nahath et Zara, Samma et Meza",true,Meza,Genesis 36:13,evidencia_relacao,Rahuel,Genesis 36:13,evidencia_relacao
+A0370,1,Moab,FILIUS_DE,Lot,Genesis 19:37,"Peperitque major filium, et vocavit nomen ejus Moab",true,Moab,Genesis 19:37,evidencia_relacao,Lot,Genesis 19:36,atributo_detector
+A0371,1,Moab,PATER_GENTIS,Moabitae,Genesis 19:37,Moab: ipse est pater Moabitarum,true,Moab,Genesis 19:37,evidencia_relacao,Moabitarum,Genesis 19:37,evidencia_relacao
+A0372,1,Mophim,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel et Gera et Naaman et Echi et Ros et Mophim,true,Mophim,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0373,1,Mosoch,FILIUS_DE,Japheth,Genesis 10:2,"Filii Japheth: Gomer, et Magog, et Madai, et Javan, et Thubal, et Mosoch",true,Mosoch,Genesis 10:2,evidencia_relacao,Japheth,Genesis 10:2,evidencia_relacao
+A0374,1,Mulier,HAS_NAME,Heva,Genesis 3:20,"vocavit Adam nomen uxoris suæ, Heva",true,uxoris suæ,Genesis 3:20,evidencia_relacao,Heva,Genesis 3:20,evidencia_relacao
+A0375,1,Naaman,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel et Gera et Naaman,true,Naaman,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0376,1,Nabaioth,FILIUS_DE,Ismael,Genesis 25:13,Primogenitus Ismaëlis Nabaioth,true,Nabaioth,Genesis 25:13,evidencia_relacao,Ismaëlis,Genesis 25:13,evidencia_relacao
+A0377,1,Nachor@Gen11:22,GENUIT,Thare,Genesis 11:24,"Nachor viginti novem annis, et genuit Thare",true,Nachor,Genesis 11:24,evidencia_relacao,Thare,Genesis 11:24,evidencia_relacao
+A0377,2,Nachor@Gen11:22,GENUIT,Thare,Genesis 11:25,"Nachor, postquam genuit Thare",true,Nachor,Genesis 11:25,evidencia_relacao,Thare,Genesis 11:25,evidencia_relacao
+A0378,1,Nachor@Gen11:26,FRATER_DE,Abraham,Genesis 22:23,Nachor fratri Abrahæ,true,Nachor,Genesis 22:23,evidencia_relacao,Abrahæ,Genesis 22:23,evidencia_relacao
+A0378,2,Nachor@Gen11:26,FRATER_DE,Abraham,Genesis 24:15,Nachor fratris Abraham,true,Nachor,Genesis 24:15,evidencia_relacao,Abraham,Genesis 24:15,evidencia_relacao
+A0379,1,Nahath,FILIUS_DE,Rahuel,Genesis 36:13,Filii autem Rahuel: Nahath,true,Nahath,Genesis 36:13,evidencia_relacao,Rahuel,Genesis 36:13,evidencia_relacao
+A0380,1,Naphis,FILIUS_DE,Ismael,Genesis 25:15,"Hadar, et Thema, et Jethur, et Naphis",true,Naphis,Genesis 25:15,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0381,1,Nephthali,FILIUS_DE,Bala,Genesis 35:25,Filii Balæ ancillæ Rachelis: Dan et Nephthali,true,Nephthali,Genesis 35:25,evidencia_relacao,Balæ,Genesis 35:25,evidencia_relacao
+A0382,1,Nephthali,FILIUS_DE,Jacob,Genesis 35:25,Filii Balæ ancillæ Rachelis: Dan et Nephthali,true,Nephthali,Genesis 35:25,evidencia_relacao,Jacob,Genesis 35:26,atributo_detector
+A0383,1,Noe,AEDIFICAVIT,Altare,Genesis 8:20,Ædificavit autem Noë altare,true,Noë,Genesis 8:20,evidencia_relacao,altare,Genesis 8:20,evidencia_relacao
+A0384,1,Noe,GENUIT,Cham,Genesis 5:31,"Noë vero cum quingentorum esset annorum, genuit Sem, Cham",true,Noë,Genesis 5:31,evidencia_relacao,Cham,Genesis 5:31,evidencia_relacao
+A0384,2,Noe,GENUIT,Cham,Genesis 6:10,"Et genuit tres filios, Sem, Cham",true,Noë,Genesis 6:9,atributo_detector,Cham,Genesis 6:10,evidencia_relacao
+A0385,1,Noe,GENUIT,Japheth,Genesis 5:31,"Noë vero cum quingentorum esset annorum, genuit Sem, Cham et Japheth",true,Noë,Genesis 5:31,evidencia_relacao,Japheth,Genesis 5:31,evidencia_relacao
+A0385,2,Noe,GENUIT,Japheth,Genesis 6:10,"Et genuit tres filios, Sem, Cham et Japheth",true,Noë,Genesis 6:9,atributo_detector,Japheth,Genesis 6:10,evidencia_relacao
+A0386,1,Noe,GENUIT,Sem,Genesis 5:31,"Noë vero cum quingentorum esset annorum, genuit Sem",true,Noë,Genesis 5:31,evidencia_relacao,Sem,Genesis 5:31,evidencia_relacao
+A0386,2,Noe,GENUIT,Sem,Genesis 6:10,"Et genuit tres filios, Sem",true,Noë,Genesis 6:9,atributo_detector,Sem,Genesis 6:10,evidencia_relacao
+A0387,1,Noema,SOROR_DE,Tubalcain,Genesis 4:22,"Soror vero Tubalcain, Noëma",true,Noëma,Genesis 4:22,evidencia_relacao,Tubalcain,Genesis 4:22,evidencia_relacao
+A0388,1,Omar,FILIUS_DE,Eliphaz,Genesis 36:11,"Fueruntque Eliphaz filii: Theman, Omar",true,Omar,Genesis 36:11,evidencia_relacao,Eliphaz,Genesis 36:11,evidencia_relacao
+A0389,1,Onam,FILIUS_DE,Sobal,Genesis 36:23,"filii Sobal: Alvan et Manahat et Ebal, et Sepho et Onam",true,Onam,Genesis 36:23,evidencia_relacao,Sobal,Genesis 36:23,evidencia_relacao
+A0390,1,Onan,FILIUS_DE,Juda,Genesis 46:12,Filii Juda: Her et Onan,true,Onan,Genesis 46:12,evidencia_relacao,Juda,Genesis 46:12,evidencia_relacao
+A0391,1,Onan,MORTUUS_IN,TerraChanaan,Genesis 46:12,mortui sunt autem Her et Onan in terra Chanaan,true,Onan,Genesis 46:12,evidencia_relacao,terra Chanaan,Genesis 46:12,evidencia_relacao
+A0392,1,Oolibama,FILIA_DE,Ana,Genesis 36:2,Oolibama filiam Anæ,true,Oolibama,Genesis 36:2,evidencia_relacao,Anæ,Genesis 36:2,evidencia_relacao
+A0392,2,Oolibama,FILIA_DE,Ana,Genesis 36:14,Oolibama filiæ Anæ,true,Oolibama,Genesis 36:14,evidencia_relacao,Anæ,Genesis 36:14,evidencia_relacao
+A0392,3,Oolibama,FILIA_DE,Ana,Genesis 36:18,Oolibama filiæ Anæ,true,Oolibama,Genesis 36:18,evidencia_relacao,Anæ,Genesis 36:18,evidencia_relacao
+A0392,4,Oolibama,FILIA_DE,Ana,Genesis 36:25,"habuitque filium Dison, et filiam Oolibama",true,Oolibama,Genesis 36:25,evidencia_relacao,Ana,Genesis 36:24,versiculo_anterior
+A0393,1,Oolibama,GENUIT,Core,Genesis 36:5,Oolibama genuit Jehus et Ihelon et Core,true,Oolibama,Genesis 36:5,evidencia_relacao,Core,Genesis 36:5,evidencia_relacao
+A0394,1,Oolibama,GENUIT,Ihelon,Genesis 36:5,Oolibama genuit Jehus et Ihelon,true,Oolibama,Genesis 36:5,evidencia_relacao,Ihelon,Genesis 36:5,evidencia_relacao
+A0395,1,Oolibama,GENUIT,Jehus,Genesis 36:5,Oolibama genuit Jehus,true,Oolibama,Genesis 36:5,evidencia_relacao,Jehus,Genesis 36:5,evidencia_relacao
+A0396,1,Oolibama,UXOR_DE,Esau,Genesis 36:2,"Esau accepit uxores de filiabus Chanaan: Ada filiam Elon Hethæi, et Oolibama",true,Oolibama,Genesis 36:2,evidencia_relacao,Esau,Genesis 36:2,evidencia_relacao
+A0397,1,Opher,FILIUS_DE,Madian,Genesis 25:4,"ex Madian ortus est Epha, et Opher",true,Opher,Genesis 25:4,evidencia_relacao,Madian,Genesis 25:4,evidencia_relacao
+A0398,1,Ophim,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel et Gera et Naaman et Echi et Ros et Mophim et Ophim,true,Ophim,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0399,1,Phaleg,FILIUS_DE,Heber@Gen10:21,Genesis 10:25,Natique sunt Heber filii duo: nomen uni Phaleg,true,Phaleg,Genesis 10:25,evidencia_relacao,Heber,Genesis 10:25,evidencia_relacao
+A0400,1,Phaleg,GENUIT,Reu,Genesis 11:18,"Phaleg triginta annis, et genuit Reu",true,Phaleg,Genesis 11:18,evidencia_relacao,Reu,Genesis 11:18,evidencia_relacao
+A0401,1,Phallu,FILIUS_DE,Ruben,Genesis 46:9,Filii Ruben: Henoch et Phallu,true,Phallu,Genesis 46:9,evidencia_relacao,Ruben,Genesis 46:9,evidencia_relacao
+A0402,1,Phares,FILIUS_DE,Juda,Genesis 46:12,Filii Juda: Her et Onan et Sela et Phares,true,Phares,Genesis 46:12,evidencia_relacao,Juda,Genesis 46:12,evidencia_relacao
+A0403,1,Pheldas,FILIUS_DE,Nachor@Gen11:26,Genesis 22:22,"Cased, et Azau, Pheldas",true,Pheldas,Genesis 22:22,evidencia_relacao,Nachor,Genesis 22:20,atributo_detector
+A0404,1,Phua,FILIUS_DE,Issachar,Genesis 46:13,Filii Issachar: Thola et Phua,true,Phua,Genesis 46:13,evidencia_relacao,Issachar,Genesis 46:13,evidencia_relacao
+A0405,1,Phuth,FILIUS_DE,Cham,Genesis 10:6,"Filii autem Cham: Chus, et Mesraim, et Phuth",true,Phuth,Genesis 10:6,evidencia_relacao,Cham,Genesis 10:6,evidencia_relacao
+A0406,1,Rachel,MORTUUS_IN,TerraChanaan,Genesis 48:7,mortua est Rachel in terra Chanaan,false,Rachel,Genesis 48:7,evidencia_relacao,terra Chanaan,Genesis 48:7,evidencia_relacao
+A0407,1,Rachel,NOMINAVIT,Dan,Genesis 30:5,"ingresso ad se viro, concepit, et peperit",true,Rachel,Genesis 30:6,atributo_detector,Dan,Genesis 30:6,atributo_detector
+A0408,1,Rachel,NOMINAVIT,Joseph,Genesis 30:23,"Quæ concepit, et peperit",true,Rachelis,Genesis 30:22,atributo_detector,Joseph,Genesis 30:24,atributo_detector
+A0409,1,Rachel,NOMINAVIT,Nephthali,Genesis 30:7,"Rursumque Bala concipiens, peperit",true,Rachel,Genesis 30:8,atributo_detector,Nephthali,Genesis 30:8,atributo_detector
+A0410,1,Rachel,PEPERIT,Benjamin,Genesis 35:18,"Egrediente autem anima præ dolore, et imminente jam morte, vocavit nomen filii sui Benomi, id est, Filius doloris mei: pater vero appellavit eum Benjamin",true,Rachel,Genesis 35:16,atributo_detector,Benjamin,Genesis 35:18,evidencia_relacao
+A0411,1,Rachel,PEPERIT,Joseph,Genesis 30:23,"Quæ concepit, et peperit",true,Rachelis,Genesis 30:22,atributo_detector,Joseph,Genesis 30:24,atributo_detector
+A0412,1,Rachel,SEPULTUS_IN,Ephrata,Genesis 35:19,"Mortua est ergo Rachel, et sepulta est in via quæ ducit Ephratam",true,Rachel,Genesis 35:19,evidencia_relacao,Ephratam,Genesis 35:19,evidencia_relacao
+A0412,2,Rachel,SEPULTUS_IN,Ephrata,Genesis 48:7,"mortua est Rachel in terra Chanaan in ipso itinere, eratque vernum tempus: et ingrediebar Ephratam, et sepelivi eam juxta viam Ephratæ",false,Rachel,Genesis 48:7,evidencia_relacao,Ephratam,Genesis 48:7,evidencia_relacao
+A0413,1,Rachel,UXOR_DE,Jacob,Genesis 29:28,Rachel duxit uxorem,true,Rachel,Genesis 29:28,evidencia_relacao,Jacob,Genesis 29:20,atributo_detector
+A0413,2,Rachel,UXOR_DE,Jacob,Genesis 46:19,Rachel uxoris Jacob,true,Rachel,Genesis 46:19,evidencia_relacao,Jacob,Genesis 46:19,evidencia_relacao
+A0414,1,Rahuel,FILIUS_DE,Basemath,Genesis 36:10,Rahuel quoque filius Basemath,true,Rahuel,Genesis 36:10,evidencia_relacao,Basemath,Genesis 36:10,evidencia_relacao
+A0415,1,Rahuel,FILIUS_DE,Esau,Genesis 36:17,Rahuel filii Esau,true,Rahuel,Genesis 36:17,evidencia_relacao,Esau,Genesis 36:17,evidencia_relacao
+A0416,1,Rebecca,FILIA_DE,Bathuel,Genesis 24:15,"Rebecca egrediebatur, filia Bathuel",true,Rebecca,Genesis 24:15,evidencia_relacao,Bathuel,Genesis 24:15,evidencia_relacao
+A0416,2,Rebecca,FILIA_DE,Bathuel,Genesis 25:20,Rebeccam filiam Bathuelis,true,Rebeccam,Genesis 25:20,evidencia_relacao,Bathuelis,Genesis 25:20,evidencia_relacao
+A0417,1,Rebecca,SEPULTUS_IN,SpeluncaDuplex,Genesis 49:31,"Ibi sepelierunt eum, et Saram uxorem ejus: ibi sepultus est Isaac cum Rebecca",false,Rebecca,Genesis 49:31,evidencia_relacao,spelunca duplici,Genesis 49:29,versiculo_anterior
+A0418,1,Rebecca,SOROR_DE,Isaac,Genesis 26:7,Soror mea est,false,Rebecca,Genesis 26:8,atributo_detector,Isaac,Genesis 26:6,versiculo_anterior
+A0419,1,Rebecca,SOROR_DE,Laban,Genesis 25:20,"Rebeccam filiam Bathuelis Syri de Mesopotamia, sororem Laban",true,Rebeccam,Genesis 25:20,evidencia_relacao,Laban,Genesis 25:20,evidencia_relacao
+A0420,1,Rebecca,UXOR_DE,Isaac,Genesis 24:67,"Qui introduxit eam in tabernaculum Saræ matris suæ, et accepit eam uxorem",true,Rebecca,Genesis 24:64,atributo_detector,Isaac,Genesis 24:64,atributo_detector
+A0420,2,Rebecca,UXOR_DE,Isaac,Genesis 25:21,"Isaac Dominum pro uxore sua, eo quod esset sterilis: qui exaudivit eum, et dedit conceptum Rebeccæ",true,Rebeccæ,Genesis 25:21,evidencia_relacao,Isaac,Genesis 25:21,evidencia_relacao
+A0420,3,Rebecca,UXOR_DE,Isaac,Genesis 26:8,vidit eum jocantem cum Rebecca uxore sua,true,Rebecca,Genesis 26:8,evidencia_relacao,Isaac,Genesis 26:6,atributo_detector
+A0420,4,Rebecca,UXOR_DE,Isaac,Genesis 49:31,Isaac cum Rebecca conjuge sua,false,Rebecca,Genesis 49:31,evidencia_relacao,Isaac,Genesis 49:31,evidencia_relacao
+A0421,1,Regma,FILIUS_DE,Chus,Genesis 10:7,"Filii Chus: Saba, et Hevila, et Sabatha, et Regma",true,Regma,Genesis 10:7,evidencia_relacao,Chus,Genesis 10:7,evidencia_relacao
+A0422,1,Reu,GENUIT,Sarug,Genesis 11:20,"Reu triginta duobus annis, et genuit Sarug",true,Reu,Genesis 11:20,evidencia_relacao,Sarug,Genesis 11:20,evidencia_relacao
+A0423,1,Riphath,FILIUS_DE,Gomer,Genesis 10:3,Porro filii Gomer: Ascenez et Riphath,true,Riphath,Genesis 10:3,evidencia_relacao,Gomer,Genesis 10:3,evidencia_relacao
+A0424,1,Roma,CONCUBINA_DE,Nachor@Gen11:26,Genesis 22:24,"Concubina vero illius, nomine Roma",true,Roma,Genesis 22:24,evidencia_relacao,Nachor,Genesis 22:23,atributo_detector
+A0425,1,Roma,PEPERIT,Gaham,Genesis 22:24,"Concubina vero illius, nomine Roma, peperit Tabee, et Gaham, et Thahas, et Maacha",true,Roma,Genesis 22:24,evidencia_relacao,Gaham,Genesis 22:24,evidencia_relacao
+A0426,1,Roma,PEPERIT,Maacha,Genesis 22:24,"Concubina vero illius, nomine Roma, peperit Tabee, et Gaham, et Thahas, et Maacha",true,Roma,Genesis 22:24,evidencia_relacao,Maacha,Genesis 22:24,evidencia_relacao
+A0427,1,Roma,PEPERIT,Tabee,Genesis 22:24,"Concubina vero illius, nomine Roma, peperit Tabee, et Gaham, et Thahas, et Maacha",true,Roma,Genesis 22:24,evidencia_relacao,Tabee,Genesis 22:24,evidencia_relacao
+A0428,1,Roma,PEPERIT,Thahas,Genesis 22:24,"Concubina vero illius, nomine Roma, peperit Tabee, et Gaham, et Thahas, et Maacha",true,Roma,Genesis 22:24,evidencia_relacao,Thahas,Genesis 22:24,evidencia_relacao
+A0429,1,Ros,FILIUS_DE,Benjamin,Genesis 46:21,Filii Benjamin: Bela et Bechor et Asbel et Gera et Naaman et Echi et Ros,true,Ros,Genesis 46:21,evidencia_relacao,Benjamin,Genesis 46:21,evidencia_relacao
+A0430,1,Ruben,FILIUS_DE,Jacob,Genesis 35:23,Filii Liæ: primogenitus Ruben,true,Ruben,Genesis 35:23,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0431,1,Ruben,FILIUS_DE,Lia,Genesis 35:23,Filii Liæ: primogenitus Ruben,true,Ruben,Genesis 35:23,evidencia_relacao,Liæ,Genesis 35:23,evidencia_relacao
+A0432,1,Saba@Gen10:7#1,FILIUS_DE,Chus,Genesis 10:7,Filii Chus: Saba,true,Saba,Genesis 10:7,evidencia_relacao,Chus,Genesis 10:7,evidencia_relacao
+A0433,1,Saba@Gen10:7#2,FILIUS_DE,Regma,Genesis 10:7,Filii Regma: Saba,true,Saba,Genesis 10:7,evidencia_relacao,Regma,Genesis 10:7,evidencia_relacao
+A0434,1,Sabatacha,FILIUS_DE,Chus,Genesis 10:7,"Filii Chus: Saba, et Hevila, et Sabatha, et Regma, et Sabatacha",true,Sabatacha,Genesis 10:7,evidencia_relacao,Chus,Genesis 10:7,evidencia_relacao
+A0435,1,Sabatha,FILIUS_DE,Chus,Genesis 10:7,"Filii Chus: Saba, et Hevila, et Sabatha",true,Sabatha,Genesis 10:7,evidencia_relacao,Chus,Genesis 10:7,evidencia_relacao
+A0436,1,Sale,GENUIT,Heber@Gen10:21,Genesis 11:14,"Sale quoque vixit triginta annis, et genuit Heber",true,Sale,Genesis 11:14,evidencia_relacao,Heber,Genesis 11:14,evidencia_relacao
+A0437,1,Sallem,FILIUS_DE,Nephthali,Genesis 46:24,Filii Nephthali: Jasiel et Guni et Jeser et Sallem,true,Sallem,Genesis 46:24,evidencia_relacao,Nephthali,Genesis 46:24,evidencia_relacao
+A0438,1,Samma,FILIUS_DE,Rahuel,Genesis 36:13,"Filii autem Rahuel: Nahath et Zara, Samma",true,Samma,Genesis 36:13,evidencia_relacao,Rahuel,Genesis 36:13,evidencia_relacao
+A0439,1,Sara,MORTUUS_IN,Arbee,Genesis 23:1-2,Vixit autem Sara centum viginti septem annis. 2 Et mortua est in civitate Arbee,true,Sara,Genesis 23:1-2,evidencia_relacao,Arbee,Genesis 23:1-2,evidencia_relacao
+A0440,1,Sara,PEPERIT,Isaac,Genesis 21:2,Concepitque et peperit,true,Saram,Genesis 21:1,atributo_detector,Isaac,Genesis 21:3,atributo_detector
+A0441,1,Sara,SEPULTUS_IN,SpeluncaDuplex,Genesis 23:19,sepelivit Abraham Saram uxorem suam in spelunca agri duplici,true,Saram,Genesis 23:19,evidencia_relacao,spelunca agri duplici,Genesis 23:19,evidencia_relacao
+A0441,2,Sara,SEPULTUS_IN,SpeluncaDuplex,Genesis 25:10,"ibi sepultus est ipse, et Sara",true,Sara,Genesis 25:10,evidencia_relacao,spelunca duplici,Genesis 25:9,versiculo_anterior
+A0441,3,Sara,SEPULTUS_IN,SpeluncaDuplex,Genesis 49:31,"Ibi sepelierunt eum, et Saram",false,Saram,Genesis 49:31,evidencia_relacao,spelunca duplici,Genesis 49:29,versiculo_anterior
+A0442,1,Sara,SOROR_DE,Abraham,Genesis 20:2,Sara uxore suo: Soror mea est,false,Sara,Genesis 20:2,evidencia_relacao,Abraham,Genesis 20:1,versiculo_anterior
+A0442,2,Sara,SOROR_DE,Abraham,Genesis 20:12,"vere soror mea est, filia patris mei, et non filia matris meæ",false,Sara,Genesis 20:2,atributo_detector,Abraham,Genesis 20:11,versiculo_anterior
+A0443,1,Sara,UXOR_DE,Abraham,Genesis 20:14,Abraham: reddiditque illi Saram uxorem suam,true,Saram,Genesis 20:14,evidencia_relacao,Abraham,Genesis 20:14,evidencia_relacao
+A0443,2,Sara,UXOR_DE,Abraham,Genesis 20:18,Saram uxorem Abrahæ,true,Saram,Genesis 20:18,evidencia_relacao,Abrahæ,Genesis 20:18,evidencia_relacao
+A0443,3,Sara,UXOR_DE,Abraham,Genesis 23:19,Atque ita sepelivit Abraham Saram uxorem suam,true,Saram,Genesis 23:19,evidencia_relacao,Abraham,Genesis 23:19,evidencia_relacao
+A0443,4,Sara,UXOR_DE,Abraham,Genesis 25:10,Sara uxor ejus,true,Sara,Genesis 25:10,evidencia_relacao,Abrahæ,Genesis 25:7,atributo_detector
+A0443,5,Sara,UXOR_DE,Abraham,Genesis 49:31,"Ibi sepelierunt eum, et Saram uxorem ejus",false,Saram,Genesis 49:31,evidencia_relacao,Abraham,Genesis 49:30,versiculo_anterior
+A0444,1,Sarai,RENAMED,Sara,Genesis 17:15,"non vocabis Sarai, sed Saram",true,Sarai,Genesis 17:15,evidencia_relacao,Saram,Genesis 17:15,evidencia_relacao
+A0445,1,Sarai,SOROR_DE,Abram,Genesis 12:13,quod soror mea sis,false,Sarai,Genesis 12:11,versiculo_anterior,Abram,Genesis 12:10,atributo_detector
+A0446,1,Sarai,UXOR_DE,Abram,Genesis 11:29,"Duxerunt autem Abram et Nachor uxores: nomen uxoris Abram, Sarai",true,Sarai,Genesis 11:29,evidencia_relacao,Abram,Genesis 11:29,evidencia_relacao
+A0446,2,Sarai,UXOR_DE,Abram,Genesis 12:17,Sarai uxorem Abram,true,Sarai,Genesis 12:17,evidencia_relacao,Abram,Genesis 12:17,evidencia_relacao
+A0446,3,Sarai,UXOR_DE,Abram,Genesis 16:1,"Sarai, uxor Abram",true,Sarai,Genesis 16:1,evidencia_relacao,Abram,Genesis 16:1,evidencia_relacao
+A0447,1,Sared,FILIUS_DE,Zabulon,Genesis 46:14,Filii Zabulon: Sared,true,Sared,Genesis 46:14,evidencia_relacao,Zabulon,Genesis 46:14,evidencia_relacao
+A0448,1,Sarug,GENUIT,Nachor@Gen11:22,Genesis 11:22,"Sarug triginta annis, et genuit Nachor",true,Sarug,Genesis 11:22,evidencia_relacao,Nachor,Genesis 11:22,evidencia_relacao
+A0449,1,Saul,FILIUS_DE,Simeon,Genesis 46:10,"Filii Simeon: Jamuel et Jamin et Ahod, et Jachin et Sohar, et Saul",true,Saul,Genesis 46:10,evidencia_relacao,Simeon,Genesis 46:10,evidencia_relacao
+A0450,1,Saul@Gen36:37,REX_DE,Edom@Gen32:3,Genesis 36:37,Hoc quoque mortuo regnavit pro eo Saul,true,Saul,Genesis 36:37,evidencia_relacao,Edom,Genesis 36:31,atributo_detector
+A0451,1,Sebeon,FILIUS_DE,Seir@Gen36:20,Genesis 36:20,"Isti sunt filii Seir Horræi, habitatores terræ: Lotan, et Sobal, et Sebeon",true,Sebeon,Genesis 36:20,evidencia_relacao,Seir,Genesis 36:20,evidencia_relacao
+A0452,1,Sela,FILIUS_DE,Juda,Genesis 46:12,Filii Juda: Her et Onan et Sela,true,Sela,Genesis 46:12,evidencia_relacao,Juda,Genesis 46:12,evidencia_relacao
+A0453,1,Sella,GENUIT,Tubalcain,Genesis 4:22,Sella quoque genuit Tubalcain,true,Sella,Genesis 4:22,evidencia_relacao,Tubalcain,Genesis 4:22,evidencia_relacao
+A0454,1,Sella,UXOR_DE,Lamech@Gen4:18,Genesis 4:19,"Qui accepit duas uxores, nomen uni Ada, et nomen alteri Sella",true,Sella,Genesis 4:19,evidencia_relacao,Lamech,Genesis 4:18,versiculo_anterior
+A0455,1,Sem,FILIUS_DE,Noe,Genesis 9:18,"filii Noë, qui egressi sunt de arca, Sem",true,Sem,Genesis 9:18,evidencia_relacao,Noë,Genesis 9:18,evidencia_relacao
+A0456,1,Sem,GENUIT,Arphaxad,Genesis 11:11,"Sem, postquam genuit Arphaxad",true,Sem,Genesis 11:11,evidencia_relacao,Arphaxad,Genesis 11:11,evidencia_relacao
+A0457,1,Semeber,REX_DE,Seboim,Genesis 14:2,Semeber regem Seboim,true,Semeber,Genesis 14:2,evidencia_relacao,Seboim,Genesis 14:2,evidencia_relacao
+A0458,1,Semla,REX_DE,Edom@Gen32:3,Genesis 36:36,"Cumque mortuus esset Adad, regnavit pro eo Semla",true,Semla,Genesis 36:36,evidencia_relacao,Edom,Genesis 36:31,atributo_detector
+A0459,1,Semron,FILIUS_DE,Issachar,Genesis 46:13,Filii Issachar: Thola et Phua et Job et Semron,true,Semron,Genesis 46:13,evidencia_relacao,Issachar,Genesis 46:13,evidencia_relacao
+A0460,1,Sennaab,REX_DE,Adama,Genesis 14:2,Sennaab regem Adamæ,true,Sennaab,Genesis 14:2,evidencia_relacao,Adamæ,Genesis 14:2,evidencia_relacao
+A0461,1,Sephion,FILIUS_DE,Gad,Genesis 46:16,Filii Gad: Sephion,true,Sephion,Genesis 46:16,evidencia_relacao,Gad,Genesis 46:16,evidencia_relacao
+A0462,1,Sepho,FILIUS_DE,Sobal,Genesis 36:23,"filii Sobal: Alvan et Manahat et Ebal, et Sepho",true,Sepho,Genesis 36:23,evidencia_relacao,Sobal,Genesis 36:23,evidencia_relacao
+A0463,1,Sepho@Gen36:11,FILIUS_DE,Eliphaz,Genesis 36:11,"Fueruntque Eliphaz filii: Theman, Omar, Sepho",true,Sepho,Genesis 36:11,evidencia_relacao,Eliphaz,Genesis 36:11,evidencia_relacao
+A0464,1,Seth,GENUIT,Enos,Genesis 5:6,"Seth centum quinque annis, et genuit Enos",true,Seth,Genesis 5:6,evidencia_relacao,Enos,Genesis 5:6,evidencia_relacao
+A0465,1,Seth,NOMINAVIT,Enos,Genesis 4:26,"Seth natus est filius, quem vocavit Enos",true,Seth,Genesis 4:26,evidencia_relacao,Enos,Genesis 4:26,evidencia_relacao
+A0466,1,Sichem@Gen33:19,FILIUS_DE,Hemor,Genesis 34:2,Sichem filius Hemor,true,Sichem,Genesis 34:2,evidencia_relacao,Hemor,Genesis 34:2,evidencia_relacao
+A0467,1,Simeon,FILIUS_DE,Jacob,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon",true,Simeon,Genesis 35:23,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0468,1,Simeon,FILIUS_DE,Lia,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon",true,Simeon,Genesis 35:23,evidencia_relacao,Liæ,Genesis 35:23,evidencia_relacao
+A0469,1,Sobal,FILIUS_DE,Seir@Gen36:20,Genesis 36:20,"Isti sunt filii Seir Horræi, habitatores terræ: Lotan, et Sobal",true,Sobal,Genesis 36:20,evidencia_relacao,Seir,Genesis 36:20,evidencia_relacao
+A0470,1,Sohar,FILIUS_DE,Simeon,Genesis 46:10,"Filii Simeon: Jamuel et Jamin et Ahod, et Jachin et Sohar",true,Sohar,Genesis 46:10,evidencia_relacao,Simeon,Genesis 46:10,evidencia_relacao
+A0471,1,Sue,FILIUS_DE,Abraham,Genesis 25:2,"quæ peperit ei Zamran et Jecsan, et Madan, et Madian, et Jesboc, et Sue",true,Sue,Genesis 25:2,evidencia_relacao,Abraham,Genesis 25:1,atributo_detector
+A0472,1,Suni,FILIUS_DE,Gad,Genesis 46:16,Filii Gad: Sephion et Haggi et Suni,true,Suni,Genesis 46:16,evidencia_relacao,Gad,Genesis 46:16,evidencia_relacao
+A0473,1,Tenebræ,HAS_NAME,Noctem,Genesis 1:5,"Appellavitque lucem Diem, et tenebras Noctem",true,tenebras,Genesis 1:5,evidencia_relacao,Noctem,Genesis 1:5,evidencia_relacao
+A0474,1,Terra,PRODUCES,Herba,Genesis 1:12,"Et protulit terra herbam virentem, et facientem semen juxta genus suum, lignumque faciens fructum, et habens unumquodque sementem secundum speciem suam.",true,terra,Genesis 1:12,evidencia_relacao,herbam,Genesis 1:12,evidencia_relacao
+A0475,1,Terra,PRODUCES,Lignum,Genesis 1:12,"Et protulit terra herbam virentem, et facientem semen juxta genus suum, lignumque faciens fructum, et habens unumquodque sementem secundum speciem suam.",true,terra,Genesis 1:12,evidencia_relacao,lignumque,Genesis 1:12,evidencia_relacao
+A0476,1,Thamar,UXOR_DE,Her,Genesis 38:6,"Dedit autem Judas uxorem primogenito suo Her, nomine Thamar",true,Thamar,Genesis 38:6,evidencia_relacao,Her,Genesis 38:6,evidencia_relacao
+A0477,1,Thamna@Gen36:12,CONCUBINA_DE,Eliphaz,Genesis 36:12,Thamna concubina Eliphaz,true,Thamna,Genesis 36:12,evidencia_relacao,Eliphaz,Genesis 36:12,evidencia_relacao
+A0478,1,Thamna@Gen36:12,PEPERIT,Amalech,Genesis 36:12,quæ peperit ei Amalech,true,Thamna,Genesis 36:12,atributo_detector,Amalech,Genesis 36:12,evidencia_relacao
+A0479,1,Thamna@Gen36:22,SOROR_DE,Lotan,Genesis 36:22,"soror Lotan, Thamna",true,Thamna,Genesis 36:22,evidencia_relacao,Lotan,Genesis 36:22,evidencia_relacao
+A0480,1,Thare,GENUIT,Abram,Genesis 11:26,"Thare septuaginta annis, et genuit Abram",true,Thare,Genesis 11:26,evidencia_relacao,Abram,Genesis 11:26,evidencia_relacao
+A0481,1,Thare,GENUIT,Aran,Genesis 11:26,"Thare septuaginta annis, et genuit Abram, et Nachor, et Aran",true,Thare,Genesis 11:26,evidencia_relacao,Aran,Genesis 11:26,evidencia_relacao
+A0482,1,Thare,GENUIT,Nachor@Gen11:26,Genesis 11:26,"Thare septuaginta annis, et genuit Abram, et Nachor",true,Thare,Genesis 11:26,evidencia_relacao,Nachor,Genesis 11:26,evidencia_relacao
+A0483,1,Thare,MORTUUS_IN,Haran,Genesis 11:32,"facti sunt dies Thare ducentorum quinque annorum, et mortuus est in Haran",true,Thare,Genesis 11:32,evidencia_relacao,Haran,Genesis 11:32,evidencia_relacao
+A0484,1,Tharsis,FILIUS_DE,Javan,Genesis 10:4,Filii autem Javan: Elisa et Tharsis,true,Tharsis,Genesis 10:4,evidencia_relacao,Javan,Genesis 10:4,evidencia_relacao
+A0485,1,Thema,FILIUS_DE,Ismael,Genesis 25:15,"Hadar, et Thema",true,Thema,Genesis 25:15,evidencia_relacao,Ismaëlis,Genesis 25:13,atributo_detector
+A0486,1,Theman,FILIUS_DE,Eliphaz,Genesis 36:11,Fueruntque Eliphaz filii: Theman,true,Theman,Genesis 36:11,evidencia_relacao,Eliphaz,Genesis 36:11,evidencia_relacao
+A0487,1,Thiras,FILIUS_DE,Japheth,Genesis 10:2,"Filii Japheth: Gomer, et Magog, et Madai, et Javan, et Thubal, et Mosoch, et Thiras",true,Thiras,Genesis 10:2,evidencia_relacao,Japheth,Genesis 10:2,evidencia_relacao
+A0488,1,Thogorma,FILIUS_DE,Gomer,Genesis 10:3,Porro filii Gomer: Ascenez et Riphath et Thogorma,true,Thogorma,Genesis 10:3,evidencia_relacao,Gomer,Genesis 10:3,evidencia_relacao
+A0489,1,Thola,FILIUS_DE,Issachar,Genesis 46:13,Filii Issachar: Thola,true,Thola,Genesis 46:13,evidencia_relacao,Issachar,Genesis 46:13,evidencia_relacao
+A0490,1,Thubal,FILIUS_DE,Japheth,Genesis 10:2,"Filii Japheth: Gomer, et Magog, et Madai, et Javan, et Thubal",true,Thubal,Genesis 10:2,evidencia_relacao,Japheth,Genesis 10:2,evidencia_relacao
+A0491,1,Us,FILIUS_DE,Aram,Genesis 10:23,Filii Aram: Us,true,Us,Genesis 10:23,evidencia_relacao,Aram,Genesis 10:23,evidencia_relacao
+A0492,1,Zabulon,FILIUS_DE,Jacob,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas, et Issachar, et Zabulon",true,Zabulon,Genesis 35:23,evidencia_relacao,Jacob,Genesis 35:22,atributo_detector
+A0493,1,Zabulon,FILIUS_DE,Lia,Genesis 35:23,"Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas, et Issachar, et Zabulon",true,Zabulon,Genesis 35:23,evidencia_relacao,Liæ,Genesis 35:23,evidencia_relacao
+A0494,1,Zamran,FILIUS_DE,Abraham,Genesis 25:2,quæ peperit ei Zamran,true,Zamran,Genesis 25:2,evidencia_relacao,Abraham,Genesis 25:1,atributo_detector
+A0495,1,Zara@Gen36:13,FILIUS_DE,Rahuel,Genesis 36:13,Filii autem Rahuel: Nahath et Zara,true,Zara,Genesis 36:13,evidencia_relacao,Rahuel,Genesis 36:13,evidencia_relacao
+A0496,1,Zara@Gen38:30,FILIUS_DE,Juda,Genesis 46:12,Filii Juda: Her et Onan et Sela et Phares et Zara,true,Zara,Genesis 46:12,evidencia_relacao,Juda,Genesis 46:12,evidencia_relacao
+A0497,1,Zavan,FILIUS_DE,Eser,Genesis 36:27,"filii Eser: Balaan, et Zavan",true,Zavan,Genesis 36:27,evidencia_relacao,Eser,Genesis 36:27,evidencia_relacao
+A0498,1,Zelpha,ANCILLA_DE,Lia,Genesis 29:23-24,"Liam filiam suam introduxit ad eum, 24 dans ancillam filiæ, Zelpham",true,Zelpham,Genesis 29:23-24,evidencia_relacao,Liam,Genesis 29:23-24,evidencia_relacao
+A0498,2,Zelpha,ANCILLA_DE,Lia,Genesis 30:9,"Sentiens Lia quod parere desiisset, Zelpham",true,Zelpham,Genesis 30:9,evidencia_relacao,Lia,Genesis 30:9,evidencia_relacao
+A0498,3,Zelpha,ANCILLA_DE,Lia,Genesis 35:26,Zelphæ ancillæ Liæ,true,Zelphæ,Genesis 35:26,evidencia_relacao,Liæ,Genesis 35:26,evidencia_relacao
+A0499,1,Zelpha,PEPERIT,Aser,Genesis 30:12,Peperit,true,Zelpha,Genesis 30:12,atributo_detector,Aser,Genesis 30:13,atributo_detector
+A0500,1,Zelpha,PEPERIT,Gad,Genesis 30:10,Qua post conceptum edente filium,true,Zelpham,Genesis 30:9,atributo_detector,Gad,Genesis 30:11,atributo_detector
+A0501,1,Zelpha,UXOR_DE,Jacob,Genesis 37:2,Zelphæ uxorum patris sui,true,Zelphæ,Genesis 37:2,evidencia_relacao,Jacob,Genesis 37:1,atributo_detector
+A0502,1,Ælam,FILIUS_DE,Sem,Genesis 10:22,Filii Sem: Ælam,true,Ælam,Genesis 10:22,evidencia_relacao,Sem,Genesis 10:22,evidencia_relacao

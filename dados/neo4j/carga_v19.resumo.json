@@ -1,0 +1,42 @@
+{
+ "chunks": 211,
+ "citacoes": 709,
+ "entidades": 389,
+ "entidades_por_rotulo": {
+  "Gens": 15,
+  "Indeterminado": 33,
+  "Locus": 27,
+  "Persona": 314
+ },
+ "no_chunk": 1530,
+ "relacoes": 502,
+ "relacoes_por_tipo": {
+  "AEDIFICAVIT": 1,
+  "ANCILLA_DE": 4,
+  "CAUSES_APPEARANCE_OF": 1,
+  "COMMANDS_EXISTENCE_OF": 12,
+  "CONCUBINA_DE": 3,
+  "CREATED": 20,
+  "FILIA_DE": 12,
+  "FILIUS_DE": 218,
+  "FRATER_DE": 9,
+  "GENUIT": 66,
+  "HABITAVIT_IN": 7,
+  "HAS_NAME": 7,
+  "MIGRAVIT_AD": 4,
+  "MIGRAVIT_DE": 2,
+  "MORTUUS_IN": 6,
+  "NAMED": 7,
+  "NOMINAVIT": 16,
+  "PATER_DE": 3,
+  "PATER_GENTIS": 13,
+  "PEPERIT": 30,
+  "PRODUCES": 3,
+  "RENAMED": 3,
+  "REX_DE": 18,
+  "SEPULTUS_IN": 8,
+  "SOROR_DE": 8,
+  "UXOR_DE": 21
+ },
+ "versiculos": 1530
+}

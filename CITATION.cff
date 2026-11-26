@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Se usar estes dados ou este código, cite-os como abaixo e cite também a edição-fonte (references)."
+title: "Grafo de conhecimento de Gênesis 1–50 (Vulgata Clementina, ed. Tweedale)"
+abstract: >-
+  Grafo de pessoas, lugares, povos e relações de Gênesis 1–50 extraído da Biblia Sacra juxta Vulgatam Clementinam
+  (ed. Michael Tweedale) por detectores determinísticos; cada relação traz o versículo, o trecho latino literal, as
+  formas das duas pontas e a modalidade (narração, fala divina, ordem, fala de personagem).
+type: dataset
+version: 1.0.0
+# date-released: <A PREENCHER: data da release, AAAA-MM-DD>
+license: CC-BY-4.0
+authors:
+  - given-names: "Gustavo"
+    family-names: "Guimarães Zardo"
+repository-code: "https://github.com/Gustavo-Zardo/vulgata-genesis-grafo"
+# identifiers:
+#   - type: doi
+#     value: <A PREENCHER: DOI do Zenodo>
+keywords:
+  - Vulgate
+  - Genesis
+  - knowledge graph
+  - Latin
+  - Neo4j
+references:
+  - type: book
+    title: "Biblia Sacra juxta Vulgatam Clementinam. Editio electronica"
+    editors:
+      - given-names: "Michael"
+        family-names: "Tweedale"
+    year: 2005
+    publisher:
+      name: "Clementine Text Project"
+    location:
+      name: "London"
+    notes: >-
+      Texto em domínio público (Clementine Text Project); aprovação da CBCEW de 9 jan. 2006. Citações literais;
+      correções de extração do PDF (trema, letra separada, hífen de quebra) listadas em FONTE.md.

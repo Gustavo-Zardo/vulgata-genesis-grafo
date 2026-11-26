@@ -1,0 +1,61 @@
+entidade,atributo,valor,conta_como_fato,modalidades,referencias,evidencias,detalhes
+Abraham,duracao_vida,175,true,narrada,Genesis 25:7,"[""Fuerunt autem dies vitæ Abrahæ, centum septuaginta quinque anni""]",{}
+Abraham,morte,True,true,narrada,Genesis 25:7-8,"[""Fuerunt autem dies vitæ Abrahæ, centum septuaginta quinque anni. 8 Et deficiens mortuus est""]",{}
+Abram,gentilico,Hebræo,true,narrada,Genesis 14:13,"[""nuntiavit Abram Hebræo""]",{}
+Adad,morte,True,true,narrada,Genesis 36:36,"[""Cumque mortuus esset Adad""]",{}
+Adam,duracao_vida,930,true,narrada,Genesis 5:5,"[""factum est omne tempus quod vixit Adam, anni nongenti triginta""]",{}
+Adam,morte,True,true,narrada,Genesis 5:5,"[""factum est omne tempus quod vixit Adam, anni nongenti triginta, et mortuus est""]",{}
+Aran,morte,True,true,narrada,Genesis 11:28,"[""Mortuusque est Aran""]",{}
+Babel,nomen_loci,Babel,true,narrada,Genesis 11:9,"[""vocatum est nomen ejus Babel""]",{}
+Bela@Gen36:32,morte,True,true,narrada,Genesis 36:33,"[""Mortuus est autem Bela""]",{}
+Benjamin,nome_dado,Benomi,true,narrada,Genesis 35:18,"[""vocavit nomen filii sui Benomi, id est, Filius doloris mei""]","{""agente"": ""Rachel"", ""ancora_evidencia"": ""cum parturiret Rachel"", ""ancora_referencia"": ""Genesis 35:16"", ""nota"": ""nome dado pela mãe ao morrer; o pai o chamou Benjamin («id est, Filius dextræ»)"", ""sentido_literal"": ""Filius doloris mei""}"
+Bersabee,nomen_loci,Bersabee,true,narrada,Genesis 21:31,"[""vocatus est locus ille Bersabee""]",{}
+Cainan,duracao_vida,910,true,narrada,Genesis 5:14,"[""facti sunt omnes dies Cainan nongenti decem anni""]",{}
+Cainan,morte,True,true,narrada,Genesis 5:14,"[""facti sunt omnes dies Cainan nongenti decem anni, et mortuus est""]",{}
+Debora,morte,True,true,narrada,Genesis 35:8,"[""mortua est Debora""]",{}
+DominusVidet,nomen_loci,Dominus videt,true,narrada,Genesis 22:14,"[""Appellavitque nomen loci illius, Dominus videt""]",{}
+Enos,duracao_vida,905,true,narrada,Genesis 5:11,"[""Factique sunt omnes dies Enos nongenti quinque anni""]",{}
+Enos,morte,True,true,narrada,Genesis 5:11,"[""Factique sunt omnes dies Enos nongenti quinque anni, et mortuus est""]",{}
+Henoch@Gen5:18,duracao_vida,365,true,narrada,Genesis 5:23,"[""facti sunt omnes dies Henoch trecenti sexaginta quinque anni""]",{}
+Her,morte,True,true,narrada,Genesis 46:12,"[""mortui sunt autem Her""]",{}
+Isaac,duracao_vida,180,true,narrada,Genesis 35:28,"[""Et completi sunt dies Isaac centum octoginta annorum""]",{}
+Isaac,morte,True,true,narrada,Genesis 35:28-29,"[""Et completi sunt dies Isaac centum octoginta annorum. 29 Consumptusque ætate mortuus est""]",{}
+Ismael,duracao_vida,137,true,narrada,Genesis 25:17,"[""Et facti sunt anni vitæ Ismaëlis centum triginta septem""]",{}
+Ismael,morte,True,true,narrada,Genesis 25:17,"[""Et facti sunt anni vitæ Ismaëlis centum triginta septem, deficiensque mortuus est""]",{}
+Jabel,papel,pater habitantium in tentoriis atque pastorum,true,narrada,Genesis 4:20,"[""Jabel, qui fuit pater habitantium in tentoriis, atque pastorum""]","{""papel_literal"": ""qui fuit pater habitantium in tentoriis, atque pastorum""}"
+Jacob,duracao_vida,147,true,narrada,Genesis 47:28,"[""factique sunt omnes dies vitæ illius, centum quadraginta septem annorum""]",{}
+Jacob,morte,True,true,narrada,Genesis 49:32,"[""collegit pedes suos super lectulum, et obiit""]",{}
+Jared,duracao_vida,962,true,narrada,Genesis 5:20,"[""facti sunt omnes dies Jared nongenti sexaginta duo anni""]",{}
+Jared,morte,True,true,narrada,Genesis 5:20,"[""facti sunt omnes dies Jared nongenti sexaginta duo anni, et mortuus est""]",{}
+Jobab@Gen36:33,morte,True,true,narrada,Genesis 36:34,"[""Cumque mortuus esset Jobab""]",{}
+Joseph,duracao_vida,110,true,narrada,Genesis 50:22|Genesis 50:25,"[""vixitque centum decem annis"", ""mortuus est, expletis centum decem vitæ suæ annis""]",{}
+Joseph,morte,True,true,narrada,Genesis 50:25,"[""mortuus est""]",{}
+Joseph,nome_dado,Salvator mundi,true,narrada,Genesis 41:45,"[""Vertitque nomen ejus, et vocavit eum, lingua ægyptiaca, Salvatorem mundi""]","{""agente"": ""Pharao@Gen37:36"", ""ancora_evidencia"": ""Dixit quoque rex ad Joseph: Ego sum Pharao"", ""ancora_referencia"": ""Genesis 41:44"", ""lingua"": ""ægyptiaca"", ""nota"": ""o nome egípcio original não aparece na Vulgata; o texto traduz o sentido do nome dado pelo faraó («lingua ægyptiaca»)"", ""sentido_literal"": ""Salvatorem mundi""}"
+Jubal,papel,pater canentium cithara et organo,true,narrada,Genesis 4:21,"[""Jubal: ipse fuit pater canentium cithara et organo""]","{""papel_literal"": ""ipse fuit pater canentium cithara et organo""}"
+Lamech@Gen5:25,duracao_vida,777,true,narrada,Genesis 5:31,"[""facti sunt omnes dies Lamech septingenti septuaginta septem anni""]",{}
+Lamech@Gen5:25,morte,True,true,narrada,Genesis 5:31,"[""facti sunt omnes dies Lamech septingenti septuaginta septem anni, et mortuus est""]",{}
+Malaleel,duracao_vida,895,true,narrada,Genesis 5:17,"[""facti sunt omnes dies Malaleel octingenti nonaginta quinque anni""]",{}
+Malaleel,morte,True,true,narrada,Genesis 5:17,"[""facti sunt omnes dies Malaleel octingenti nonaginta quinque anni, et mortuus est""]",{}
+Mambre@Gen14:13,gentilico,Amorrhæi,true,narrada,Genesis 14:13,"[""in convalle Mambre Amorrhæi""]",{}
+Mathusala,duracao_vida,969,true,narrada,Genesis 5:27,"[""facti sunt omnes dies Mathusala nongenti sexaginta novem anni""]",{}
+Mathusala,morte,True,true,narrada,Genesis 5:27,"[""facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est""]",{}
+Melchisedech,papel,sacerdos Dei altissimi,true,narrada,Genesis 14:18,"[""Melchisedech rex Salem, proferens panem et vinum, erat enim sacerdos Dei altissimi""]","{""papel_literal"": ""sacerdos Dei altissimi""}"
+Noe,duracao_vida,950,true,narrada,Genesis 9:28-29,"[""Vixit autem Noë post diluvium trecentis quinquaginta annis. 29 Et impleti sunt omnes dies ejus nongentorum quinquaginta annorum""]",{}
+Noe,morte,True,true,narrada,Genesis 9:28-29,"[""Vixit autem Noë post diluvium trecentis quinquaginta annis. 29 Et impleti sunt omnes dies ejus nongentorum quinquaginta annorum: et mortuus est""]",{}
+Onan,morte,True,true,narrada,Genesis 46:12,"[""mortui sunt autem Her et Onan""]",{}
+PuteusViventisEtVidentisMe,nomen_loci,Puteum viventis et videntis me,true,narrada,Genesis 16:14,"[""appellavit puteum illum Puteum viventis et videntis me""]",{}
+Putiphar,papel,eunuchus Pharaonis,true,narrada,Genesis 37:36|Genesis 39:1,"[""Putiphari eunucho Pharaonis, magistro militum"", ""Putiphar eunuchus Pharaonis, princeps exercitus""]","{""papel_literal"": ""eunucho Pharaonis, magistro militum""}"
+Putiphare,papel,sacerdos Heliopoleos,true,narrada,Genesis 41:45|Genesis 41:50|Genesis 46:20,"[""Putiphare sacerdotis Heliopoleos""]","{""papel_literal"": ""sacerdotis Heliopoleos""}"
+Rachel,morte,True,true,narrada,Genesis 35:19,"[""Mortua est ergo Rachel""]",{}
+Rachel,morte,True,false,fala_humana,Genesis 48:7,"[""mortua est Rachel""]",{}
+Sara,duracao_vida,127,true,narrada,Genesis 23:1,"[""Vixit autem Sara centum viginti septem annis""]",{}
+Sara,morte,True,true,narrada,Genesis 23:1-2,"[""Vixit autem Sara centum viginti septem annis. 2 Et mortua est""]",{}
+Segor,nomen_loci,Segor,true,narrada,Genesis 19:22,"[""vocatum est nomen urbis illius Segor""]",{}
+Segor,outro_nome,Bala,true,narrada,Genesis 14:2|Genesis 14:8,"[""Balæ, ipsa est Segor"", ""Balæ, quæ est Segor""]","{""forma_literal"": ""Balæ"", ""identificacao_literal"": ""ipsa est Segor""}"
+Seth,duracao_vida,912,true,narrada,Genesis 5:8,"[""facti sunt omnes dies Seth nongentorum duodecim annorum""]",{}
+Seth,morte,True,true,narrada,Genesis 5:8,"[""facti sunt omnes dies Seth nongentorum duodecim annorum, et mortuus est""]",{}
+Thadal,papel,rex gentium,true,narrada,Genesis 14:1|Genesis 14:9,"[""Thadal rex gentium"", ""Thadal regem Gentium""]","{""papel_literal"": ""rex gentium""}"
+Thare,duracao_vida,205,true,narrada,Genesis 11:32,"[""facti sunt dies Thare ducentorum quinque annorum""]",{}
+Thare,morte,True,true,narrada,Genesis 11:32,"[""facti sunt dies Thare ducentorum quinque annorum, et mortuus est""]",{}
+Tubalcain,papel,malleator et faber in cuncta opera æris et ferri,true,narrada,Genesis 4:22,"[""Tubalcain, qui fuit malleator et faber in cuncta opera æris et ferri""]","{""papel_literal"": ""qui fuit malleator et faber in cuncta opera æris et ferri""}"
+ViventisEtVidentis,nomen_loci,Viventis et videntis,true,narrada,Genesis 24:62,"[""puteum, cujus nomen est Viventis et videntis""]",{}

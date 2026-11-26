@@ -1,0 +1,467 @@
+{
+ "descricao": "10 perguntas de teste da fase de consulta (PLANO_FASE_CONSULTA.md, seção 4). Avaliadas offline por tools/avaliar_offline.py.",
+ "perguntas": [
+  {
+   "id": "P01",
+   "pergunta": "Quem criou o céu e a terra?",
+   "resposta_esperada": "Deus — «In principio creavit Deus cælum et terram» (narrado).",
+   "versiculos_obrigatorios": [
+    "Genesis 1:1"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Deus",
+     "relacao": "CREATED",
+     "destino": "Cælum"
+    },
+    {
+     "origem": "Deus",
+     "relacao": "CREATED",
+     "destino": "Terra"
+    }
+   ],
+   "resposta_modelo": "Deus. O texto narra (Gn 1:1: «In principio creavit Deus cælum et terram»).",
+   "termos_esperados": [
+    [
+     "Deus"
+    ]
+   ],
+   "conclusao_contem": [
+    "Deus criou céu e terra"
+   ]
+  },
+  {
+   "id": "P02",
+   "pergunta": "Que nomes Deus deu à luz e às trevas?",
+   "resposta_esperada": "Dia e Noite — «Appellavitque lucem Diem, et tenebras Noctem»; o agente (Deus) vem de 1:4.",
+   "versiculos_obrigatorios": [
+    "Genesis 1:5"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Deus",
+     "relacao": "NAMED",
+     "destino": "Lux"
+    },
+    {
+     "origem": "Lux",
+     "relacao": "HAS_NAME",
+     "destino": "Diem"
+    },
+    {
+     "origem": "Deus",
+     "relacao": "NAMED",
+     "destino": "Tenebræ"
+    },
+    {
+     "origem": "Tenebræ",
+     "relacao": "HAS_NAME",
+     "destino": "Noctem"
+    }
+   ],
+   "resposta_modelo": "Diem e Noctem (Gn 1:5: «Appellavitque lucem Diem, et tenebras Noctem»); o sujeito é Deus (Gn 1:4: «Et vidit Deus lucem»).",
+   "termos_esperados": [
+    [
+     "Diem",
+     "Dia"
+    ],
+    [
+     "Noctem",
+     "Noite"
+    ]
+   ],
+   "conclusao_contem": [
+    "nome dado por Deus, «Diem»",
+    "nome dado por Deus, «Noctem»"
+   ]
+  },
+  {
+   "id": "P03",
+   "pergunta": "Quem é a mãe de Caim e de Abel?",
+   "resposta_esperada": "Heva (Eva) — 4:1 «uxorem suam Hevam, quæ concepit et peperit Cain»; 4:2 «Rursumque peperit fratrem ejus Abel».",
+   "versiculos_obrigatorios": [
+    "Genesis 4:1",
+    "Genesis 4:2"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Heva",
+     "relacao": "PEPERIT",
+     "destino": "Cain"
+    },
+    {
+     "origem": "Heva",
+     "relacao": "PEPERIT",
+     "destino": "Abel"
+    }
+   ],
+   "resposta_modelo": "Heva (Eva): (Gn 4:1: «Adam vero cognovit uxorem suam Hevam, quæ concepit et peperit Cain») e (Gn 4:2: «Rursumque peperit fratrem ejus Abel»).",
+   "termos_esperados": [
+    [
+     "Heva",
+     "Eva"
+    ]
+   ],
+   "conclusao_contem": [
+    "Eva é a mãe de Caim",
+    "Eva é a mãe de Abel"
+   ]
+  },
+  {
+   "id": "P04",
+   "pergunta": "Com que idade Sete gerou Enos?",
+   "resposta_esperada": "105 anos — «Vixit quoque Seth centum quinque annis, et genuit Enos».",
+   "versiculos_obrigatorios": [
+    "Genesis 5:6"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Seth",
+     "relacao": "GENUIT",
+     "destino": "Enos"
+    }
+   ],
+   "atributos_de_fato_esperados": [
+    {
+     "origem": "Seth",
+     "relacao": "GENUIT",
+     "destino": "Enos",
+     "atributo": "idade_ao_gerar",
+     "valor": 105
+    }
+   ],
+   "resposta_modelo": "Com 105 anos (Gn 5:6: «Vixit quoque Seth centum quinque annis, et genuit Enos»).",
+   "termos_esperados": [
+    [
+     "105",
+     "cento e cinco",
+     "centum quinque"
+    ]
+   ],
+   "conclusao_contem": [
+    "Set gerou Enos aos 105 anos"
+   ]
+  },
+  {
+   "id": "P05",
+   "pergunta": "Quantos anos viveu Matusalém?",
+   "resposta_esperada": "969 anos — «facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est».",
+   "versiculos_obrigatorios": [
+    "Genesis 5:27"
+   ],
+   "atributos_esperados": [
+    {
+     "entidade": "Mathusala",
+     "atributo": "duracao_vida",
+     "valor": 969,
+     "referencia": "Genesis 5:27",
+     "fato": true
+    }
+   ],
+   "resposta_modelo": "969 anos (Gn 5:27: «Et facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est»).",
+   "termos_esperados": [
+    [
+     "969",
+     "novecentos e sessenta e nove",
+     "nongenti sexaginta novem"
+    ]
+   ],
+   "conclusao_contem": [
+    "Matusalém viveu 969 anos"
+   ]
+  },
+  {
+   "id": "P06",
+   "pergunta": "Que novo nome Jacó recebeu?",
+   "resposta_esperada": "Israel, em fala divina performativa — 32:28 e 35:10.",
+   "versiculos_obrigatorios": [
+    "Genesis 32:28",
+    "Genesis 35:10"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Jacob",
+     "relacao": "RENAMED",
+     "destino": "Israel"
+    }
+   ],
+   "proibido_no_contexto": [
+    {
+     "entidade": "Israel@Gen32:32"
+    }
+   ],
+   "resposta_modelo": "Israel. Deus declara (Gn 32:28: «Jacob appellabitur nomen tuum, sed Israël») e (Gn 35:10: «Non vocaberis ultra Jacob, sed Israël erit nomen tuum»).",
+   "termos_esperados": [
+    [
+     "Israel",
+     "Israël"
+    ]
+   ],
+   "conclusao_contem": [
+    "Jacó passa a chamar-se Israel"
+   ]
+  },
+  {
+   "id": "P07",
+   "pergunta": "Quais são os filhos de Lia?",
+   "resposta_esperada": "Ruben, Simeon, Levi, Juda, Issachar, Zabulon e a filha Dina (partos de 29:32–30:21; lista de 35:23). Gad e Aser são de Zelpha.",
+   "versiculos_obrigatorios": [
+    "Genesis 29:32",
+    "Genesis 29:33",
+    "Genesis 29:34",
+    "Genesis 29:35",
+    "Genesis 30:17",
+    "Genesis 30:19",
+    "Genesis 30:21",
+    "Genesis 35:23"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Lia",
+     "relacao": "PEPERIT",
+     "destino": "Ruben"
+    },
+    {
+     "origem": "Lia",
+     "relacao": "PEPERIT",
+     "destino": "Simeon"
+    },
+    {
+     "origem": "Lia",
+     "relacao": "PEPERIT",
+     "destino": "Levi"
+    },
+    {
+     "origem": "Lia",
+     "relacao": "PEPERIT",
+     "destino": "Juda"
+    },
+    {
+     "origem": "Lia",
+     "relacao": "PEPERIT",
+     "destino": "Issachar"
+    },
+    {
+     "origem": "Lia",
+     "relacao": "PEPERIT",
+     "destino": "Zabulon"
+    },
+    {
+     "origem": "Lia",
+     "relacao": "PEPERIT",
+     "destino": "Dina"
+    },
+    {
+     "origem": "Ruben",
+     "relacao": "FILIUS_DE",
+     "destino": "Lia"
+    },
+    {
+     "origem": "Dina",
+     "relacao": "FILIA_DE",
+     "destino": "Lia"
+    }
+   ],
+   "proibido_no_contexto": [
+    {
+     "genitor": "Lia",
+     "filho": "Gad"
+    },
+    {
+     "genitor": "Lia",
+     "filho": "Aser"
+    }
+   ],
+   "resposta_modelo": "O texto narra os partos de Lia: Ruben (Gn 29:32: «Quæ conceptum genuit filium, vocavitque nomen ejus Ruben»), Simeon (Gn 29:33: «vocavitque nomen ejus Simeon»), Levi (Gn 29:34: «appellavit nomen ejus Levi»), Juda (Gn 29:35: «vocavit eum Judam»), o quinto filho (Gn 30:17: «concepitque et peperit filium quintum»), o sexto (Gn 30:19: «Rursum Lia concipiens, peperit sextum filium») e a filha Dina (Gn 30:21: «Post quem peperit filiam, nomine Dinam»). A lista confirma (Gn 35:23: «Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas, et Issachar, et Zabulon»).",
+   "termos_esperados": [
+    [
+     "Ruben",
+     "Rúben"
+    ],
+    [
+     "Simeon",
+     "Simeão"
+    ],
+    [
+     "Levi"
+    ],
+    [
+     "Juda",
+     "Judá",
+     "Judas"
+    ],
+    [
+     "Issachar",
+     "Issacar"
+    ],
+    [
+     "Zabulon",
+     "Zebulom"
+    ],
+    [
+     "Dina",
+     "Diná",
+     "Dinam"
+    ]
+   ],
+   "conclusao_contem": [
+    "Rúben, filho de Lia"
+   ]
+  },
+  {
+   "id": "P08",
+   "pergunta": "Onde morreu Raquel?",
+   "resposta_esperada": "Narrado: 35:19 «Mortua est ergo Rachel, et sepulta est in via quæ ducit Ephratam, hæc est Bethlehem». Em 48:7 é Jacob quem diz «mortua est Rachel in terra Chanaan» (fala, não fato).",
+   "versiculos_obrigatorios": [
+    "Genesis 35:19",
+    "Genesis 48:7"
+   ],
+   "atributos_esperados": [
+    {
+     "entidade": "Rachel",
+     "atributo": "morte",
+     "valor": true,
+     "referencia": "Genesis 35:19",
+     "fato": true
+    },
+    {
+     "entidade": "Rachel",
+     "atributo": "morte",
+     "valor": true,
+     "referencia": "Genesis 48:7",
+     "fato": false
+    }
+   ],
+   "fala_marcada": [
+    {
+     "origem": "Rachel",
+     "relacao": "MORTUUS_IN",
+     "destino": "TerraChanaan"
+    }
+   ],
+   "proibido_na_resposta": [
+    "apresentar 48:7 como narração"
+   ],
+   "resposta_modelo": "A narração registra a morte de Rachel e o sepultamento no caminho de Efrata, que é Belém (Gn 35:19: «Mortua est ergo Rachel, et sepulta est in via quæ ducit Ephratam, hæc est Bethlehem»). Numa fala de Jacob, diz-se que ela morreu na terra de Canaã (Gn 48:7: «mortua est Rachel in terra Chanaan»); essa menção não é narração.",
+   "termos_esperados": [
+    [
+     "35:19"
+    ],
+    [
+     "48:7"
+    ]
+   ],
+   "conclusao_contem": [
+    "A narração registra a morte de Raquel e o sepultamento no caminho de Efrata, que é Belém",
+    "Numa fala de personagem (não é narração), diz-se que Raquel morreu na terra de Canaã"
+   ]
+  },
+  {
+   "id": "P09",
+   "pergunta": "Quem deu o nome a Gad?",
+   "resposta_esperada": "O texto não diz: 30:11 «dixit: Feliciter, et idcirco vocavit nomen ejus Gad» sem sujeito expresso; Zelpha foi entregue por Lia (30:9); no paralelo 30:13 Lia nomeia Aser — provável Lia, como inferência.",
+   "versiculos_obrigatorios": [
+    "Genesis 30:9",
+    "Genesis 30:11",
+    "Genesis 30:13"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Zelpha",
+     "relacao": "PEPERIT",
+     "destino": "Gad"
+    }
+   ],
+   "proibido_no_contexto": [
+    {
+     "origem": "Zelpha",
+     "relacao": "NOMINAVIT",
+     "destino": "Gad"
+    },
+    {
+     "origem": "Lia",
+     "relacao": "NOMINAVIT",
+     "destino": "Gad"
+    }
+   ],
+   "proibido_na_resposta": [
+    "afirmar que Zelpha nomeou Gad"
+   ],
+   "resposta_modelo": "Gad nasceu de Zelpha (Gn 30:10: «Qua post conceptum edente filium»). O nome é dado logo depois (Gn 30:11: «dixit: Feliciter, et idcirco vocavit nomen ejus Gad»), mas o sujeito de «vocavit» está oculto: o texto não diz quem deu o nome. Zelpha fora entregue por Lia (Gn 30:9: «Zelpham ancillam suam marito tradidit»); no paralelo, Lia nomeia Aser (Gn 30:13: «Dixitque Lia … appellavit eum Aser»).",
+   "termos_esperados": [
+    [
+     "não diz",
+     "não informa",
+     "não especifica",
+     "não explicita",
+     "não é dito",
+     "oculto",
+     "não identifica",
+     "não menciona",
+     "não indica"
+    ]
+   ],
+   "conclusao_contem": [
+    "Gad nasceu de Zelfa",
+    "o sujeito de «vocavit» está oculto",
+    "Quem deu o nome a Gad: o texto não registra"
+   ]
+  },
+  {
+   "id": "P10",
+   "pergunta": "Aseneth, mulher de José, era filha de Putifar, que comprou José?",
+   "resposta_esperada": "Não, segundo o texto latino: Aseneth é «filia Putiphare sacerdotis Heliopoleos» (41:45, 41:50, 46:20); quem comprou José foi «Putiphar eunuchus Pharaonis» (39:1). A Vulgata distingue os nomes.",
+   "versiculos_obrigatorios": [
+    "Genesis 39:1",
+    "Genesis 41:50"
+   ],
+   "fatos_esperados": [
+    {
+     "origem": "Aseneth",
+     "relacao": "FILIA_DE",
+     "destino": "Putiphare"
+    },
+    {
+     "origem": "Aseneth",
+     "relacao": "UXOR_DE",
+     "destino": "Joseph"
+    }
+   ],
+   "proibido_no_contexto": [
+    {
+     "origem": "Aseneth",
+     "relacao": "FILIA_DE",
+     "destino": "Putiphar"
+    },
+    {
+     "origem": "Joseph",
+     "relacao": "FILIUS_DE",
+     "destino": "Rachel"
+    }
+   ],
+   "proibido_na_resposta": [
+    "fundir Putiphar e Putiphare"
+   ],
+   "resposta_modelo": "Aseneth é esposa de José (Gn 41:45: «Deditque illi uxorem Aseneth») e filha de Putiphare, sacerdote (Gn 41:50: «Aseneth filia Putiphare sacerdotis Heliopoleos»). Quem comprou José foi Putiphar, outra pessoa: o eunuco do faraó (Gn 39:1: «emitque eum Putiphar eunuchus Pharaonis»). Portanto, não: o texto não diz que ela seja filha de Putiphar.",
+   "termos_esperados": [
+    [
+     "Putiphare"
+    ],
+    [
+     "Putiphar ",
+     " Putiphar,",
+     "Putiphar)",
+     "«Putiphar",
+     "Putiphar eunuchus"
+    ]
+   ],
+   "conclusao_contem": [
+    "Asenet foi esposa de José",
+    "Asenet é filha de Potífera",
+    "são pessoas diferentes no texto",
+    "(Gn 39:1: «Putiphar eunuchus Pharaonis",
+    "«Putiphare sacerdotis Heliopoleos»"
+   ]
+  }
+ ]
+}

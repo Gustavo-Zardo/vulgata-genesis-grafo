@@ -18,6 +18,31 @@ Fala de personagem **não** conta como fato.
 - **Repositório:** <https://github.com/Gustavo-Zardo/vulgata-genesis-grafo>
 - **DOI (todas as versões):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); versão 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582)
 
+## Por que este projeto
+
+Este projeto nasceu do desejo de construir uma ferramenta de ajuda ao estudo da Bíblia **focada na verdade**: que responda a perguntas sobre a Escritura mostrando sempre de onde vem cada afirmação, sem inventar, sem parafrasear livremente e sem atribuir ao texto o que ele não diz.
+
+Assistentes de IA falam da Bíblia com fluência, mas muitas vezes misturam fontes ou afirmam com segurança o que o texto não sustenta. Aqui o caminho é o oposto: **nenhuma afirmação sem o trecho que a sustenta**, e o que o texto não diz é declarado como tal. As relações são extraídas por regras determinísticas e revisadas por uma pessoa. A IA não é o juiz.
+
+### Para onde vai
+
+Gênesis, na Vulgata Clementina, é a primeira etapa de um caminho mais longo:
+
+1. **A Vulgata inteira**, livro por livro, com o mesmo método.
+2. **Os textos nas línguas originais** (hebraico, aramaico e grego) e uma **comparação entre a Vulgata e os originais**.
+3. **A doutrina da Igreja Católica.**
+4. **Os comentários dos Padres da Igreja.**
+
+A ferramenta estará completa quando reunir todo esse material, para **responder a perguntas** e para **apoiar a meditação** sobre passagens e livros da Bíblia.
+
+Cada camada será uma **fonte separada e identificada**. A resposta dirá sempre se uma afirmação vem do texto bíblico, dos originais, do ensino da Igreja ou de um Padre, sem misturar uns com os outros.
+
+Não há prazo: a prioridade é a exatidão, não a velocidade. Cada etapa será publicada como uma nova versão, com o seu DOI, quando estiver revisada.
+
+**Para quem:** quem estuda a Bíblia (estudantes, catequistas, seminaristas, pesquisadores) e quem deseja meditar a Escritura com fidelidade ao texto e à Tradição.
+
+**O que este projeto não é:** não é uma tradução nem um novo comentário, e não substitui o Magistério nem a orientação de um sacerdote. É uma ferramenta de consulta que mostra o que cada fonte diz.
+
 ## Números
 
 | | |

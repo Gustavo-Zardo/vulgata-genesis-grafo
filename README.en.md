@@ -18,6 +18,31 @@ A character's speech does **not** count as fact.
 - **Repository:** <https://github.com/Gustavo-Zardo/vulgata-genesis-grafo>
 - **DOI (all versions):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); version 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582)
 
+## Why this project
+
+This project was born of the desire to build a tool to help with the study of the Bible **focused on the truth**: one that answers questions about Scripture always showing where each statement comes from, without inventing, without paraphrasing freely and without attributing to the text what it does not say.
+
+AI assistants speak about the Bible fluently, but they often mix sources or state with confidence what the text does not support. Here the path is the opposite: **no statement without the passage that supports it**, and what the text does not say is declared as such. The relations are extracted by deterministic rules and reviewed by a person. AI is not the judge.
+
+### Where it is going
+
+Genesis, in the Clementine Vulgate, is the first stage of a longer path:
+
+1. **The whole Vulgate**, book by book, with the same method.
+2. **The texts in the original languages** (Hebrew, Aramaic and Greek) and a **comparison between the Vulgate and the originals**.
+3. **The doctrine of the Catholic Church.**
+4. **The commentaries of the Fathers of the Church.**
+
+The tool will be complete when it brings together all this material, to **answer questions** and to **support meditation** on passages and books of the Bible.
+
+Each layer will be a **separate, identified source**. The answer will always say whether a statement comes from the biblical text, from the originals, from the teaching of the Church or from a Father, without mixing one with another.
+
+There is no deadline: the priority is accuracy, not speed. Each stage will be published as a new version, with its own DOI, once it has been reviewed.
+
+**For whom:** those who study the Bible (students, catechists, seminarians, researchers) and those who wish to meditate on Scripture with fidelity to the text and to Tradition.
+
+**What this project is not:** it is not a translation nor a new commentary, and it does not replace the Magisterium or the guidance of a priest. It is a reference tool that shows what each source says.
+
 ## Figures
 
 | | |

@@ -5,6 +5,10 @@ Versionamento:
 - **minor:** checkpoint novo com relações ou atributos novos;
 - **patch:** correção de dados, metadados ou documentação.
 
+## [Não lançado]
+
+- README: seção sobre o objetivo e o rumo do projeto; dados e grafo inalterados.
+
 ## 1.0.1 — 2026-11-26
 
 - Metadados: DOI do Zenodo e data; dados e grafo idênticos à 1.0.0.

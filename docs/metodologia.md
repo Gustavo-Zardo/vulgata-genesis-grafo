@@ -1,11 +1,13 @@
 # Metodologia
 
-## 1. Fonte única
+## 1. Fonte desta versão
 
 O grafo é 100% derivado do texto da *Biblia Sacra juxta Vulgatam Clementinam*, ed. Tweedale ([FONTE.md](../FONTE.md)).
 Não se importa nenhuma entidade, relação, cronologia ou metadado de outras bases, traduções, dicionários ou
 comentários. Ferramentas de análise do latim são permitidas, desde que toda tripla tenha como evidência um trecho
 literal da edição.
+
+Nesta versão, a única fonte é a Vulgata Clementina (ed. Tweedale). Camadas futuras (textos originais, doutrina da Igreja, Padres da Igreja) entrarão como fontes separadas e identificadas; nenhuma afirmação de uma camada será apresentada como se viesse de outra (ver README, «Para onde vai»).
 
 ## 2. Ingestão
 
@@ -72,6 +74,8 @@ passa por uma guarda que recusa:
 - fala tratada como narração;
 - parentesco, nomeação ou lugar ausentes do grafo;
 - citação que não está no texto.
+
+As respostas por código são a referência do projeto. No modo opcional por modelo, a redação é do modelo, sob a guarda descrita acima; em caso de divergência, vale a resposta por código.
 
 ## 8. Reprodução
 

@@ -5,7 +5,7 @@ vale com evidência literal da edição; as que revogaram outras estão indicada
 
 ## Princípios
 
-- **Fonte única:** só o texto da edição Tweedale. Nada de outras bases, traduções ou dicionários.
+- **Uma fonte por camada:** nesta versão, só o texto da edição Tweedale; nada de outras bases, traduções ou dicionários. Camadas futuras serão separadas e identificadas.
 - **Detector conservador:** canonicalização por dicionário explícito, sem regras genéricas de declinação, e sem
   expandir objetos coordenados além do que cada molde prevê.
 - **Política do grafo:** SUPPORTED = só tripla de detector. A relação proposta só pelo modelo fica fora. Em conflito
@@ -90,5 +90,5 @@ vale com evidência literal da edição; as que revogaram outras estão indicada
 - **Nomes exibidos:** forma das Bíblias católicas traduzidas da Vulgata (Pe. Matos Soares, Ave-Maria); na dúvida, a
   mais próxima do latim. As formas hebraicas e protestantes ficam só como variantes de busca: Segor, não Zoar; Zelfa,
   não Zilpa.
-- O texto de outros livros não entra nas respostas. Para nomes ausentes de Gênesis, só a primeira ocorrência na
+- Nesta versão, o texto de outros livros não entra nas respostas. Para nomes ausentes de Gênesis, só a primeira ocorrência na
   Vulgata (ex.: «Moyses», Êxodo 2:10), sem texto.

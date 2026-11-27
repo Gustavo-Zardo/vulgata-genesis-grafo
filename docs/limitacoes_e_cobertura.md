@@ -17,7 +17,7 @@ nomes de lugar e outros atributos de pessoa. Cada uma é atestada por um trecho 
 - **Identificações de lugar sem nó:** 14:3 «vallem Silvestrem, quæ nunc est mare salis», 14:7 «fontem Misphat, ipsa
   est Cades», 14:17 «valle Save, quæ est vallis regis».
 - **Títulos e cargos** além de rei e dos papéis registrados: o faraó como «rex», «princeps».
-- **Outros livros:** só Gênesis. O léxico cobre a edição inteira apenas para reconhecer nomes.
+- **Outros livros:** nesta versão, só Gênesis. O léxico cobre a edição inteira apenas para reconhecer nomes.
 
 ## Cobertura por trecho
 
@@ -29,7 +29,7 @@ nomes de lugar e outros atributos de pessoa. Cada uma é atestada por um trecho 
   - Gn 36/38;
   - Gn 14 (reis).
 
-  Não houve revisão versículo a versículo de Gn 25–50 para todos os tipos. Pode haver relações explícitas ainda não
+  Nesta versão, não houve revisão versículo a versículo de Gn 25–50 para todos os tipos. Pode haver relações explícitas ainda não
   capturadas.
 
 ## Outras limitações
@@ -39,7 +39,7 @@ nomes de lugar e outros atributos de pessoa. Cada uma é atestada por um trecho 
   tripla.
 - **A modalidade** depende de marcas de 1ª e 2ª pessoa e de «dixit». Falas longas sem essas marcas podem passar por
   narração.
-- **Os nomes em português** (`dados/consulta/apelidos_pt.json`) são da camada de consulta, não do grafo. As 25
-  entradas marcadas com `"revisado": false` ainda aguardam revisão.
+- **Os nomes em português** (`dados/consulta/apelidos_pt.json`) são da camada de consulta, não do grafo. As 241
+  entradas de `apelidos_pt.json` estão revisadas. Os 75 nomes ainda exibidos na forma latina serão conferidos com a edição do Pe. Matos Soares numa próxima versão.
 - **A consulta por modelo** (Open WebUI + Ollama) é opcional. A qualidade dela depende do modelo; as respostas por
-  código não dependem.
+  código não dependem. As respostas por código são a referência do projeto. No modo opcional por modelo, a redação é do modelo, sob a guarda descrita em [metodologia.md](metodologia.md), seção 7; em caso de divergência, vale a resposta por código.

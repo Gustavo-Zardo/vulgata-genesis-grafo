@@ -37,17 +37,32 @@ def carregar_chunks(caminho=CHUNKS_OFICIAIS):
 _TREMA = str.maketrans("ëïüËÏÜ", "eiuEIU")
 
 
+# (2026-12-25, pedido do usuário) palavras comuns que terminam em «que» mas NÃO são nome + enclítico: «usque» não é
+# «Us» + «-que» (antes, «Quem foi Uz?» listava 12 versículos com «usque»). Lista explícita, conferida no texto.
+PALAVRAS_COM_QUE = frozenset({"usque"})
+
+
 def regex_forma(forma):
-    """Regex literal da forma, tolerante só a trema e ao enclítico "-que" (mesma regra de tools/evidencia_pontas)."""
+    """Regex literal da forma, tolerante só a trema e ao enclítico "-que" (mesma regra de tools/evidencia_pontas).
+
+    Palavra inteira (2026-12-25): a 1ª letra guarda a caixa da forma (nome com maiúscula não casa palavra minúscula:
+    «Us» × «usque», «Her» × «heri»); o enclítico não vale quando forma + «que» é uma palavra comum (PALAVRAS_COM_QUE)."""
     partes = []
-    for ch in str(forma).replace("¨", "").translate(_TREMA):
+    for k, ch in enumerate(str(forma).replace("¨", "").translate(_TREMA)):
         if ch == " ":
             partes.append(r"\s+")
         elif ch.lower() in "eiu":
-            partes.append({"e": "[eëEË]", "i": "[iïIÏ]", "u": "[uüUÜ]"}[ch.lower()])
+            variantes = {"e": "eë", "i": "iï", "u": "uü"}[ch.lower()]
+            if k == 0:   # 1ª letra: só a caixa da forma
+                variantes = variantes.upper() if ch.isupper() else variantes
+            else:
+                variantes = variantes + variantes.upper()
+            partes.append("[" + variantes + "]")
         else:
             partes.append(re.escape(ch))
-    return r"(?<![\wæœÆŒ])" + "".join(partes) + r"(?:que)?(?![\wæœÆŒ])"
+    base = str(forma).replace("¨", "").translate(_TREMA).lower()
+    enclitico = "" if base + "que" in PALAVRAS_COM_QUE else "(?:que)?"
+    return r"(?<![\wæœÆŒ])" + "".join(partes) + enclitico + r"(?![\wæœÆŒ])"
 
 
 def formas_do_repositorio(ident):

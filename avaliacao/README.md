@@ -19,7 +19,7 @@ Campos por linha:
 Categorias:
 - **`o_texto_nao_diz`** (94): em algum item, a resposta diz que nem o texto nem o grafo registram, que o texto não
   afirma, ou que o nome não aparece em Gênesis. Ex.: «Quem deu o nome a Abel?», «Abraão teve dois filhos?».
-- **`fala_de_personagem`** (40): a resposta separa a fala da narração. Ex.: 48:7 e 49:31, fala de Jacob; 14:19,
+- **`fala_de_personagem`** (39): a resposta separa a fala da narração. Ex.: 48:7 e 49:31, fala de Jacob; 14:19,
   Melquisedec.
 - **`inferencia_marcada`** (10) e **`deducao_marcada`** (41): a resposta acrescenta algo que o texto não diz, marcado
   como inferência ou dedução e nunca como fato.

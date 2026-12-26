@@ -30,7 +30,9 @@ INTRO_FALA = re.compile(r"\b(?:" + VERBOS_FALA + r")\b[^:.;?!]*:", re.I)
 MARCADORES = re.compile(
     r"\b(?:ego|mihi|me|meus|mea|meum|mei|meo|meam|meos|meas|meis|nos|nobis|noster|nostra|nostrum|"
     r"nostri|nostro|nostram|tu|tibi|te|tuus|tua|tuum|tui|tuo|tuam|tuos|tuas|tuis|vos|vobis|vester|"
-    r"vestra|vestrum|vestri|vestro|mecum|tecum|nobiscum|vobiscum)\b", re.I)
+    r"vestra|vestrum|vestri|vestro|mecum|tecum|nobiscum|vobiscum|"
+    # (2026-12-25, pedido do usuário) possessivos que faltavam: 18:4 «lavate pedes vestros» saía como narração
+    r"nostros|nostras|nostris|vestram|vestros|vestras|vestris)\b", re.I)
 _CONECTIVOS = r"(?:autem|vero|ergo|igitur|enim|quoque|itaque)"
 _NOME = r"([A-ZÆŒ][a-zæœëïü]+)"
 # maiúsculas que não são nome (início de frase): não contam como falante
@@ -242,6 +244,84 @@ SEGUNDAS_INTRODUCOES = {
     "Genesis 38:21": ("Respondentibus cunctis:", "os homens do lugar", "Genesis 38:21", "interrogavit homines loci illius"),
 }
 
+# (2026-12-25, pedido do usuário) fala direta dentro de trecho marcado narração: versículo começa no meio da fala e só
+# depois vem um verbo de fala (18:5, 31:29…), verbo de fala fora da lista (dixerat, loquebantur, sciscitati sunt,
+# subjunxit, interrogatus, inquiunt…) ou discurso que reconta falas (como 24:35-49: tudo é fala do falante do discurso).
+# Só os casos sem dúvida; corte literal por versículo (as partes, juntas, reproduzem o versículo: conferido por teste).
+# Falante: None = «não identificado pelo código» (como os vizinhos do mesmo diálogo); com nome só pela regra de
+# identificação (2026-12-19), com a âncora literal. Ficam fora, de propósito: 16:13 (nome dado em forma de fala) e
+# 22:14 («dicitur»: provérbio, não fala de personagem).
+_ABRAAO_18 = ("Abraão", "Genesis 18:27", "Respondensque Abraham, ait")
+CORTES_EXPLICITOS = {
+    "Genesis 18:5": [("fala", "Ponamque buccellam panis, et confortate cor vestrum: postea transibitis: idcirco enim "
+                              "declinastis ad servum vestrum.", None),
+                     ("narração", "Qui dixerunt:", None), ("fala", "Fac ut locutus es.", None)],
+    "Genesis 18:18": [("fala", "cum futurus sit in gentem magnam, ac robustissimam, et benedicendæ sint in illo omnes "
+                               "nationes terræ?", ("Deus", "Genesis 18:17", "Dixitque Dominus"))],
+    "Genesis 18:24": [("fala", "si fuerint quinquaginta justi in civitate, peribunt simul? et non parces loco illi propter "
+                               "quinquaginta justos, si fuerint in eo?", None)],
+    "Genesis 18:27": [("narração", "Respondensque Abraham, ait:", None),
+                      ("fala", "Quia semel cœpi, loquar ad Dominum meum, cum sim pulvis et cinis.", _ABRAAO_18)],
+    "Genesis 18:28": [("fala", "Quid si minus quinquaginta justis quinque fuerint? delebis, propter quadraginta quinque, "
+                               "universam urbem?", _ABRAAO_18),
+                      ("narração", "Et ait:", None), ("fala", "Non delebo, si invenero ibi quadraginta quinque.", None)],
+    "Genesis 20:5": [("fala", "nonne ipse dixit mihi: Soror mea est: et ipsa ait: Frater meus est? In simplicitate cordis "
+                              "mei, et munditia manuum mearum feci hoc.",
+                      ("Abimelec", "Genesis 20:4", "Abimelech vero non tetigerat eam, et ait"))],
+    "Genesis 24:7": [("fala", "Dominus Deus cæli, qui tulit me de domo patris mei, et de terra nativitatis meæ, qui locutus "
+                              "est mihi, et juravit mihi, dicens: Semini tuo dabo terram hanc: ipse mittet angelum suum "
+                              "coram te, et accipies inde uxorem filio meo:", ("Abraão", "Genesis 24:6", "Dixitque Abraham"))],
+    "Genesis 24:30": [("narração", "Cumque vidisset inaures et armillas in manibus sororis suæ, et audisset cuncta verba "
+                                   "referentis:", None),
+                      ("fala", "Hæc locutus est mihi homo:",
+                       ("Rebeca", "Genesis 24:29", "Habebat autem Rebecca fratrem nomine Laban")),
+                      ("narração", "venit ad virum qui stabat juxta camelos, et prope fontem aquæ:", None)],
+    "Genesis 24:58": [("narração", "Cumque vocata venisset, sciscitati sunt:", None),
+                      ("fala", "Vis ire cum homine isto?", None), ("narração", "Quæ ait:", None), ("fala", "Vadam.", None)],
+    "Genesis 27:36": [("narração", "At ille subjunxit:", None),
+                      ("fala", "Juste vocatum est nomen ejus Jacob: supplantavit enim me en altera vice: primogenita mea "
+                               "ante tulit, et nunc secundo surripuit benedictionem meam.", None),
+                      ("narração", "Rursumque ad patrem:", None), ("fala", "Numquid non reservasti,", None),
+                      ("narração", "ait,", None), ("fala", "et mihi benedictionem?", None)],
+    "Genesis 29:6": [("fala", "Sanusne est?", None), ("narração", "inquit.", None), ("fala", "Valet,", None),
+                     ("narração", "inquiunt:", None), ("fala", "et ecce Rachel filia ejus venit cum grege suo.", None)],
+    "Genesis 31:11": [("fala", "Dixitque angelus Dei ad me in somnis: Jacob? Et ego respondi: Adsum.", None)],
+    "Genesis 31:29": [("fala", "valet manus mea reddere tibi malum: sed Deus patris vestri heri dixit mihi: Cave ne loquaris "
+                               "contra Jacob quidquam durius.", None)],
+    "Genesis 32:20": [("fala", "Et addetis: Ipse quoque servus tuus Jacob iter nostrum insequitur. Dixit enim: Placabo illum "
+                               "muneribus quæ præcedunt, et postea videbo illum: forsitan propitiabitur mihi.", None)],
+    "Genesis 37:13": [("narração", "dixit ad eum Israël:", None),
+                      ("fala", "Fratres tui pascunt oves in Sichimis: veni, mittam te ad eos.", None),
+                      ("narração", "Quo respondente,", None)],
+    "Genesis 37:14": [("fala", "Præsto sum,", None), ("narração", "ait ei:", None),
+                      ("fala", "Vade, et vide si cuncta prospera sint erga fratres tuos, et pecora: et renuntia mihi quid "
+                               "agatur.", None),
+                      ("narração", "Missus de valle Hebron, venit in Sichem:", None)],
+    "Genesis 37:19": [("narração", "et mutuo loquebantur:", None), ("fala", "Ecce somniator venit:", None)],
+    "Genesis 37:20": [("fala", "venite, occidamus eum, et mittamus in cisternam veterem: dicemusque: Fera pessima devoravit "
+                               "eum: et tunc apparebit quid illi prosint somnia sua.", None)],
+    "Genesis 42:4": [("narração", "Benjamin domi retento a Jacob, qui dixerat fratribus ejus:", None),
+                     ("fala", "Ne forte in itinere quidquam patiatur mali:",
+                      ("Jacob", "Genesis 42:4", "a Jacob, qui dixerat fratribus ejus"))],
+    "Genesis 42:31": [("fala", "Cui respondimus: Pacifici sumus, nec ullas molimur insidias.", None)],
+    "Genesis 42:33": [("fala", "Qui ait nobis: Sic probabo quod pacifici sitis: fratrem vestrum unum dimittite apud me, et "
+                               "cibaria domibus vestris necessaria sumite, et abite,", None)],
+    "Genesis 43:5": [("fala", "sin autem non vis, non ibimus: vir enim, ut sæpe diximus, denuntiavit nobis, dicens: Non "
+                              "videbitis faciem meam absque fratre vestro minimo.", None)],
+    "Genesis 44:25": [("fala", "Et dixit pater noster: Revertimini, et emite nobis parum tritici.", None)],
+    "Genesis 44:28": [("fala", "Egressus est unus, et dixistis: Bestia devoravit eum: et hucusque non comparet.", None)],
+    "Genesis 44:32": [("fala", "Ego proprie servus tuus sim qui in meam hunc recepi fidem, et spopondi dicens: Nisi reduxero "
+                               "eum, peccati reus ero in patrem meum omni tempore.", None)],
+    "Genesis 47:8": [("narração", "et interrogatus ab eo:", None),
+                     ("fala", "Quot sunt dies annorum vitæ tuæ?", None)],
+    "Genesis 47:30": [("fala", "sed dormiam cum patribus meis, et auferas me de terra hac, condasque in sepulchro majorum "
+                               "meorum.", None),
+                      ("narração", "Cui respondit Joseph:", None), ("fala", "Ego faciam quod jussisti.", "José")],
+    "Genesis 50:5": [("fala", "eo quod pater meus adjuraverit me dicens: En morior: in sepulchro meo, quod fodi mihi in terra "
+                              "Chanaan, sepelies me. Ascendam igitur, et sepeliam patrem meum, ac revertar.",
+                      ("José", "Genesis 50:4", "locutus est Joseph ad familiam Pharaonis"))],
+}
+
 GLOSA = re.compile(r"\bid est,[^.:;]*", re.I)
 # «inquit» entre vírgulas, no meio da fala («Delebo, inquit, hominem», 6:7; «Habeo, inquit, famulam», 30:3)
 INCISO = re.compile(r"(?<=,)\s*(?:inquit|inquiunt|ait|aiunt)\s*,", re.I)
@@ -359,6 +439,18 @@ def _cortes(texto):
 def partes(ref, texto, falante_de_nome=None):
     """[(tipo, trecho, falante | None, ancora | None)] que reproduzem o versículo. falante_de_nome(forma latina) ->
     nome exibido de uma PESSOA (ou None)."""
+    if ref in CORTES_EXPLICITOS:   # (2026-12-25) corte literal: só se o texto for o do versículo
+        cortes = CORTES_EXPLICITOS[ref]
+        if " ".join(" ".join(x for _, x, _ in cortes).split()) == " ".join(texto.split()):
+            res = []
+            for tipo, x, fal in cortes:
+                if tipo == "narração":
+                    res.append(("narração", x, None, None))
+                elif isinstance(fal, tuple):
+                    res.append(("fala", x, fal[0], (fal[1], fal[2])))
+                else:
+                    res.append(("fala", x, fal, None))
+            return res
     d = discurso(ref)
     c_, v_ = _cv(ref)
     if d and any(cap == c_ and a <= v_ <= b for cap, a, b in DISCURSOS_INTEIROS):

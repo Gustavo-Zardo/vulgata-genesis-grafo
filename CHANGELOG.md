@@ -34,6 +34,13 @@ etapa do Êxodo.
   texto o informa, com a palavra do próprio texto.
 - **Perguntas novas respondidas por código:** onde alguém morreu, onde foi sepultado, menções de objetos ligados a uma
   pessoa (a túnica de José), perfil de coisas (a árvore da ciência do bem e do mal, a dupla caverna).
+- **Correções antes da publicação:** os trechos dos perfis só casam o nome como palavra inteira («Quem foi Uz?» não traz
+  mais versículos com «usque»); falas diretas que estavam dentro de trechos marcados como narração passam a ser
+  separadas (Gn 29:6, e Gn 42:4, fala de Jacob); Basemat, que o texto dá como filha de Elon (Gn 26:34) e de Ismael
+  (Gn 36:3), aparece em duas linhas, com a nota «o texto dá dois pais, em versículos diferentes», e não mais como
+  «filha de Ismael e de Elon»; «Adão deu à mulher o nome de Eva»; os dois Putifar voltam a «é descrito como “…” (papel
+  no texto)»; quando todos os trechos da busca já estão citados no perfil, a resposta diz isso, em vez de «a busca não
+  encontrou trechos».
 - **Nomes exibidos** pela edição do Pe. Matos Soares de ortografia atualizada (Jacob, Ruben, Lot, Madian, Hebron…),
   também as glosas («grandes peixes», «elemento árido», «dupla caverna»). As formas antigas continuam valendo na busca.
 

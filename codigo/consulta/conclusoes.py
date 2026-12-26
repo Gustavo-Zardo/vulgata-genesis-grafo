@@ -959,6 +959,19 @@ def _pares_nomeacao(f):
     return pares
 
 
+NOTA_DOIS_PAIS = "o texto dá dois pais, em versículos diferentes"
+
+
+def _filiacoes_divergentes(x, fatos):
+    """FILIA_DE/FILIUS_DE de x sem papel do genitor, com dois ou mais genitores que não são mãe (mulher pelo grafo ou
+    PEPERIT): Basemath 26:34 × 36:3 (decisão do usuário, 2026-11-17, dúvida 3). [] se não houver divergência."""
+    sem_papel = [f for f in fatos if f.relacao in ("FILIA_DE", "FILIUS_DE") and f.origem == x and f.fato
+                 and not f.atributos.get("genitor")]
+    sem_papel = [f for f in sem_papel if not feminino(f.destino, fatos) and not any(
+        g.relacao == "PEPERIT" and g.origem == f.destino and g.destino == x for g in fatos)]
+    return sem_papel if len({f.destino for f in sem_papel}) >= 2 else []
+
+
 def _itens_filhos(pessoa, fatos, N, nome_grupo):
     """Filhos de uma pessoa (ids da mesma pessoa pela RENAMED), POR CÓDIGO (2026-11-19, uso real): um filho por linha,
     na ordem do texto, com a citação literal do vínculo com o genitor (a ocorrência de fato mais antiga, com a âncora),
@@ -973,6 +986,22 @@ def _itens_filhos(pessoa, fatos, N, nome_grupo):
     for filho, fs in links.items():
         narr = sorted((f for f in fs if f.fato), key=lambda f: _ordem(f.ocorrencias_fato()[0][0]) if f.ocorrencias_fato()
                       else (999, 0))
+        divergentes = _filiacoes_divergentes(filho, fatos)
+        if narr and any(f in divergentes for f in narr):
+            # (2026-12-25, pedido do usuário) dois pais em versículos diferentes (Basemath: «filiam Elon» 26:34 ×
+            # «filiam Ismaël» 36:3): «filha de X e de Y» trataria os dois como pai e mãe. Uma linha por pai, na ordem do
+            # texto, e a nota no fim; o grafo não muda
+            linhas_div = []
+            for f in sorted(divergentes, key=lambda f: _ordem(_cits(f)[0][0]) if _cits(f) else (999, 0)):
+                pares = _principal(f, _cits(f))
+                rel = "filha" if f.relacao == "FILIA_DE" else "filho"
+                linhas_div.append((f, f"{N(filho)} é {rel} de {N(f.destino)} {_txt_cits(pares)}", pares))
+            # as linhas ficam juntas numa conclusão (o filtro de relevância não separa um pai do outro)
+            ordem = _ordem(linhas_div[0][2][0][0]) if linhas_div[0][2] else (999, 0)
+            frase = ".\n- ".join(fr for _, fr, _ in linhas_div) + f"; {NOTA_DOIS_PAIS}."
+            falas.append(((ordem, 0, ordem, 0), Conclusao(frase, citacoes=[pr for *_, ps in linhas_div for pr in ps],
+                                                          relacoes=[f.chave for f, _, _ in linhas_div])))
+            continue
         if narr:
             # (2026-11-19) no texto: 1 citação do vínculo com o genitor (a principal), 1 por outro genitor e a da
             # nomeação, no máximo 3; âncoras e as demais só no rodapé (citacoes)

@@ -402,7 +402,11 @@ class Consulta:
             versos.sort(key=lambda p: tuple(int(x) for x in re.findall(r"\d+", p[0])[:2]))
         tipos_partes = [next((e.tipo for e in self.grafo.entidades(set(g))), None)
                         for g in perfil_mod.grupos_de_pessoa(m.ids, expandir)]
-        texto = perfil_mod.texto_do_perfil(partes, versos, tipos=tipos_partes, falante_de_nome=self.falante_de_nome)
+        # (2026-12-25, pedido do usuário) sem trecho novo: «já estão citados acima» se há versículo com o nome (todos
+        # citados no corpo); «a busca não encontrou trechos» só quando não há nenhum
+        ja_citados = not versos and bool(self.versos_com_o_nome(m.ids))
+        texto = perfil_mod.texto_do_perfil(partes, versos, tipos=tipos_partes, falante_de_nome=self.falante_de_nome,
+                                           trechos_ja_citados=ja_citados)
         # âncora do falante de cada trecho (30:9 Lia em 30:11; 49:1 Jacob nas bênçãos): rodapé
         refs += [a[0] for r, t in versos for a in falas_texto.ancoras(falas_texto.partes(r, t, self.falante_de_nome))
                  if a[0] != r]

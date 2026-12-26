@@ -429,14 +429,25 @@ def _linha_deducao(membros, gen, g, eu_aqui, r, ev, mesma_lista, classe, maes_g,
     return c
 
 
+# (2026-12-25, pedido do usuário) NAMED com HAS_NAME: «Adão deu à mulher o nome de Eva (Gn 3:20 …)». O nó interno
+# (Mulier) nunca aparece como nome exibido: a descrição do nomeado e o nome dado (HAS_NAME do grafo, Gn 3:20; conferido
+# por teste) vêm desta tabela explícita — os fatos do perfil de Adão não trazem as relações da mulher
+DESCRICAO_DO_NOMEADO = {"Mulier": ("à mulher", "Heva")}
+
+
 def _deu_nome(ids, fatos, N):
     from consulta.conclusoes import _pares_nomeacao, _principal
     out = []
     for f in fatos:
         if f.relacao in ("NOMINAVIT", "NAMED") and f.origem in ids and f.fato:
             pares = _pares_nomeacao(f) if f.relacao == "NOMINAVIT" else _principal(f, _cits(f))
-            out.append(Conclusao(f"{N(f.origem)} deu o nome a {N(f.destino)} {_txt_cits(pares)}.", citacoes=pares,
-                                 relacoes=[f.chave]))
+            if f.relacao == "NAMED" and f.destino in DESCRICAO_DO_NOMEADO:
+                descr, nome = DESCRICAO_DO_NOMEADO[f.destino]
+                frase = f"{N(f.origem)} deu {descr} o nome de {N(nome)} {_txt_cits(pares)}."
+                chaves = [f.chave, (f.destino, "HAS_NAME", nome)]
+            else:
+                frase, chaves = f"{N(f.origem)} deu o nome a {N(f.destino)} {_txt_cits(pares)}.", [f.chave]
+            out.append(Conclusao(frase, citacoes=pares, relacoes=chaves))
     return out
 
 
@@ -458,13 +469,12 @@ def _papel(ids, entidades, N, formas_de=None, versiculos_fn=None):
             for a in e.atributos:
                 if a.nome == "papel" and a.fato:
                     pares, sufixo, extra = com_nome(e, list(zip(a.referencias, a.evidencias))[:1])
-                    nome_ = N(e.id)
-                    if ", " in nome_:   # (2026-11-27) o nome exibido já traz o epíteto do papel: só o trecho
-                        out.append(Conclusao(f"{nome_.split(', ')[0]}: papel no texto {_txt_cits(pares)}{sufixo}.",
-                                             citacoes=pares + extra))
-                    else:
-                        out.append(Conclusao(f"{nome_} é descrito como “{a.valor}” (papel no texto) {_txt_cits(pares)}"
-                                             f"{sufixo}.", citacoes=pares + extra))
+                    # (2026-12-25, pedido do usuário: volta a descrição da 1.0.1, também quando o nome exibido já traz o
+                    # epíteto; revoga, a pedido, o «Putifar: papel no texto» de 2026-11-27) «Putifar é descrito como
+                    # “eunuchus Pharaonis” (papel no texto)»; o epíteto do nome exibido não se repete antes do verbo
+                    nome_ = N(e.id).split(", ")[0]
+                    out.append(Conclusao(f"{nome_} é descrito como “{a.valor}” (papel no texto) {_txt_cits(pares)}"
+                                         f"{sufixo}.", citacoes=pares + extra))
                 if a.nome == "gentilico" and a.fato:   # Gn 14:13 Abram «Hebræo», Mambre «Amorrhæi» (2026-11-26)
                     pares, sufixo, extra = com_nome(e, list(zip(a.referencias, a.evidencias))[:1])
                     pt = GENTILICOS_PT.get(a.valor)
@@ -638,9 +648,10 @@ def cabecalho_de_varios(tipos):
     return f"O texto tem {n} registros com este nome: {lista}; uma parte para cada um, na ordem em que aparecem."
 
 
-def texto_do_perfil(partes, versos_trechos, tipos=None, falante_de_nome=None):
+def texto_do_perfil(partes, versos_trechos, tipos=None, falante_de_nome=None, trechos_ja_citados=False):
     """partes: [(título, nome curto, {seção: [Conclusao]})]; versos_trechos: [(ref, texto)] da busca; tipos: tipo do nó
-    de cada parte (persona, locus, gens…), na mesma ordem (None = pessoas)."""
+    de cada parte (persona, locus, gens…), na mesma ordem (None = pessoas). trechos_ja_citados: sem trecho novo, mas há
+    versículos com o nome e todos já estão citados acima (2026-12-25, pedido do usuário)."""
     from consulta.conclusoes import ref_curta
     linhas = []
     tipos = list(tipos) if tipos and len(tipos) == len(partes) else ["persona"] * len(partes)
@@ -661,6 +672,8 @@ def texto_do_perfil(partes, versos_trechos, tipos=None, falante_de_nome=None):
     if versos_trechos:   # (2026-12-04) cada trecho marcado: narração ou fala, com o falante (consulta/falas_texto.py)
         from consulta import falas_texto
         linhas += [falas_texto.linha(ref_curta(r), falas_texto.partes(r, t, falante_de_nome)) for r, t in versos_trechos]
+    elif trechos_ja_citados:   # (2026-12-25) havia trechos, mas todos já citados no corpo: não é «não encontrou»
+        linhas += [f"- (os trechos onde {nome_} aparece já estão citados acima)"]
     else:
         linhas += ["- (a busca não encontrou trechos)"]
     return "\n".join(linhas).rstrip() + "\n"

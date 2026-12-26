@@ -49,12 +49,12 @@ Numa execução antiga sobre Gn 1–24, um modelo de linguagem também propôs r
 - uma rejeição do modelo nunca remove uma tripla de detector com evidência literal;
 - ocorrências só do modelo não se fundem às relações de detector.
 
-As 502 relações publicadas são todas de detector (`metodo_validacao = deterministic_*`).
+As 503 relações publicadas são todas de detector (`metodo_validacao = deterministic_*`).
 
 ## 6. Montagem e verificação
 
 - `montar_checkpoint_gen_1_50.py` e `gerar_checkpoint_oficial.py` consolidam as relações por tripla canônica e unem
-  as ocorrências entre trechos. O resultado é o checkpoint de cada versão (v19 = 1.0.0).
+  as ocorrências entre trechos. O resultado é o checkpoint de cada versão (v19 = 1.0.0 e 1.0.1; v20 = 1.1.0).
 - Cada versão nova é comparada com a anterior: nenhuma relação antiga muda sem decisão registrada. Ela passa também
   por casos de regressão por versículo, com relações esperadas e proibidas.
 - `carregar_neo4j.py` gera a carga do Neo4j a partir do checkpoint. O `GrafoMemoria` da consulta usa a mesma
@@ -85,7 +85,7 @@ As respostas por código são a referência do projeto. No modo opcional por mod
   2. rode `ingestao/extrair_biblia.py`, que gera `ingestao/versiculos_biblia.json`, e `tools/gerar_lexico.py`;
   3. rode os detectores (`tools/deterministico_livro.py`).
 
-  O checkpoint v19 tem duas partes:
+  O checkpoint v20 tem duas partes:
   - **Gn 25–50:** só a camada determinística;
   - **Gn 1–24:** a execução antiga recalculada sem modelo, com os detectores atuais.
 

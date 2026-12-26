@@ -39,7 +39,7 @@ nomes de lugar e outros atributos de pessoa. Cada uma é atestada por um trecho 
   tripla.
 - **A modalidade** depende de marcas de 1ª e 2ª pessoa e de «dixit». Falas longas sem essas marcas podem passar por
   narração.
-- **Os nomes em português** (`dados/consulta/apelidos_pt.json`) são da camada de consulta, não do grafo. As 241
-  entradas de `apelidos_pt.json` estão revisadas. Os 75 nomes ainda exibidos na forma latina serão conferidos com a edição do Pe. Matos Soares numa próxima versão.
+- **Os nomes em português** (`dados/consulta/apelidos_pt.json`) são da camada de consulta, não do grafo. As 338
+  entradas de `apelidos_pt.json` estão revisadas. Os nomes exibidos seguem a edição do Pe. Matos Soares de ortografia atualizada, inclusive os 75 que eram exibidos na forma latina, e as glosas também (exceções: Naat e Sidon).
 - **A consulta por modelo** (Open WebUI + Ollama) é opcional. A qualidade dela depende do modelo; as respostas por
   código não dependem. As respostas por código são a referência do projeto. No modo opcional por modelo, a redação é do modelo, sob a guarda descrita em [metodologia.md](metodologia.md), seção 7; em caso de divergência, vale a resposta por código.

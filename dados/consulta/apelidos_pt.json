@@ -1,6 +1,6 @@
 {
- "status": "241 entradas revisadas pelo usuário (2026-11-10, 2026-11-14, 2026-11-17 e 2026-11-26 — nomes exibidos católicos); 0 a revisar (revisado: false; genealogias do v17 e Gn 14 do v19)",
- "regra": "Só camada de consulta (reconhecer nomes em português na pergunta); NUNCA no grafo. Chave = forma normalizada (minúsculas, sem acento). ids = nós do grafo; formas_lexico = nomes do texto sem nó no grafo (só recuperação de trechos). variantes = grafias comuns aprovadas (D6, 2026-11-19); aceita_minuscula = nome principal reconhecido também em minúscula (D2, 2026-11-19; fora os que são palavras do português).",
+ "status": "338 entradas revisadas pelo usuário (2026-11-10, 2026-11-14, 2026-11-17, 2026-11-26 e 2026-11-27 — nomes exibidos católicos); 0 a revisar (revisado: false; genealogias do v17 e Gn 14 do v19)",
+ "regra": "Só camada de consulta (reconhecer nomes em português na pergunta); NUNCA no grafo. Chave = forma normalizada (minúsculas, sem acento). ids = nós do grafo; formas_lexico = nomes do texto sem nó no grafo (só recuperação de trechos). variantes = grafias comuns aprovadas (D6, 2026-11-19); aceita_minuscula = nome principal reconhecido também em minúscula (D2, 2026-11-19; fora os que são palavras do português); exibir_em = ids cujo nome exibido é esta forma, também homônimos e povos (2026-11-27); marcas = versículo que distingue nós diferentes com o mesmo nome exibido; epitetos = epíteto do texto sempre junto do nome exibido (Putifar).",
  "minuscula_excluidos": {
   "Sete": "numeral",
   "Set": "substantivo (set de tênis, de filmagem)",
@@ -24,7 +24,7 @@
   "Zoar": "verbo zoar"
  },
  "gerado_por": "tools/gerar_apelidos_pt.py",
- "total": 241,
+ "total": 338,
  "sem_no_no_grafo": [],
  "novas_a_revisar": [],
  "apelidos": {
@@ -96,6 +96,18 @@
    "revisado": true,
    "aceita_minuscula": true
   },
+  "acobor": {
+   "forma": "Acobor",
+   "ids": [
+    "Achobor"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Achobor"
+   ]
+  },
   "ada": {
    "forma": "Ada",
    "ids": [
@@ -151,6 +163,18 @@
    ],
    "exibir": true
   },
+  "adurao": {
+   "forma": "Adurão",
+   "ids": [
+    "Aduram"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Aduram"
+   ]
+  },
   "agar": {
    "forma": "Agar",
    "ids": [
@@ -159,6 +183,18 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "aia": {
+   "forma": "Aia",
+   "ids": [
+    "Aja"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Aja"
+   ]
   },
   "altar": {
    "forma": "Altar",
@@ -193,7 +229,10 @@
    "variantes": [
     "Amateus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Amathæi"
+   ]
   },
   "amon": {
    "forma": "Amon",
@@ -209,8 +248,8 @@
    "exibir": true,
    "nota": "a pessoa (19:38); o povo é Amonita"
   },
-  "amonita": {
-   "forma": "Amonita",
+  "amonitas": {
+   "forma": "Amonitas",
    "ids": [
     "Ammonitae"
    ],
@@ -218,9 +257,13 @@
    "exige_maiuscula": false,
    "revisado": true,
    "variantes": [
-    "Amonitas"
+    "Amonita"
    ],
-   "nota": "gentílico"
+   "exibir": true,
+   "nota": "gentílico",
+   "exibir_em": [
+    "Ammonitae"
+   ]
   },
   "amorreu": {
    "forma": "Amorreu",
@@ -233,7 +276,10 @@
    "variantes": [
     "Amorreus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Amorrhæi"
+   ]
   },
   "amrafel": {
    "forma": "Amrafel",
@@ -267,6 +313,75 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "animais domesticos": {
+   "forma": "Animais domésticos",
+   "ids": [
+    "Jumenta"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true
+  },
+  "animais que tem vida": {
+   "forma": "Animais que têm vida",
+   "ids": [
+    "AnimaVivens"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Seres vivos"
+   ]
+  },
+  "animais selvaticos": {
+   "forma": "Animais selváticos",
+   "ids": [
+    "BestiaeTerrae"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Animais selvagens da terra"
+   ]
+  },
+  "animais terrestres": {
+   "forma": "Animais terrestres",
+   "ids": [
+    "AnimantiaTerrae"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Animais da terra"
+   ]
+  },
+  "animais viventes": {
+   "forma": "Animais viventes",
+   "ids": [
+    "AnimaVivens@Gen1:24"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Seres vivos da terra"
+   ]
+  },
+  "aod": {
+   "forma": "Aod",
+   "ids": [
+    "Ahod"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Ahod"
+   ]
+  },
   "araceu": {
    "forma": "Araceu",
    "ids": [
@@ -278,10 +393,13 @@
    "variantes": [
     "Araceus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Aracæi"
+   ]
   },
-  "aradeus": {
-   "forma": "Aradeus",
+  "aradeu": {
+   "forma": "Aradeu",
    "ids": [
     "Aradii"
    ],
@@ -289,11 +407,15 @@
    "exige_maiuscula": false,
    "revisado": true,
    "variantes": [
+    "Aradeus",
     "Arádios",
     "Arádio"
    ],
    "exibir": true,
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Aradii"
+   ]
   },
   "aram": {
    "forma": "Aram",
@@ -304,6 +426,35 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "arao": {
+   "forma": "Arão",
+   "ids": [
+    "Aram",
+    "Aram@Gen36:28"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Aram",
+    "Aram@Gen36:28"
+   ]
+  },
+  "arbea": {
+   "forma": "Arbea",
+   "ids": [
+    "Arbee"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "variantes": [
+    "Arbee"
+   ],
+   "exibir_em": [
+    "Arbee"
+   ]
   },
   "arfaxad": {
    "forma": "Arfaxad",
@@ -335,6 +486,43 @@
     "Arioque"
    ],
    "exibir": true
+  },
+  "arvore da ciencia do bem e do mal": {
+   "forma": "Árvore da ciência do bem e do mal",
+   "ids": [
+    "LignumScientiaeBoniEtMali"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Árvore do conhecimento do bem e do mal",
+    "Lignum scientiæ boni et mali"
+   ]
+  },
+  "arvore da vida": {
+   "forma": "Árvore da vida",
+   "ids": [
+    "LignumVitae"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Lignum vitæ"
+   ]
+  },
+  "asarmot": {
+   "forma": "Asarmot",
+   "ids": [
+    "Asarmoth"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Asarmoth"
+   ]
   },
   "asenet": {
    "forma": "Asenet",
@@ -372,6 +560,15 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "aves do ceu": {
+   "forma": "Aves do céu",
+   "ids": [
+    "VolatiliaCaeli"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true
+  },
   "azau": {
    "forma": "Azau",
    "ids": [
@@ -406,6 +603,18 @@
     "Bila"
    ],
    "exibir": true
+  },
+  "balaao": {
+   "forma": "Balaão",
+   "ids": [
+    "Balaan"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Balaan"
+   ]
   },
   "bara": {
    "forma": "Bara",
@@ -447,6 +656,18 @@
    ],
    "exibir": true
   },
+  "becor": {
+   "forma": "Becor",
+   "ids": [
+    "Bechor"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Bechor"
+   ]
+  },
   "belem": {
    "forma": "Belém",
    "ids": [],
@@ -481,7 +702,7 @@
    "exibir": true
   },
   "bersabeia": {
-   "forma": "Bersabéia",
+   "forma": "Bersabeia",
    "ids": [
     "Bersabee"
    ],
@@ -513,6 +734,18 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "caat": {
+   "forma": "Caat",
+   "ids": [
+    "Caath"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Caath"
+   ]
+  },
   "cades": {
    "forma": "Cades",
    "ids": [],
@@ -540,6 +773,18 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "cainan": {
+   "forma": "Cainan",
+   "ids": [
+    "Cainan"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Cainan"
+   ]
   },
   "cam": {
    "forma": "Cam",
@@ -586,6 +831,18 @@
    "exige_maiuscula": true,
    "revisado": true,
    "nota": "gentílico; o lugar é TerraChanaan"
+  },
+  "carmi": {
+   "forma": "Carmi",
+   "ids": [
+    "Charmi"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Charmi"
+   ]
   },
   "cased": {
    "forma": "Cased",
@@ -644,6 +901,18 @@
    ],
    "exibir": true
   },
+  "cenes": {
+   "forma": "Cenes",
+   "ids": [
+    "Cenez"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Cenez"
+   ]
+  },
   "cenez": {
    "forma": "Cenez",
    "ids": [
@@ -656,6 +925,18 @@
     "Quenaz"
    ],
    "exibir": true
+  },
+  "cetim": {
+   "forma": "Cetim",
+   "ids": [
+    "Cetthim"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Cetthim"
+   ]
   },
   "cetura": {
    "forma": "Cetura",
@@ -680,20 +961,41 @@
    "exige_maiuscula": false,
    "revisado": true
   },
-  "cineus": {
-   "forma": "Cineus",
+  "cham": {
+   "forma": "Cham",
    "ids": [
-    "Sinæi"
+    "Cham"
    ],
    "formas_lexico": [],
-   "exige_maiuscula": false,
+   "exige_maiuscula": true,
    "revisado": true,
-   "variantes": [
-    "Sineus",
-    "Sineu"
+   "exibir_em": [
+    "Cham"
+   ]
+  },
+  "charao": {
+   "forma": "Charão",
+   "ids": [
+    "Charan"
    ],
-   "exibir": true,
-   "nota": "gentílico"
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Charan"
+   ]
+  },
+  "chus": {
+   "forma": "Chus",
+   "ids": [
+    "Chus"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Chus"
+   ]
   },
   "codorlaomor": {
    "forma": "Codorlaomor",
@@ -707,6 +1009,18 @@
     "Quedorlaomer"
    ],
    "exibir": true
+  },
+  "conjunto das aguas": {
+   "forma": "Conjunto das águas",
+   "ids": [
+    "CongregationesAquarum"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Ajuntamentos das águas"
+   ]
   },
   "core": {
    "forma": "Coré",
@@ -747,6 +1061,18 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "dan": {
+   "forma": "Dan",
+   "ids": [
+    "Dan"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Dan"
+   ]
   },
   "debora": {
    "forma": "Débora",
@@ -809,6 +1135,18 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "disan": {
+   "forma": "Disan",
+   "ids": [
+    "Disan"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Disan"
+   ]
+  },
   "disom": {
    "forma": "Disom",
    "ids": [
@@ -828,6 +1166,18 @@
    "exige_maiuscula": true,
    "revisado": true,
    "exibir": true
+  },
+  "dupla caverna": {
+   "forma": "Dupla caverna",
+   "ids": [
+    "SpeluncaDuplex"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Spelunca duplex"
+   ]
   },
   "ebal": {
    "forma": "Ebal",
@@ -941,8 +1291,20 @@
    "revisado": true,
    "aceita_minuscula": true
   },
-  "elamita": {
-   "forma": "Elamita",
+  "elam": {
+   "forma": "Elam",
+   "ids": [
+    "Ælam"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Ælam"
+   ]
+  },
+  "elamitas": {
+   "forma": "Elamitas",
    "ids": [
     "Elamitae"
    ],
@@ -950,9 +1312,13 @@
    "exige_maiuscula": false,
    "revisado": true,
    "variantes": [
-    "Elamitas"
+    "Elamita"
    ],
-   "nota": "gentílico"
+   "exibir": true,
+   "nota": "gentílico",
+   "exibir_em": [
+    "Elamitae"
+   ]
   },
   "eldaa": {
    "forma": "Eldaa",
@@ -966,6 +1332,18 @@
     "Elda"
    ],
    "exibir": true
+  },
+  "elemento arido": {
+   "forma": "Elemento árido",
+   "ids": [
+    "Arida"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Terra seca"
+   ]
   },
   "elifaz": {
    "forma": "Elifaz",
@@ -986,19 +1364,6 @@
    "exige_maiuscula": true,
    "revisado": true
   },
-  "enoque": {
-   "forma": "Enoque",
-   "ids": [
-    "Henoch@Gen25:4",
-    "Henoch@Gen46:9",
-    "Henoch@Gen4:17",
-    "Henoch@Gen5:18"
-   ],
-   "formas_lexico": [],
-   "exige_maiuscula": true,
-   "revisado": true,
-   "aceita_minuscula": true
-  },
   "enos": {
    "forma": "Enos",
    "ids": [
@@ -1007,6 +1372,18 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "equi": {
+   "forma": "Equi",
+   "ids": [
+    "Echi"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Echi"
+   ]
   },
   "esau": {
    "forma": "Esaú",
@@ -1063,6 +1440,18 @@
    ],
    "exibir": true
   },
+  "falu": {
+   "forma": "Falu",
+   "ids": [
+    "Phallu"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Phallu"
+   ]
+  },
   "farao": {
    "forma": "Faraó",
    "ids": [],
@@ -1117,21 +1506,6 @@
    "exige_maiuscula": true,
    "revisado": true
   },
-  "filisteus": {
-   "forma": "Filisteus",
-   "ids": [
-    "Palaestini"
-   ],
-   "formas_lexico": [
-    "Palæstinarum",
-    "Palæstini",
-    "Palæstinos",
-    "Philisthiim"
-   ],
-   "exige_maiuscula": true,
-   "revisado": true,
-   "nota": "gentílico"
-  },
   "firmamento": {
    "forma": "Firmamento",
    "ids": [
@@ -1140,6 +1514,30 @@
    "formas_lexico": [],
    "exige_maiuscula": false,
    "revisado": true
+  },
+  "fua": {
+   "forma": "Fua",
+   "ids": [
+    "Phua"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Phua"
+   ]
+  },
+  "fut": {
+   "forma": "Fut",
+   "ids": [
+    "Phuth"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Phuth"
+   ]
   },
   "gad": {
    "forma": "Gad",
@@ -1160,6 +1558,30 @@
    "exige_maiuscula": true,
    "revisado": true,
    "aceita_minuscula": true
+  },
+  "gaham": {
+   "forma": "Gaham",
+   "ids": [
+    "Gaham"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Gaham"
+   ]
+  },
+  "gatam": {
+   "forma": "Gatam",
+   "ids": [
+    "Gatham"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Gatham"
+   ]
   },
   "gerara": {
    "forma": "Gerara",
@@ -1185,7 +1607,10 @@
    "variantes": [
     "Gergeseus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Gergesæi"
+   ]
   },
   "gessen": {
    "forma": "Gessen",
@@ -1196,6 +1621,18 @@
    "exige_maiuscula": true,
    "revisado": true,
    "aceita_minuscula": true
+  },
+  "geter": {
+   "forma": "Geter",
+   "ids": [
+    "Gether"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Gether"
+   ]
   },
   "gomorra": {
    "forma": "Gomorra",
@@ -1218,6 +1655,18 @@
    "exige_maiuscula": true,
    "revisado": true,
    "aceita_minuscula": true
+  },
+  "grandes peixes": {
+   "forma": "Grandes peixes",
+   "ids": [
+    "CeteGrandia"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Grandes animais marinhos"
+   ]
   },
   "gruta dupla": {
    "forma": "Gruta dupla",
@@ -1262,6 +1711,18 @@
    "revisado": true,
    "aceita_minuscula": true
   },
+  "haran": {
+   "forma": "Haran",
+   "ids": [
+    "Haran"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Haran"
+   ]
+  },
   "havila": {
    "forma": "Havilá",
    "ids": [
@@ -1284,15 +1745,19 @@
    "exige_maiuscula": true,
    "revisado": true
   },
-  "hebrom": {
-   "forma": "Hebrom",
+  "hebron": {
+   "forma": "Hebron",
    "ids": [],
    "formas_lexico": [
     "Hebron"
    ],
    "exige_maiuscula": true,
    "revisado": true,
-   "aceita_minuscula": true
+   "aceita_minuscula": true,
+   "variantes": [
+    "Hebrom"
+   ],
+   "exibir": true
   },
   "heliopolis": {
    "forma": "Heliópolis",
@@ -1316,6 +1781,29 @@
     "Hamor"
    ],
    "exibir": true
+  },
+  "henoc": {
+   "forma": "Henoc",
+   "ids": [
+    "Henoch@Gen25:4",
+    "Henoch@Gen46:9",
+    "Henoch@Gen4:17",
+    "Henoch@Gen5:18"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "aceita_minuscula": true,
+   "variantes": [
+    "Enoque"
+   ],
+   "exibir": true,
+   "exibir_em": [
+    "Henoch@Gen25:4",
+    "Henoch@Gen46:9",
+    "Henoch@Gen4:17",
+    "Henoch@Gen5:18"
+   ]
   },
   "her": {
    "forma": "Her",
@@ -1353,7 +1841,10 @@
    "variantes": [
     "Heteus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Hethæi"
+   ]
   },
   "heveu": {
    "forma": "Heveu",
@@ -1371,7 +1862,10 @@
    "variantes": [
     "Heveus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Hevæi"
+   ]
   },
   "homem": {
    "forma": "Homem",
@@ -1381,6 +1875,32 @@
    "formas_lexico": [],
    "exige_maiuscula": false,
    "revisado": true
+  },
+  "hus": {
+   "forma": "Hus",
+   "ids": [
+    "Hus@Gen22:21",
+    "Hus@Gen36:28"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Hus@Gen22:21",
+    "Hus@Gen36:28"
+   ]
+  },
+  "husao": {
+   "forma": "Husão",
+   "ids": [
+    "Husam"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Husam"
+   ]
   },
   "isaac": {
    "forma": "Isaac",
@@ -1473,6 +1993,18 @@
     "Jacô"
    ]
   },
+  "jacob": {
+   "forma": "Jacob",
+   "ids": [
+    "Jacob"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jacob"
+   ]
+  },
   "jafe": {
    "forma": "Jafé",
    "ids": [
@@ -1482,6 +2014,30 @@
    "exige_maiuscula": true,
    "revisado": true,
    "aceita_minuscula": true
+  },
+  "jafet": {
+   "forma": "Jafet",
+   "ids": [
+    "Japheth"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Japheth"
+   ]
+  },
+  "jahelel": {
+   "forma": "Jahelel",
+   "ids": [
+    "Jahelel"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jahelel"
+   ]
   },
   "jalam": {
    "forma": "Jalam",
@@ -1500,6 +2056,42 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "jamme": {
+   "forma": "Jamme",
+   "ids": [
+    "Jamne"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jamne"
+   ]
+  },
+  "jaquin": {
+   "forma": "Jaquin",
+   "ids": [
+    "Jachin"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jachin"
+   ]
+  },
+  "jare": {
+   "forma": "Jaré",
+   "ids": [
+    "Jare"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jare"
+   ]
   },
   "jared": {
    "forma": "Jared",
@@ -1525,7 +2117,10 @@
    "variantes": [
     "Jebuseus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Jebusæi"
+   ]
   },
   "jecta": {
    "forma": "Jectã",
@@ -1540,6 +2135,18 @@
    ],
    "exibir": true
   },
+  "jectan": {
+   "forma": "Jectan",
+   "ids": [
+    "Jectan"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jectan"
+   ]
+  },
   "jedlaf": {
    "forma": "Jedlaf",
    "ids": [
@@ -1552,6 +2159,42 @@
     "Jidlafe"
    ],
    "exibir": true
+  },
+  "jelon": {
+   "forma": "Jelon",
+   "ids": [
+    "Ihelon"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Ihelon"
+   ]
+  },
+  "jesca": {
+   "forma": "Jesca",
+   "ids": [
+    "Jescha"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jescha"
+   ]
+  },
+  "jetrao": {
+   "forma": "Jetrão",
+   "ids": [
+    "Jethram"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Jethram"
+   ]
   },
   "jetur": {
    "forma": "Jetur",
@@ -1623,6 +2266,18 @@
    "revisado": true,
    "aceita_minuscula": true
   },
+  "judit": {
+   "forma": "Judit",
+   "ids": [
+    "Judith"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Judith"
+   ]
+  },
   "labao": {
    "forma": "Labão",
    "ids": [
@@ -1636,8 +2291,8 @@
     "Labam"
    ]
   },
-  "lameque": {
-   "forma": "Lameque",
+  "lamec": {
+   "forma": "Lamec",
    "ids": [
     "Lamech@Gen4:18",
     "Lamech@Gen5:25"
@@ -1645,7 +2300,15 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true,
-   "aceita_minuscula": true
+   "aceita_minuscula": true,
+   "variantes": [
+    "Lameque"
+   ],
+   "exibir": true,
+   "exibir_em": [
+    "Lamech@Gen4:18",
+    "Lamech@Gen5:25"
+   ]
   },
   "latusim": {
    "forma": "Latusim",
@@ -1715,6 +2378,18 @@
    ],
    "exibir": true
   },
+  "lot": {
+   "forma": "Lot",
+   "ids": [
+    "Lot"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Lot"
+   ]
+  },
   "lota": {
    "forma": "Lotã",
    "ids": [
@@ -1723,6 +2398,18 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "lotan": {
+   "forma": "Lotan",
+   "ids": [
+    "Lotan"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Lotan"
+   ]
   },
   "luz": {
    "forma": "Luz",
@@ -1741,6 +2428,18 @@
    ],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "maaca": {
+   "forma": "Maaca",
+   "ids": [
+    "Maacha"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Maacha"
+   ]
   },
   "mabsam": {
    "forma": "Mabsam",
@@ -1778,6 +2477,30 @@
    ],
    "exibir": true
   },
+  "madian": {
+   "forma": "Madian",
+   "ids": [
+    "Madian"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Madian"
+   ]
+  },
+  "maelet": {
+   "forma": "Maelet",
+   "ids": [
+    "Maheleth"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Maheleth"
+   ]
+  },
   "malaleel": {
    "forma": "Malaleel",
    "ids": [
@@ -1801,6 +2524,18 @@
    ],
    "exibir": true
   },
+  "manahat": {
+   "forma": "Manahat",
+   "ids": [
+    "Manahat"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Manahat"
+   ]
+  },
   "manasses": {
    "forma": "Manassés",
    "ids": [
@@ -1812,6 +2547,18 @@
    "aceita_minuscula": true,
    "variantes": [
     "Manasses"
+   ]
+  },
+  "maquir": {
+   "forma": "Maquir",
+   "ids": [
+    "Machir"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Machir"
    ]
   },
   "masma": {
@@ -1855,6 +2602,18 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "maviael": {
+   "forma": "Maviael",
+   "ids": [
+    "Maviael"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Maviael"
+   ]
+  },
   "melca": {
    "forma": "Melca",
    "ids": [
@@ -1867,6 +2626,18 @@
     "Milca"
    ],
    "exibir": true
+  },
+  "melquiel": {
+   "forma": "Melquiel",
+   "ids": [
+    "Melchiel"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Melchiel"
+   ]
   },
   "melquisedec": {
    "forma": "Melquisedec",
@@ -1882,6 +2653,18 @@
     "Melquisedeque"
    ],
    "exibir": true
+  },
+  "mes": {
+   "forma": "Més",
+   "ids": [
+    "Mes"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Mes"
+   ]
   },
   "mesopotamia": {
    "forma": "Mesopotâmia",
@@ -1921,8 +2704,8 @@
    "exibir": true,
    "nota": "a pessoa (19:37); o povo é Moabita"
   },
-  "moabita": {
-   "forma": "Moabita",
+  "moabitas": {
+   "forma": "Moabitas",
    "ids": [
     "Moabitae"
    ],
@@ -1930,9 +2713,37 @@
    "exige_maiuscula": false,
    "revisado": true,
    "variantes": [
-    "Moabitas"
+    "Moabita"
    ],
-   "nota": "gentílico"
+   "exibir": true,
+   "nota": "gentílico",
+   "exibir_em": [
+    "Moabitae"
+   ]
+  },
+  "mofim": {
+   "forma": "Mofim",
+   "ids": [
+    "Mophim"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Mophim"
+   ]
+  },
+  "mosoc": {
+   "forma": "Mosoc",
+   "ids": [
+    "Mosoch"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Mosoch"
+   ]
   },
   "mulher": {
    "forma": "Mulher",
@@ -1942,6 +2753,18 @@
    "formas_lexico": [],
    "exige_maiuscula": false,
    "revisado": true
+  },
+  "naat": {
+   "forma": "Naat",
+   "ids": [
+    "Nahath"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Nahath"
+   ]
   },
   "nabaiot": {
    "forma": "Nabaiot",
@@ -1956,6 +2779,37 @@
    ],
    "exibir": true
   },
+  "nabajot": {
+   "forma": "Nabajot",
+   "ids": [
+    "Nabaioth"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Nabaioth"
+   ]
+  },
+  "nacor": {
+   "forma": "Nacor",
+   "ids": [
+    "Nachor@Gen11:22",
+    "Nachor@Gen11:26"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "aceita_minuscula": true,
+   "variantes": [
+    "Naor"
+   ],
+   "exibir": true,
+   "exibir_em": [
+    "Nachor@Gen11:22",
+    "Nachor@Gen11:26"
+   ]
+  },
   "nafis": {
    "forma": "Nafis",
    "ids": [
@@ -1964,17 +2818,6 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
-  },
-  "naor": {
-   "forma": "Naor",
-   "ids": [
-    "Nachor@Gen11:22",
-    "Nachor@Gen11:26"
-   ],
-   "formas_lexico": [],
-   "exige_maiuscula": true,
-   "revisado": true,
-   "aceita_minuscula": true
   },
   "neftali": {
    "forma": "Neftali",
@@ -1989,6 +2832,18 @@
     "Naftali"
    ],
    "exibir": true
+  },
+  "neftuim": {
+   "forma": "Neftuim",
+   "ids": [
+    "Nephthuim"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Nephthuim"
+   ]
   },
   "nemrod": {
    "forma": "Nemrod",
@@ -2027,6 +2882,21 @@
    ],
    "exibir": true
   },
+  "o senhor providencia": {
+   "forma": "O Senhor providencia",
+   "ids": [
+    "DominusVidet"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Dominus videt"
+   ],
+   "exibir_em": [
+    "DominusVidet"
+   ]
+  },
   "ofer": {
    "forma": "Ofer",
    "ids": [
@@ -2039,6 +2909,18 @@
     "Éfer"
    ],
    "exibir": true
+  },
+  "ofim": {
+   "forma": "Ofim",
+   "ids": [
+    "Ophim"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Ophim"
+   ]
   },
   "ofir": {
    "forma": "Ofir",
@@ -2058,6 +2940,18 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "onan": {
+   "forma": "Onan",
+   "ids": [
+    "Onan"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Onan"
+   ]
+  },
   "oolibama": {
    "forma": "Oolibama",
    "ids": [
@@ -2066,6 +2960,29 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "palestinos": {
+   "forma": "Palestinos",
+   "ids": [
+    "Palaestini"
+   ],
+   "formas_lexico": [
+    "Palæstinarum",
+    "Palæstini",
+    "Palæstinos",
+    "Philisthiim"
+   ],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "variantes": [
+    "Palestino",
+    "Filisteus"
+   ],
+   "exibir": true,
+   "nota": "gentílico",
+   "exibir_em": [
+    "Palaestini"
+   ]
   },
   "paraiso": {
    "forma": "Paraíso",
@@ -2094,10 +3011,49 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "poco do que vive e do que me ve": {
+   "forma": "Poço do que vive e do que me vê",
+   "ids": [
+    "PuteusViventisEtVidentisMe"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Puteus viventis et videntis me"
+   ],
+   "exibir_em": [
+    "PuteusViventisEtVidentisMe"
+   ]
+  },
+  "poco do que vive e do que ve": {
+   "forma": "Poço do que vive e do que vê",
+   "ids": [
+    "ViventisEtVidentis"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Viventis et videntis"
+   ],
+   "exibir_em": [
+    "ViventisEtVidentis"
+   ]
+  },
   "ponto": {
    "forma": "Ponto",
    "ids": [
     "Pontus"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true
+  },
+  "potifar": {
+   "forma": "Potifar",
+   "ids": [
+    "Putiphar"
    ],
    "formas_lexico": [],
    "exige_maiuscula": true,
@@ -2116,12 +3072,21 @@
   "putifar": {
    "forma": "Putifar",
    "ids": [
-    "Putiphar"
+    "Putiphar",
+    "Putiphare"
    ],
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true,
-   "aceita_minuscula": true
+   "aceita_minuscula": true,
+   "exibir_em": [
+    "Putiphar",
+    "Putiphare"
+   ],
+   "epitetos": {
+    "Putiphar": "eunuco do faraó",
+    "Putiphare": "sacerdote de Heliópolis"
+   }
   },
   "raguel": {
    "forma": "Raguel",
@@ -2169,6 +3134,27 @@
     "Rebekah"
    ]
   },
+  "repteis animados e viventes": {
+   "forma": "Répteis animados e viventes",
+   "ids": [
+    "ReptileAnimaeViventis"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Répteis de alma vivente"
+   ]
+  },
+  "repteis da terra": {
+   "forma": "Répteis da terra",
+   "ids": [
+    "ReptileTerrae"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true
+  },
   "reu": {
    "forma": "Reu",
    "ids": [
@@ -2178,6 +3164,18 @@
    "exige_maiuscula": true,
    "revisado": true,
    "exibir": true
+  },
+  "rifat": {
+   "forma": "Rifat",
+   "ids": [
+    "Riphath"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Riphath"
+   ]
   },
   "roma": {
    "forma": "Roma",
@@ -2192,8 +3190,20 @@
    ],
    "exibir": true
   },
+  "ros": {
+   "forma": "Rôs",
+   "ids": [
+    "Ros"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Ros"
+   ]
+  },
   "ruben": {
-   "forma": "Rúben",
+   "forma": "Ruben",
    "ids": [
     "Ruben"
    ],
@@ -2203,6 +3213,10 @@
    "aceita_minuscula": true,
    "variantes": [
     "Reuben"
+   ],
+   "exibir": true,
+   "exibir_em": [
+    "Ruben"
    ]
   },
   "saba": {
@@ -2218,6 +3232,30 @@
    "revisado": true,
    "exibir": true
   },
+  "sabata": {
+   "forma": "Sabata",
+   "ids": [
+    "Sabatha"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Sabatha"
+   ]
+  },
+  "sabataca": {
+   "forma": "Sabataca",
+   "ids": [
+    "Sabatacha"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Sabatacha"
+   ]
+  },
   "sale": {
    "forma": "Salé",
    "ids": [
@@ -2231,14 +3269,48 @@
    ],
    "exibir": true
   },
-  "salem": {
-   "forma": "Salém",
+  "salef": {
+   "forma": "Salef",
    "ids": [
-    "Salem"
+    "Saleph"
    ],
    "formas_lexico": [],
    "exige_maiuscula": true,
-   "revisado": true
+   "revisado": true,
+   "exibir_em": [
+    "Saleph"
+   ]
+  },
+  "salem": {
+   "forma": "Salem",
+   "ids": [
+    "Salem",
+    "Sallem"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir": true,
+   "exibir_em": [
+    "Salem",
+    "Sallem"
+   ],
+   "marcas": {
+    "Salem": "Gn 14:18",
+    "Sallem": "Gn 46:24"
+   }
+  },
+  "sama": {
+   "forma": "Sama",
+   "ids": [
+    "Samma"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Samma"
+   ]
   },
   "samareu": {
    "forma": "Samareu",
@@ -2251,7 +3323,10 @@
    "variantes": [
     "Samareus"
    ],
-   "nota": "gentílico"
+   "nota": "gentílico",
+   "exibir_em": [
+    "Samaræi"
+   ]
   },
   "sara": {
    "forma": "Sara",
@@ -2315,6 +3390,36 @@
    ],
    "exibir": true
   },
+  "sefion": {
+   "forma": "Sefion",
+   "ids": [
+    "Sephion"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Sephion"
+   ]
+  },
+  "sefo": {
+   "forma": "Sefo",
+   "ids": [
+    "Sepho",
+    "Sepho@Gen36:11"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "variantes": [
+    "Zefô"
+   ],
+   "exibir": true,
+   "exibir_em": [
+    "Sepho",
+    "Sepho@Gen36:11"
+   ]
+  },
   "segor": {
    "forma": "Segor",
    "ids": [
@@ -2342,12 +3447,21 @@
   "sela": {
    "forma": "Sela",
    "ids": [
-    "Sela"
+    "Sela",
+    "Sella"
    ],
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true,
-   "exibir": true
+   "exibir": true,
+   "exibir_em": [
+    "Sela",
+    "Sella"
+   ],
+   "marcas": {
+    "Sella": "Gn 4:19",
+    "Sela": "Gn 38:5"
+   }
   },
   "sem": {
    "forma": "Sem",
@@ -2402,6 +3516,18 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "sennaab": {
+   "forma": "Sennaab",
+   "ids": [
+    "Sennaab"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Sennaab"
+   ]
+  },
   "set": {
    "forma": "Set",
    "ids": [
@@ -2446,6 +3572,24 @@
     "Simeon"
    ]
   },
+  "sineu": {
+   "forma": "Sineu",
+   "ids": [
+    "Sinæi"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Sineus",
+    "Cineu",
+    "Cineus"
+   ],
+   "nota": "gentílico",
+   "exibir_em": [
+    "Sinæi"
+   ]
+  },
   "siquem": {
    "forma": "Siquém",
    "ids": [
@@ -2467,8 +3611,8 @@
    "exige_maiuscula": true,
    "revisado": true
   },
-  "sirio": {
-   "forma": "Sírio",
+  "siros": {
+   "forma": "Siros",
    "ids": [
     "Syri"
    ],
@@ -2476,9 +3620,27 @@
    "exige_maiuscula": false,
    "revisado": true,
    "variantes": [
-    "Sírios"
+    "Siro",
+    "Sírios",
+    "Sírio"
    ],
-   "nota": "gentílico; a região é Síria"
+   "exibir": true,
+   "nota": "gentílico; a região é Síria",
+   "exibir_em": [
+    "Syri"
+   ]
+  },
+  "soar": {
+   "forma": "Soar",
+   "ids": [
+    "Sohar"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Sohar"
+   ]
   },
   "sobal": {
    "forma": "Sobal",
@@ -2488,6 +3650,18 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "socot": {
+   "forma": "Socot",
+   "ids": [
+    "Socoth"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Socoth"
+   ]
   },
   "sodoma": {
    "forma": "Sodoma",
@@ -2508,6 +3682,20 @@
    ],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "sue": {
+   "forma": "Sué",
+   "ids": [
+    "Sue"
+   ],
+   "formas_lexico": [
+    "Sue"
+   ],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Sue"
+   ]
   },
   "sur": {
    "forma": "Sur",
@@ -2530,6 +3718,18 @@
     "Tidal"
    ],
    "exibir": true
+  },
+  "tahas": {
+   "forma": "Tahas",
+   "ids": [
+    "Thahas"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Thahas"
+   ]
   },
   "tamar": {
    "forma": "Tamar",
@@ -2554,7 +3754,11 @@
     "Thamna"
    ],
    "exige_maiuscula": true,
-   "revisado": true
+   "revisado": true,
+   "exibir_em": [
+    "Thamna@Gen36:12",
+    "Thamna@Gen36:22"
+   ]
   },
   "tare": {
    "forma": "Taré",
@@ -2570,6 +3774,18 @@
    ],
    "exibir": true
   },
+  "tarsis": {
+   "forma": "Tarsis",
+   "ids": [
+    "Tharsis"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Tharsis"
+   ]
+  },
   "tema": {
    "forma": "Tema",
    "ids": [
@@ -2579,6 +3795,18 @@
    "exige_maiuscula": true,
    "revisado": true,
    "exibir": true
+  },
+  "teman": {
+   "forma": "Teman",
+   "ids": [
+    "Theman"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Theman"
+   ]
   },
   "terra": {
    "forma": "Terra",
@@ -2608,6 +3836,42 @@
    "exige_maiuscula": true,
    "revisado": true
   },
+  "tiras": {
+   "forma": "Tiras",
+   "ids": [
+    "Thiras"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Thiras"
+   ]
+  },
+  "togorma": {
+   "forma": "Togorma",
+   "ids": [
+    "Thogorma"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Thogorma"
+   ]
+  },
+  "tola": {
+   "forma": "Tola",
+   "ids": [
+    "Thola"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Thola"
+   ]
+  },
   "trevas": {
    "forma": "Trevas",
    "ids": [
@@ -2617,6 +3881,18 @@
    "exige_maiuscula": false,
    "revisado": true
   },
+  "tubal": {
+   "forma": "Tubal",
+   "ids": [
+    "Thubal"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Thubal"
+   ]
+  },
   "tubalcaim": {
    "forma": "Tubalcaim",
    "ids": [
@@ -2625,6 +3901,30 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "tubalcain": {
+   "forma": "Tubalcain",
+   "ids": [
+    "Tubalcain"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "exibir_em": [
+    "Tubalcain"
+   ]
+  },
+  "tunicas de peles": {
+   "forma": "Túnicas de peles",
+   "ids": [
+    "TunicaePelliceae"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": false,
+   "revisado": true,
+   "variantes": [
+    "Túnicas de pele"
+   ]
   },
   "ur": {
    "forma": "Ur",
@@ -2644,18 +3944,17 @@
    "exige_maiuscula": true,
    "revisado": true
   },
-  "usal": {
-   "forma": "Usal",
+  "us": {
+   "forma": "Us",
    "ids": [
-    "Uzal"
+    "Us"
    ],
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true,
-   "variantes": [
-    "Uzal"
-   ],
-   "exibir": true
+   "exibir_em": [
+    "Us"
+   ]
   },
   "uz": {
    "forma": "Uz",
@@ -2667,6 +3966,18 @@
    "formas_lexico": [],
    "exige_maiuscula": true,
    "revisado": true
+  },
+  "uzal": {
+   "forma": "Uzal",
+   "ids": [
+    "Uzal"
+   ],
+   "formas_lexico": [],
+   "exige_maiuscula": true,
+   "revisado": true,
+   "variantes": [
+    "Usal"
+   ]
   },
   "vale de mambre": {
    "forma": "Vale de Mambré",
@@ -2703,16 +4014,6 @@
     "Zara@Gen36:13",
     "Zara@Gen36:33",
     "Zara@Gen38:30"
-   ],
-   "formas_lexico": [],
-   "exige_maiuscula": true,
-   "revisado": true
-  },
-  "zefo": {
-   "forma": "Zefô",
-   "ids": [
-    "Sepho",
-    "Sepho@Gen36:11"
    ],
    "formas_lexico": [],
    "exige_maiuscula": true,

@@ -5,7 +5,7 @@ modelo «Vulgata (Gênesis 1–50)» no Open WebUI. A versão está no cabeçalh
 
 ## Pré-requisitos
 
-- **Neo4j 5** com o grafo carregado: execute `dados/neo4j/carga_v19.cypher` num banco vazio.
+- **Neo4j 5** com o grafo carregado: execute `dados/neo4j/carga_v20.cypher` num banco vazio.
 - **Ollama** com `qwen3:8b`, para as perguntas que a camada por código não cobre. Opcionalmente, `embeddinggemma` e
   um índice de embeddings para a busca de trechos.
 - **Open WebUI** com acesso aos dois serviços.

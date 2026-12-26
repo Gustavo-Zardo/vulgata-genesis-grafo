@@ -24,7 +24,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 SAIDA = ROOT / "openwebui" / "vulgata_pipe.py"
 DADOS = ROOT / "openwebui" / "dados"
 MODULOS = ["caminhos", "modelo", "verificador", "prompt", "equivalencias", "nomes", "conclusoes", "contexto", "guarda", "llm",
-           "recuperacao", "grafo", "leitura", "verificacao", "perfil", "responder"]
+           "recuperacao", "grafo", "leitura", "verificacao", "perfil", "perfil_coisa", "pos_modelo", "ocorrencias", "falas_texto",
+           "homonimos", "responder"]
 
 CABECALHO = '''"""
 title: Vulgata (Gênesis 1–50)

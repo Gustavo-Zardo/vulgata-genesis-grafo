@@ -13,7 +13,7 @@ Clementinam*, editio electronica, ed. Michael Tweedale (Londres, 2005). Cada rel
 
 Fala de personagem **não** conta como fato.
 
-- **Versão:** 1.0.1 (metadados: DOI e data; dados e grafo idênticos à 1.0.0 = checkpoint v19; sha256 em `SHA256SUMS`)
+- **Versão:** 1.1.0 (grafo = checkpoint v20; Gênesis congelado: daqui em diante, só correção de fato errado; mudanças desde a 1.0.1 no [CHANGELOG](CHANGELOG.md); sha256 em `SHA256SUMS`)
 - **Autor:** Gustavo Guimarães Zardo
 - **Repositório:** <https://github.com/Gustavo-Zardo/vulgata-genesis-grafo>
 - **DOI (todas as versões):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); versão 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582)
@@ -48,9 +48,10 @@ Não há prazo: a prioridade é a exatidão, não a velocidade. Cada etapa será
 | | |
 |---|---|
 | Entidades | 389 (314 pessoas, 27 lugares, 15 povos, 33 de tipo indeterminado) |
-| Relações | 502, todas produzidas por detectores determinísticos com evidência literal (26 tipos: filiação, geração, parto, casamento, criação, realeza, nomeação, sepultamento, residência…) |
-| Ocorrências | 561 (uma por versículo que atesta cada relação); 15 em fala de personagem |
-| Atributos | 60 (morte, duração da vida, papel, nome de lugar, nome dado, gentílico, outro nome) |
+| Relações | 503, todas produzidas por detectores determinísticos com evidência literal (26 tipos: filiação, geração, parto, casamento, criação, realeza, nomeação, sepultamento, residência…) |
+| Ocorrências | 562 (uma por versículo que atesta cada relação); 15 em fala de personagem |
+| Atributos | 63 (morte, duração da vida, papel, nome de lugar, nome dado, gentílico, outro nome) |
+| Citações | 710 ligações de entidade a versículo na carga do Neo4j (`CITADA_EM`, a partir das pontas de cada ocorrência) |
 | Texto | os 1530 versículos de Gênesis e os 211 trechos usados na extração |
 
 ## O que há no pacote
@@ -58,7 +59,7 @@ Não há prazo: a prioridade é a exatidão, não a velocidade. Cada etapa será
 | Pasta | Conteúdo |
 |---|---|
 | `dados/grafo/` | o grafo em JSON (como foi gerado) e em CSV: `nos.csv`, `arestas.csv`, `ocorrencias.csv`, `atributos.csv` |
-| `dados/neo4j/` | `carga_v19.cypher`, a carga do mesmo grafo para o Neo4j 5 |
+| `dados/neo4j/` | `carga_v20.cypher`, a carga do mesmo grafo para o Neo4j 5 |
 | `dados/texto/` | os versículos de Gênesis, os trechos e as correções de extração do PDF |
 | `dados/consulta/` | camada de consulta em português (nomes exibidos, glosas, formas latinas) |
 | `dados/lexico/` | léxico das formas de nome próprio da edição |
@@ -97,9 +98,9 @@ O código acha os dados em `../dados/` sozinho. A variável `VULGATA_DADOS` apon
 Perfis, parentesco, nomeação, verificação de afirmações («É verdade que…?») e leitura de versículos («abra Gênesis
 35:26») são respondidos por código, sem modelo de linguagem, sempre com a citação latina.
 
-**Neo4j 5:** `dados/neo4j/carga_v19.cypher` é Cypher puro, com os comandos separados por «;», para um banco vazio. O
+**Neo4j 5:** `dados/neo4j/carga_v20.cypher` é Cypher puro, com os comandos separados por «;», para um banco vazio. O
 carregador do projeto executa e valida a carga:
-`python codigo/tools/carregar_neo4j.py --checkpoint dados/grafo/checkpoint_GEN_1_50_v19.json --gravar --env <arquivo
+`python codigo/tools/carregar_neo4j.py --checkpoint dados/grafo/checkpoint_GEN_1_50_v20.json --gravar --env <arquivo
 com NEO4J_PASSWORD=…>` e, depois, `--validar` (só leitura).
 
 **Open WebUI:** veja [docs/instalar_pipe.md](docs/instalar_pipe.md).
@@ -110,7 +111,7 @@ com NEO4J_PASSWORD=…>` e, depois, `--validar` (só leitura).
    letra separada e hífen de quebra de linha.
 2. Detectores determinísticos e moldes explícitos por versículo: listas por dicionário, sem regras genéricas de
    declinação. Cada tripla guarda a evidência literal, e cada ponta é atestada por um trecho literal.
-3. Uma relação proposta só por um modelo de linguagem nunca entra no grafo: as 502 relações são todas de detector.
+3. Uma relação proposta só por um modelo de linguagem nunca entra no grafo: as 503 relações são todas de detector.
 4. A modalidade é decidida pelo texto (1ª e 2ª pessoa, «dixit», fala divina performativa). Fala de personagem é
    registrada como fala.
 
@@ -134,7 +135,7 @@ o grafo **não** cobre está em [docs/limitacoes_e_cobertura.md](docs/limitacoes
 ## Citação sugerida
 
 > Gustavo Guimarães Zardo (2026). *Grafo de conhecimento de Gênesis 1–50 (Vulgata Clementina, ed. Tweedale)*
-> (versão 1.0.1) [conjunto de dados e código]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
+> (versão 1.1.0) [conjunto de dados e código]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
 
 O DOI acima é o do conceito: aponta sempre para a versão mais recente. Para citar exatamente a 1.0.0, use
 <https://doi.org/10.5281/zenodo.24563582>. Cite também a fonte: *Biblia Sacra juxta Vulgatam Clementinam*, editio electronica, ed. Michael

@@ -26,7 +26,7 @@ class TestPacote(unittest.TestCase):
         from consulta.responder import Consulta
         q = Consulta(GrafoMemoria(), RecuperadorLexico(), LLMFalso(lambda m: "NÃO DEVIA CHAMAR O MODELO"))
         casos = [json.loads(l) for l in (PACOTE / "avaliacao" / "perguntas.jsonl").read_text(encoding="utf-8").splitlines()]
-        self.assertEqual(len(casos), 184)
+        self.assertEqual(len(casos), 223)
         for c in casos:
             r = q.perguntar(c["pergunta"])
             self.assertEqual(r.modo, c["modo"], c["id"])

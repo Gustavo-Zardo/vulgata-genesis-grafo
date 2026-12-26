@@ -13,7 +13,7 @@ Vulgatam Clementinam*, editio electronica, ed. Michael Tweedale (London, 2005). 
 
 A character's speech does **not** count as fact.
 
-- **Version:** 1.0.1 (metadata: DOI and date; data and graph identical to 1.0.0 = checkpoint v19; sha256 in `SHA256SUMS`)
+- **Version:** 1.1.0 (graph = checkpoint v20; Genesis is now frozen: from here on, only corrections of wrong facts; changes since 1.0.1 in the [CHANGELOG](CHANGELOG.md); sha256 in `SHA256SUMS`)
 - **Author:** Gustavo Guimarães Zardo
 - **Repository:** <https://github.com/Gustavo-Zardo/vulgata-genesis-grafo>
 - **DOI (all versions):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); version 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582)
@@ -48,9 +48,10 @@ There is no deadline: the priority is accuracy, not speed. Each stage will be pu
 | | |
 |---|---|
 | Entities | 389 (314 persons, 27 places, 15 peoples, 33 of undetermined type) |
-| Relations | 502, all produced by deterministic detectors with literal evidence (26 types: sonship, begetting, birth, marriage, creation, kingship, naming, burial, dwelling…) |
-| Occurrences | 561 (one per verse attesting each relation); 15 in a character's speech |
-| Attributes | 60 (death, lifespan, role, place name, given name, gentilic, other name) |
+| Relations | 503, all produced by deterministic detectors with literal evidence (26 types: sonship, begetting, birth, marriage, creation, kingship, naming, burial, dwelling…) |
+| Occurrences | 562 (one per verse attesting each relation); 15 in a character's speech |
+| Attributes | 63 (death, lifespan, role, place name, given name, gentilic, other name) |
+| Citations | 710 entity-to-verse links in the Neo4j load (`CITADA_EM`, from the endpoints of each occurrence) |
 | Text | the 1530 verses of Genesis and the 211 passages used for extraction |
 
 ## Contents
@@ -58,7 +59,7 @@ There is no deadline: the priority is accuracy, not speed. Each stage will be pu
 | Folder | Contents |
 |---|---|
 | `dados/grafo/` | the graph as JSON (as generated) and as CSV: nodes, edges, occurrences, attributes |
-| `dados/neo4j/` | `carga_v19.cypher`, a load script for Neo4j 5 |
+| `dados/neo4j/` | `carga_v20.cypher`, a load script for Neo4j 5 |
 | `dados/texto/` | the Genesis verses, the passages, and the corrections of PDF-extraction artifacts |
 | `dados/consulta/` | Portuguese query layer (display names, glosses, Latin forms) |
 | `dados/lexico/` | lexicon of the proper-name forms of the edition |
@@ -81,7 +82,7 @@ edges = list(csv.DictReader(open("dados/grafo/arestas.csv", encoding="utf-8")))
 The query layer answers in Portuguese, by code and with the Latin citation (tested with Python 3.14;
 `pip install -r requirements.txt`: `ollama`, `neo4j` and `pydantic` are imported by the pipeline, no service is
 called). See README.md for the snippet. For Neo4j 5,
-load `dados/neo4j/carga_v19.cypher` into an empty database.
+load `dados/neo4j/carga_v20.cypher` into an empty database.
 
 ## Method (summary)
 
@@ -89,7 +90,7 @@ load `dados/neo4j/carga_v19.cypher` into an empty database.
    line-break hyphen. All 130 affected verses are listed in `dados/texto/correcoes_ingestao.csv`.
 2. Deterministic detectors and explicit verse-level patterns. Every triple keeps its literal evidence, and both ends
    are attested by a literal passage.
-3. A relation proposed only by a language model is never part of the graph: all 502 relations come from detectors.
+3. A relation proposed only by a language model is never part of the graph: all 503 relations come from detectors.
 4. Speech is recorded as speech: a relation that exists only in a character's speech has `fato = false`.
 
 ## Source, licences, citation
@@ -106,7 +107,7 @@ load `dados/neo4j/carga_v19.cypher` into an empty database.
 ## Suggested citation
 
 > Gustavo Guimarães Zardo (2026). *Grafo de conhecimento de Gênesis 1–50 (Vulgata Clementina, ed. Tweedale)*
-> (version 1.0.1) [dataset and code]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
+> (version 1.1.0) [dataset and code]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
 
 This is the concept DOI: it always resolves to the latest version. To cite 1.0.0 exactly, use
 <https://doi.org/10.5281/zenodo.24563582>. Please also cite the source: *Biblia Sacra juxta Vulgatam Clementinam*, editio electronica, ed.

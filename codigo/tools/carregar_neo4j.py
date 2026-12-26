@@ -406,7 +406,7 @@ def gravar(driver, carga, texto_cypher, database="neo4j", log=print, substituir=
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--checkpoint", default="baseline/checkpoint_GEN_1_50_v19.json")
+    ap.add_argument("--checkpoint", default="baseline/checkpoint_GEN_1_50_v20.json")
     ap.add_argument("--saida", default="")
     ap.add_argument("--gravar", action="store_true",
                     help="grava no Neo4j (E6, liberada pelo usuário em 2026-11-11); senha de --env")

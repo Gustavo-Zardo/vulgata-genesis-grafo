@@ -2,7 +2,7 @@
 """Recalcula as estatísticas de um run do pipeline SEM chamar o LLM (2026-11-10).
 
 - ANTES: consolidação com o código anterior às correções de 2026-11-10
-  (baseline/extrair_grafo_estruturado_v2_pre_CONSOL_*.py) sobre o checkpoint original.
+  (arquivo/pre/extrair_grafo_estruturado_v2_pre_CONSOL_*.py) sobre o checkpoint original.
 - DEPOIS: para cada chunk do índice do run, os detectores ATUAIS rodam offline
   (extrator e validador LLM substituídos: o extrator devolve grafo vazio e o
   validador levanta erro), e o resultado é fundido com o que o LLM já produziu
@@ -30,7 +30,9 @@ import extrair_grafo_estruturado_v2 as pipeline  # noqa: E402
 
 
 def carregar_pipeline_antigo():
-    caminho = sorted(ROOT.glob("baseline/extrair_grafo_estruturado_v2_pre_CONSOL_*.py"))[0]
+    # (2026-12-20, pedido do usuário) as cópias _pre_* saíram de baseline/ para arquivo/pre/ (tools/mover_pre.sh,
+    # rodado pelo usuário); só arquivo/pre/
+    caminho = sorted(ROOT.glob("arquivo/pre/extrair_grafo_estruturado_v2_pre_CONSOL_*.py"))[0]
     spec = importlib.util.spec_from_file_location("pipeline_pre_consol", caminho)
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)

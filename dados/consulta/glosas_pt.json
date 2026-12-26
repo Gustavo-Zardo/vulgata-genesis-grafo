@@ -1,7 +1,7 @@
 {
  "regra": "Só camada de consulta (respostas em português); NUNCA no grafo. Nós que não são pessoas nem lugares. O nome do nó e a citação latina continuam valendo; a glosa só traduz para a resposta.",
  "gerado_por": "tools/gerar_glosas_pt.py",
- "status": "revisadas pelo usuário (2026-11-14): 31 de nó + 3 por versículo, e «estrelas» (Stellae); «caverna dupla» (SpeluncaDuplex, lugar, exceção explícita, 2026-11-17)",
+ "status": "revisadas pelo usuário (2026-11-14): 31 de nó + 3 por versículo, e «estrelas» (Stellae); «caverna dupla» (SpeluncaDuplex, lugar, exceção explícita, 2026-11-17); 11 glosas pela edição de referência (2026-12-03, a anterior em glosa_anterior)",
  "sem_glosa": [],
  "glosas": {
   "Altare": {
@@ -9,36 +9,43 @@
    "revisado": true
   },
   "AnimaVivens": {
-   "glosa": "seres vivos",
-   "revisado": true
+   "glosa": "animais que têm vida",
+   "revisado": true,
+   "glosa_anterior": "seres vivos"
   },
   "AnimaVivens@Gen1:24": {
-   "glosa": "seres vivos da terra",
-   "revisado": true
+   "glosa": "animais viventes",
+   "revisado": true,
+   "glosa_anterior": "seres vivos da terra"
   },
   "AnimantiaTerrae": {
-   "glosa": "animais da terra",
-   "revisado": true
+   "glosa": "animais terrestres",
+   "revisado": true,
+   "glosa_anterior": "animais da terra"
   },
   "Aquæ": {
    "glosa": "águas",
    "revisado": true
   },
   "Arida": {
-   "glosa": "terra seca",
-   "revisado": true
+   "glosa": "elemento árido",
+   "revisado": true,
+   "glosa_anterior": "terra seca"
   },
   "BestiaeTerrae": {
-   "glosa": "animais selvagens da terra",
-   "revisado": true
+   "glosa": "animais selváticos",
+   "revisado": true,
+   "glosa_anterior": "animais selvagens da terra"
   },
   "CeteGrandia": {
-   "glosa": "grandes animais marinhos",
-   "revisado": true
+   "glosa": "grandes peixes",
+   "revisado": true,
+   "glosa_anterior": "grandes animais marinhos"
   },
   "CongregationesAquarum": {
-   "glosa": "ajuntamentos das águas",
-   "revisado": true
+   "glosa": "conjunto das águas",
+   "revisado": true,
+   "glosa_anterior": "ajuntamentos das águas"
   },
   "Cælum": {
    "glosa": "céu",
@@ -76,8 +83,9 @@
    }
   },
   "LignumScientiaeBoniEtMali": {
-   "glosa": "árvore do conhecimento do bem e do mal",
-   "revisado": true
+   "glosa": "árvore da ciência do bem e do mal",
+   "revisado": true,
+   "glosa_anterior": "árvore do conhecimento do bem e do mal"
   },
   "LignumVitae": {
    "glosa": "árvore da vida",
@@ -108,16 +116,18 @@
    "revisado": true
   },
   "ReptileAnimaeViventis": {
-   "glosa": "répteis de alma vivente",
-   "revisado": true
+   "glosa": "répteis animados e viventes",
+   "revisado": true,
+   "glosa_anterior": "répteis de alma vivente"
   },
   "ReptileTerrae": {
    "glosa": "répteis da terra",
    "revisado": true
   },
   "SpeluncaDuplex": {
-   "glosa": "caverna dupla",
-   "revisado": true
+   "glosa": "dupla caverna",
+   "revisado": true,
+   "glosa_anterior": "caverna dupla"
   },
   "Stellae": {
    "glosa": "estrelas",
@@ -132,8 +142,9 @@
    "revisado": true
   },
   "TunicaePelliceae": {
-   "glosa": "túnicas de pele",
-   "revisado": true
+   "glosa": "túnicas de peles",
+   "revisado": true,
+   "glosa_anterior": "túnicas de pele"
   },
   "Volatile": {
    "glosa": "aves",

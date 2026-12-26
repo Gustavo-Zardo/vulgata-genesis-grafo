@@ -24,6 +24,8 @@ class Conclusao:
     tipo: str = ""                                 # "distincao": nomes parecidos (a guarda exige que a resposta a diga);
     #                                                "inferencia": nota do contexto que o responder põe no corpo por código
     entidades: tuple = ()                          # ids envolvidos (distinção: as duas pessoas)
+    ancoras: list = field(default_factory=list)    # (2026-12-10) refs só do rodapé declaradas na linha (âncora do
+    #                                                falante de uma fala: 2:15-16 de 2:17), além das âncoras pelo fato
 
 
 def ref_curta(ref):
@@ -45,7 +47,7 @@ EPITETOS = {"Elon@Gen26:34": "Elon, o heteu"}
 EPITETOS_HOMONIMOS = {"Seir@Gen36:20": "o horreu",   # 36:20 «filii Seir Horræi»
                       # 10:28 «Ebal» filho de Jectan × o Ebal de 36:23 (revisão do usuário, 2026-11-26: «Ebal» no lugar
                       # de «Obal», distinguido pelo epíteto)
-                      "Ebal@Gen10:28": "filho de Jectã"}
+                      "Ebal@Gen10:28": "filho de Jectan"}   # 2026-11-27: «Jectan» (segunda leva)
 
 
 def nome(ident, pt=None):
@@ -123,6 +125,31 @@ def cit(ref, evidencia):
 _REF_INTERVALO = re.compile(r"^(?P<livro>.+ \d+):(?P<a>\d+)-(?P<b>\d+)$")
 
 
+# (2026-12-10, pedido do usuário) trecho que atravessa o FIM DA FRASE só para alcançar o nome de uma ponta, quando a
+# outra ponta já está antes: cortado na oração literal (conferida no versículo por teste). 35:22: «Bala concubina patris
+# sui: quod illum minime latuit. Erant autem filii Jacob» -> «dormivit cum Bala concubina patris sui».
+TRECHOS_ATE_O_FIM_DA_FRASE = {
+    ("Genesis 35:22", "Bala concubina patris sui: quod illum minime latuit. Erant autem filii Jacob"):
+        "dormivit cum Bala concubina patris sui",
+    # (2026-12-10, 3º pedido: da tabela do PENDENCIAS.md, só esta) o mais curto com as duas pontas
+    ("Genesis 11:29", "Duxerunt autem Abram et Nachor uxores: nomen uxoris Abram, Sarai"): "nomen uxoris Abram, Sarai",
+    # (2026-12-10, 2º pedido) 49:31 de Isaac, Rebeca e Lia: a oração com o nome, não desde «Ibi sepelierunt eum»
+    ("Genesis 49:31", "Ibi sepelierunt eum, et Saram uxorem ejus: ibi sepultus est Isaac"):
+        "ibi sepultus est Isaac cum Rebecca conjuge sua",
+    ("Genesis 49:31", "Ibi sepelierunt eum, et Saram uxorem ejus: ibi sepultus est Isaac cum Rebecca"):
+        "ibi sepultus est Isaac cum Rebecca conjuge sua",
+    ("Genesis 49:31", "Ibi sepelierunt eum, et Saram uxorem ejus: ibi sepultus est Isaac cum Rebecca conjuge sua: ibi et "
+                      "Lia condita jacet"): "ibi et Lia condita jacet",
+}
+
+# (pedido do usuário, 2026-12-19) citação de FALA que começava no meio da introdução narrativa passa a começar no verbo
+# de fala, para mostrar onde a fala começa. Levantamento de 2026-12-19 (4935 respostas, evidências do v20 e tabelas da
+# consulta): só 20:2. Tabela explícita, conferida no versículo por teste; o grafo não muda.
+FALAS_DESDE_A_INTRODUCAO = {
+    ("Genesis 20:2", "Sara uxore suo: Soror mea est"): "Dixitque de Sara uxore suo: Soror mea est",
+}
+
+
 def por_versiculo(pares):
     """Citações versículo a versículo (teste real de 2026-11-14: «(Gn 41:50-51: …)» não era conferida, porque a
     evidência em intervalo traz o número do versículo no meio, «… Heliopoleos. 51 Vocavitque …»). Cada (ref em
@@ -130,6 +157,8 @@ def por_versiculo(pares):
     cortando nos marcadores de versículo da própria evidência; o meio (41:51 em Ephraim) sai. Pares repetidos, uma vez."""
     saida = []
     for ref, ev in pares:
+        ev = TRECHOS_ATE_O_FIM_DA_FRASE.get((ref, ev), ev)
+        ev = FALAS_DESDE_A_INTRODUCAO.get((ref, ev), ev)
         m = _REF_INTERVALO.match(ref or "")
         partes = [(ref, ev)]
         if m:
@@ -155,8 +184,14 @@ def _cits(f):
                          ([(f.referencias[0], f.evidencias[0])] if f.referencias and f.evidencias else []))
 
 
+def _ordem_ref(r):
+    return tuple(int(n) for n in re.findall(r"\d+", r)[:2])
+
+
 def _txt_cits(pares):
-    return " ".join(cit(r, e) for r, e in pares)
+    # (decisão do usuário, 2026-12-19, C2) as citações de uma linha na ordem do texto (34:25 antes de 34:26); a escolha
+    # da citação principal não muda, só a ordem em que aparecem
+    return " ".join(cit(r, e) for r, e in sorted(pares, key=lambda p: _ordem_ref(p[0])))
 
 
 # Citação principal (teste real da Pipe 0.1.235640, 2026-11-26: «Zelfa é serva de Lia (Gn 29:23: «Liam filiam suam
@@ -172,6 +207,89 @@ def _formas_das_pontas(f):
 
 def _tem_forma(formas, ev):
     return any(re.search(rf"(?<!\w){re.escape(x)}(?!\w)", ev or "") for x in formas)
+
+
+_PALAVRA = r"[\wÀ-ÿæœÆŒ]"
+
+
+def _clausula_com(texto, ini, fim):
+    """A oração do versículo (entre [.;:?!]) que contém texto[ini:fim]."""
+    a = max(texto.rfind(c, 0, ini) for c in ".;:?!") + 1
+    fs = [texto.find(c, fim) for c in ".;:?!"]
+    b = min([x for x in fs if x >= 0] or [len(texto)])
+    return texto[a:b].strip()
+
+
+# (2026-12-04) âncoras EXPLÍCITAS, conferidas no texto por teste, onde a busca mecânica erra: (base do nó, versículo do
+# fato) -> (versículo da âncora, trecho literal). 47:28 «vitæ illius» tem por sujeito o «Israël» de 47:27 (forma
+# ambígua pessoa/povo, que a busca não aceita fora das pontas); 49:32 «Finitisque mandatis … obiit» fecha as ordens que
+# começam em 49:1 (a busca acharia 49:24 «potentis Jacob», dentro da bênção, e 49:28 «tribubus Israël», o povo).
+ANCORAS_EXPLICITAS = {
+    ("Jacob", "Genesis 47:28"): ("Genesis 47:27",
+                                 "Habitavit ergo Israël in Ægypto, id est, in terra Gessen, et possedit eam"),
+    ("Jacob", "Genesis 49:32"): ("Genesis 49:1", "Vocavit autem Jacob filios suos"),
+    # (2026-12-20, pedido do usuário) o trecho contínuo até «Joseph» atravessaria dois pontos finais («… Salvatorem
+    # mundi. Deditque … Egressus est itaque Joseph»), contra a regra de pontuação de 2026-12-10: fica a oração do nome
+    # dado e a âncora que nomeia José no mesmo diálogo, 41:44 «Dixit quoque rex ad Joseph»
+    ("Joseph", "Genesis 41:45"): ("Genesis 41:44", "Dixit quoque rex ad Joseph"),
+}
+# (2026-12-20) versículos em que a âncora explícita vale ANTES do trecho contínuo até o nome (que atravessaria ponto final)
+ANCORA_ANTES_DO_TRECHO = {("Joseph", "Genesis 41:45")}
+
+
+def nome_na_citacao(pares, formas, versiculos_fn, max_span=220, max_atras=10, so_em=None, ident=None):
+    """(2026-12-04, regra do usuário: a citação principal contém o nome de pelo menos uma ponta) para ATRIBUTOS de
+    pessoa cujo trecho não traz o nome (50:22 «vixitque centum decem annis», 50:25 «mortuus est…»):
+    (1) o nome no MESMO versículo: o trecho literal contínuo do fato até o nome (≤ max_span caracteres) vira a
+        citação principal (50:22 «vixitque … in genibus Joseph»);
+    (2) senão, ÂNCORA marcada: a oração com o nome no versículo anterior mais próximo do mesmo capítulo (até
+        max_atras), devolvida à parte para a frase dizer que o versículo não repete o nome.
+    Devolve (pares, ancora | None); sem versiculos_fn ou formas, ou com o nome já no trecho, nada muda.
+    so_em {forma: {refs}}: forma que só vale nesses versículos — a que veio das PONTAS de outro nome do mesmo nó
+    (renomeação: «Israël» é Jacob só onde o grafo ligou a ocorrência a ele; em 49:28 «in tribubus Israël» é o povo)."""
+    so_em = so_em or {}
+    if not pares or not formas or not versiculos_fn or any(_tem_forma(formas, e) for _, e in pares):
+        return pares, None
+
+    def rx_em(ref):
+        fs = [x for x in formas if x not in so_em or ref in so_em[x]]
+        if not fs:
+            return None
+        return re.compile(r"(?<!" + _PALAVRA + r")(?:" + "|".join(re.escape(x) for x in sorted(fs, key=len, reverse=True))
+                          + r")(?!" + _PALAVRA + r")")
+    r, e = pares[0]
+    if ident and (str(ident).split("@")[0], r) in ANCORA_ANTES_DO_TRECHO:
+        return pares, ANCORAS_EXPLICITAS[(str(ident).split("@")[0], r)]
+    t = (versiculos_fn({r}) or {}).get(r, "")
+    i = t.find(e)
+    rx = rx_em(r)
+    if i >= 0 and rx:
+        spans = [(min(i, m.start()), max(i + len(e), m.end())) for m in rx.finditer(t)]
+        spans = [x for x in spans if x[1] - x[0] <= max_span]
+        if spans:
+            a, b = min(spans, key=lambda x: x[1] - x[0])
+            return [(r, t[a:b].strip(" ,;:"))] + list(pares[1:]), None
+    if ident and (str(ident).split("@")[0], r) in ANCORAS_EXPLICITAS:
+        return pares, ANCORAS_EXPLICITAS[(str(ident).split("@")[0], r)]
+    m = re.match(r"(.*?)(\d+):(\d+)$", r)
+    if not m:
+        return pares, None
+    cap, v = m.group(1) + m.group(2), int(m.group(3))
+    for n in range(v - 1, max(0, v - max_atras) - 1, -1):
+        ra = f"{cap}:{n}"
+        ta = (versiculos_fn({ra}) or {}).get(ra, "")
+        rxa = rx_em(ra)
+        ms = list(rxa.finditer(ta)) if rxa else []
+        if ms:
+            return pares, (ra, _clausula_com(ta, ms[-1].start(), ms[-1].end()))
+    return pares, None
+
+
+def txt_ancora(ancora, nome_pt):
+    """« (o versículo não repete o nome; José é nomeado antes, em Gn 50:22: «…»)» — âncora marcada, não é o fato."""
+    if not ancora:
+        return ""
+    return f" (o versículo não repete o nome; {nome_pt} é nomeado antes, em {ref_curta(ancora[0])}: «{ancora[1]}»)"
 
 
 def _n_pontas(f, ev):
@@ -405,24 +523,165 @@ CONTEXTO_NOMEADOR_PROVAVEL = {
 }
 # Nomeação com sujeito oculto SEM atributo no grafo, com a justificativa já registrada (PENDENCIAS.md, P09 de
 # consulta/perguntas_teste.json, tools/peperit_deterministic.py): filho -> (nomeador provável, justificativa, citações).
+# (2026-12-10, pedido do usuário) nome de pessoa na justificativa só como marcador {id}: a nota usa o NOME EXIBIDO
+# («Zelfa»), nunca a forma latina, que fica só dentro das citações «…» (justificativa_pt).
 NOMEADOR_PROVAVEL_REGISTRADO = {
-    "Gad": ("Lia", "porque a serva Zelpha foi entregue por Lia e, no parto seguinte da mesma serva, é Lia quem dá o nome",
+    "Gad": ("Lia", "porque a serva {Zelpha} foi entregue por {Lia} e, no parto seguinte da mesma serva, é {Lia} quem dá o "
+                   "nome",
             [("Genesis 30:9", "Zelpham ancillam suam marito tradidit"),
              ("Genesis 30:13", "Dixitque Lia: … propterea appellavit eum Aser")]),
 }
 MARCA_INFERENCIA = "Inferência do contexto (não está escrita no texto nem registrada no grafo)"
 
+# (2026-12-10, pedido do usuário) «Onde foi sepultada Sara?»: pergunta pelo SEPULTAMENTO de uma pessoa (não pela morte)
+PERGUNTA_SEPULTAMENTO = re.compile(r"sepult|enterr|t[uú]mulo|sepulcro|sepultura", re.I)
+# Onde fica o lugar de sepultamento, SÓ pelo que o texto diz (tabela explícita por nó, trechos conferidos no versículo
+# por teste): a dupla caverna está no campo de Efron e olha para Mambré (23:17, 23:19, 25:9) — nunca «em Mambré».
+# Nomes de pessoa como marcador {id} (nome exibido); «Mambré» é o lugar, sem nó, na forma da edição de referência.
+LOCALIZACAO_PELO_TEXTO = {
+    "SpeluncaDuplex": ("fica no campo de {Ephron}, defronte de Mambré",
+                       [("Genesis 23:17", "ager quondam Ephronis, in quo erat spelunca duplex, respiciens Mambre"),
+                        ("Genesis 23:19", "in spelunca agri duplici, quæ respiciebat Mambre"),
+                        ("Genesis 25:9", "in agro Ephron filii Seor Hethæi, e regione Mambre")]),
+}
+
+
+def _conclusao_lugar_da_morte(f, nome_x, local, tipo=""):
+    """«Sara morreu em Arbea, que é Hebron (Gn 23:2: «Et mortua est in civitate Arbee»)» — (2026-12-10, pedido do
+    usuário) cita o versículo do verbo de morte; o anterior que só nomeia a pessoa (23:1 «Vixit autem Sara») vai ao
+    rodapé como âncora."""
+    cits_m = _cits(f)
+    com_verbo = [pr for pr in cits_m if re.search(r"\bmortu", pr[1], re.I)]
+    principal = com_verbo[:1] or _com_pontas(f, cits_m)
+    resto = [pr for pr in cits_m if pr not in principal]
+    return Conclusao(f"{nome_x} morreu {local} {_txt_cits(principal)}.", citacoes=principal + resto,
+                     relacoes=[f.chave], tipo=tipo,
+                     ancoras=[r for r, _ in resto if _ordem(r) < _ordem(principal[0][0])])
+
+
+# (2026-12-10, pedido do usuário) âncoras de uma fala de sepultamento que não nomeia o falante nem o pronome:
+# o versículo que nomeia o falante (49:29 «Et præcepit eis, dicens» não traz o nome) e o que dá o nome do pronome
+# («Ibi sepelierunt eum» = Abraão, 49:30 «quam emit Abraham»). Tabelas explícitas, conferidas no texto por teste.
+ANCORAS_DO_FALANTE = {"Genesis 49:31": ("Genesis 49:1", "Vocavit autem Jacob filios suos")}
+ANCORAS_DE_PRONOME = {"Genesis 49:31": (r"\beum\b", "Genesis 49:30", "quam emit Abraham")}
+
+# «Onde morreu X?» POR CÓDIGO (pedido do usuário, 2026-12-17). Tabelas explícitas, trechos conferidos no versículo por
+# teste (tests/test_morte_e_rodape.py):
+# - RELATO_DA_MORTE: versículos do relato da morte que vão SÓ ao rodapé, como âncoras da linha da morte narrada
+#   (Raquel: 35:19 é citado; 35:16-18 contam o parto em que ela morre, «cum parturiret Rachel», «egrediente autem
+#   anima»);
+# - FALAS_DA_MORTE: morte contada em fala de personagem, com o falante, as âncoras do falante (só rodapé) e o que a fala
+#   diz do lugar, inteiro (48:7: «in ipso itinere», «ingrediebar Ephratam»), para não afirmar que o texto não situa a
+#   morte. {id} = nome exibido.
+RELATO_DA_MORTE = {
+    "Rachel": [("Genesis 35:16", "in qua cum parturiret Rachel"),
+               ("Genesis 35:17", "ob difficultatem partus periclitari cœpit"),
+               ("Genesis 35:18", "Egrediente autem anima præ dolore, et imminente jam morte")],
+}
+FALAS_DA_MORTE = {
+    ("Rachel", "Genesis 48:7"): {
+        "falante": "Jacob",
+        # (2026-12-17) a âncora do falante nomeia o falante; (2026-12-19, pedido do usuário) do MESMO diálogo: 48:1 abre
+        # cena nova, e 48:10 «Oculi enim Israël caligabant» nomeia quem fala (regra a3); antes, 47:31
+        "ancoras": [("Genesis 48:10", "Oculi enim Israël caligabant")],
+        "trecho": "mortua est Rachel in terra Chanaan in ipso itinere, eratque vernum tempus: et ingrediebar Ephratam",
+        "onde": "na terra de Canaã, no próprio caminho, quando ele entrava em Efrata",
+    },
+}
+# (v20, 2026-12-17) MORTE POR AÇÃO DE OUTRO: vem do grafo (atributo `morte` com detalhes agentes/lugar_literal; Abel
+# 4:8, Hemor e Siquém 34:26). Só a tradução do lugar literal é da consulta (tabela explícita); sem entrada, sem lugar.
+# (2026-12-17) falas de personagem sobre uma morte que o grafo registra como narração (só a fala, sem nota de fonte):
+# 4:25 «uxorem suam» = Eva (decisão do usuário, 2026-12-19: descrição + um só nome no contexto = fato, âncora 4:1;
+# reverte o «fala da mulher de Adão (Eva, por dedução …)» do pedido de 2026-12-17)
+FALAS_SOBRE_A_MORTE = {
+    "Abel": [{"falante": "Heva", "ref": "Genesis 4:25",
+              "trecho": "semen aliud pro Abel, quem occidit Cain", "frase": "Caim matou Abel",
+              "ancoras": [("Genesis 4:1", "Adam vero cognovit uxorem suam Hevam")]}],
+}
+
+
+def agentes_da_morte(atributo):
+    """[ids dos agentes] do atributo `morte` por ação de outro (detalhes.agentes «Simeon; Levi»); [] se não houver."""
+    return [s.strip() for s in str((atributo.detalhes or {}).get("agentes") or "").split(";") if s.strip()]
+
+
+def conclusao_morte_por_acao(x, atributo, N):
+    """«Caim matou Abel no campo (Gn 4:8: «…»)» a partir do atributo `morte` de x com detalhes de agentes (v20). Usada na
+    pergunta pela morte, no perfil da vítima e (2026-12-19, pedido do usuário) no perfil de cada agente."""
+    d = atributo.detalhes
+    pares = por_versiculo(list(zip(atributo.referencias, atributo.evidencias))[:1])
+    agentes = agentes_da_morte(atributo)
+    quem = " e ".join(N(a) for a in agentes)
+    extra = [(d["referencia_agentes"], d["agentes_literal"])] if d.get("referencia_agentes") and \
+        d["referencia_agentes"] not in {r for r, _ in pares} and d.get("agentes_literal") else []
+    onde = LUGAR_DA_MORTE_PT.get(d.get("lugar_literal", ""))
+    juntos = [s.strip() for s in str(d.get("mortos_juntos") or x).split(";") if s.strip()]
+    if x not in juntos:
+        juntos = [x]
+    return Conclusao(f"{quem} {'mataram' if len(agentes) > 1 else 'matou'} {' e '.join(N(j) for j in juntos)}"
+                     f"{(', ' if ';' in onde else ' ') + onde if onde else ''} {_txt_cits(pares + extra)}.",
+                     citacoes=pares + extra)
+
+
+def fala_de(falante, N):
+    """«fala de Jacob» / «fala da mulher de Adão» / «fala dos …» (falante com artigo, como falas_texto.rotulo)."""
+    for art, contr in (("a ", "da "), ("o ", "do "), ("as ", "das "), ("os ", "dos ")):
+        if falante.startswith(art):
+            return "fala " + contr + falante[len(art):]
+    return "fala de " + N(falante)
+
+
+LUGAR_DA_MORTE_PT = {
+    "in agro": "no campo",
+    "ingressi sunt urbem": "na cidade em que tinham entrado; o nome da cidade não aparece nesses versículos",
+}
+
+
+# Pergunta pela MORTE (não pelo sepultamento): conclusões tipo "morte", respondidas por código quando há ao menos uma
+# positiva (tem_morte); sem nada registrado sobre a morte, continua indo ao modelo.
+PERGUNTA_MORTE = re.compile(r"morr|morte|falec", re.I)
+
+
+def ancoras_da_fala(pares):
+    """[(ref, trecho)] das âncoras de falante e de pronome dos trechos citados (tabelas acima)."""
+    out = []
+    for r, e in pares:
+        a = ANCORAS_DO_FALANTE.get(r)
+        p = ANCORAS_DE_PRONOME.get(r)
+        for x in ([a] if a else []) + ([(p[1], p[2])] if p and re.search(p[0], e) else []):
+            if x not in out:
+                out.append(x)
+    return out
+
+
+def _ancora_do_lugar(f, ref, ev):
+    """Âncora de um trecho que não nomeia o lugar (25:10 «ibi sepultus est ipse»; 49:31 «Ibi sepelierunt eum»): a
+    evidência da ponta do lugar no versículo anterior mais próximo, no mesmo capítulo, até 10 antes (25:9, 49:29)."""
+    _, d = _formas_das_pontas(f)
+    if _tem_forma(d, ev):
+        return None
+    c, v = _ordem(ref)
+    antes = [(p.referencia, p.evidencia) for p in f.pontas_destino if p.referencia and p.evidencia
+             and _ordem(p.referencia)[0] == c and 0 < v - _ordem(p.referencia)[1] <= 10]
+    return max(antes, key=lambda pr: _ordem(pr[0])) if antes else None
+
+
+def justificativa_pt(justificativa, N):
+    """Troca os marcadores {id} da justificativa pelo nome exibido (2026-12-10: «{Zelpha}» -> «Zelfa»)."""
+    return re.sub(r"\{([^{}]+)\}", lambda m: N(m.group(1)), justificativa)
+
 
 def conclusao_inferencia(nomeado, provavel, justificativa, citacoes, relacoes, N):
     """Nota de inferência DETERMINÍSTICA (teste real de 2026-11-14: o modelo omitia «provavelmente José»/«provável
     Lia»): conclusão própria, tipo "inferencia", que o responder põe no corpo por código se a resposta não a trouxer."""
-    frase = (f"{MARCA_INFERENCIA}: provavelmente {N(provavel)} deu o nome a {N(nomeado)}, {justificativa} "
+    frase = (f"{MARCA_INFERENCIA}: provavelmente {N(provavel)} deu o nome a {N(nomeado)}, {justificativa_pt(justificativa, N)} "
              f"{_txt_cits(citacoes)}.")
     return Conclusao(frase, citacoes=list(citacoes), relacoes=relacoes, tipo="inferencia")
 
 
 # Reino que é POVO (gens), com artigo em português (tabela explícita, 2026-11-17): «Abimelech regem Palæstinorum» (26:1)
-REINO_POVO_PT = {"Palaestini": "dos filisteus", "Elamitae": "dos elamitas"}   # Elamitae: Gn 14:1 (2026-11-26)
+# Palaestini: «dos palestinos» (nome exibido «Palestinos», segunda leva de 2026-11-27; antes «dos filisteus»)
+REINO_POVO_PT = {"Palaestini": "dos palestinos", "Elamitae": "dos elamitas"}   # Elamitae: Gn 14:1 (2026-11-26)
 
 # Reis SEM NOME no texto (Gn 14, decisão do usuário, 2026-11-26, REVISAO_GN14.md dúvida 1): «rex Sodomorum» em 14:8,
 # 14:10, 14:17 e 14:21 não é ligado a Bara (14:2) — o texto não diz (e 14:10 «cecideruntque ibi» × 14:17 «Egressus est
@@ -432,24 +691,25 @@ REIS_SEM_NOME = {"Sodoma": [("Genesis 14:8", "Et egressi sunt rex Sodomorum"), (
                             ("Genesis 14:17", "Egressus est autem rex Sodomorum"),
                             ("Genesis 14:21", "Dixit autem rex Sodomorum")]}
 
-# Povos de PATER_GENTIS em português, com artigo (tabela explícita só da consulta, 2026-11-20; formas próximas das
-# latinas da Vulgata, a revisar pelo usuário): 10:15-18 gentílicos de Chanaan, 19:37-38, 22:21.
+# Povos de PATER_GENTIS em português, com artigo (tabela explícita só da consulta, 2026-11-20): 10:15-18 gentílicos de
+# Chanaan, 19:37-38, 22:21. Plural do nome exibido aprovado pelo usuário em 2026-11-27 (apelidos_pt.json, exibir_em:
+# Heteu -> «os heteus»; Sineu -> «os sineus», não mais «cineus»; Siros -> «os siros»); conferido por teste.
 POVOS_PT = {"Hethæi": "os heteus", "Jebusæi": "os jebuseus", "Amorrhæi": "os amorreus", "Gergesæi": "os gergeseus",
-            "Hevæi": "os heveus", "Aracæi": "os araceus", "Sinæi": "os cineus", "Aradii": "os aradeus",
+            "Hevæi": "os heveus", "Aracæi": "os araceus", "Sinæi": "os sineus", "Aradii": "os aradeus",
             "Samaræi": "os samareus", "Amathæi": "os amateus", "Moabitae": "os moabitas", "Ammonitae": "os amonitas",
-            "Syri": "os sírios"}
+            "Syri": "os siros"}
 
 # Mãe provável sem relação no grafo (decisão do usuário, 2026-11-17, dúvida 17): Phares e Zara (38:27-30) — o texto
 # não tem verbo de parto com o nome da mãe; nota de inferência MARCADA, como em Manassés. filho -> (mãe, justificativa,
 # citações literais).
-_GEMEOS_THAMAR = ("Thamar", "porque a gravidez dela é anunciada a Judá e, logo depois, o texto narra o parto dos "
+_GEMEOS_THAMAR = ("Thamar", "porque a gravidez dela é anunciada a {Juda} e, logo depois, o texto narra o parto dos "
                   "gêmeos", [("Genesis 38:24", "Fornicata est Thamar nurus tua, et videtur uterus illius intumescere"),
                              ("Genesis 38:27", "Instante autem partu, apparuerunt gemini in utero")])
 MAE_PROVAVEL_REGISTRADA = {"Phares": _GEMEOS_THAMAR, "Zara@Gen38:30": _GEMEOS_THAMAR}
 
 
 def conclusao_inferencia_mae(filho, provavel, justificativa, citacoes, N):
-    frase = (f"{MARCA_INFERENCIA}: provavelmente {N(provavel)} é a mãe de {N(filho)}, {justificativa} "
+    frase = (f"{MARCA_INFERENCIA}: provavelmente {N(provavel)} é a mãe de {N(filho)}, {justificativa_pt(justificativa, N)} "
              f"{_txt_cits(citacoes)}.")
     return Conclusao(frase, citacoes=list(citacoes), relacoes=[], tipo="inferencia")
 
@@ -460,6 +720,32 @@ REL_FEMININAS = {"UXOR_DE", "CONCUBINA_DE", "ANCILLA_DE", "FILIA_DE", "SOROR_DE"
 
 def feminino(x, fatos):
     return any(f.origem == x and f.relacao in REL_FEMININAS for f in fatos)
+
+
+# (2026-11-29) gênero pelo GRAFO para os irmãos/filhos por dedução: relações que só um homem tem (origem de FILIUS_DE,
+# FRATER_DE, PATER_DE; GENUIT com sexo_genitor masculino; marido em UXOR_DE/CONCUBINA_DE). Nunca pela terminação latina
+# nem pela tradição. Sem marca ou com marcas dos dois lados: desconhecido (None).
+REL_MASCULINAS = {"FILIUS_DE", "FRATER_DE", "PATER_DE"}
+REL_MARIDO = {"UXOR_DE", "CONCUBINA_DE"}
+
+
+def marca_genero(f, x):
+    """'f' / 'm' se a relação f marca o gênero de x pelo grafo; senão None."""
+    if f.origem == x:
+        if f.relacao in REL_FEMININAS:
+            return "f"
+        if f.relacao in REL_MASCULINAS:
+            return "m"
+        if f.relacao == "GENUIT":
+            return {"feminino": "f", "masculino": "m"}.get(f.atributos.get("sexo_genitor"))
+    if f.destino == x and f.relacao in REL_MARIDO:
+        return "m"
+    return None
+
+
+def genero_pelo_grafo(x, fatos):
+    marcas = {m for f in fatos if (m := marca_genero(f, x))}
+    return marcas.pop() if len(marcas) == 1 else None
 
 
 def grupos_renomeacao(fatos):
@@ -488,10 +774,44 @@ def _ref_cv(ref):
     return (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
 
 
+def _ocorrencias_cv(f):
+    """(livro, capítulo, versículo) de cada versículo das ocorrências de f (intervalos abertos), em ordem."""
+    return sorted({cv for oc in _ocorrencias_de(f) for cv in oc})
+
+
+def _ocorrencias_de(f):
+    """Cada ocorrência de f como conjunto de (livro, capítulo, versículo) — «29:22-23» é UMA ocorrência — e os versículos
+    que o molde registra como parte da relação além dela (VERSOS_DA_RELACAO: a contestação de 26:9)."""
+    out = []
+    refs = list(f.referencias or []) + [v for k in VERSOS_DA_RELACAO if isinstance(v := (f.atributos or {}).get(k), str)]
+    for r in refs:
+        oc = frozenset(cv for v in _versos_ref(r) if (cv := _ref_cv(v)))
+        if oc and oc not in out:
+            out.append(oc)
+    return out
+
+
+# atributos de molde que registram um versículo da PRÓPRIA relação (não âncora): 26:9 «cur mentitus es eam sororem
+# tuam esse?», contestação literal da fala de 26:7 (v18), citada na mesma linha
+VERSOS_DA_RELACAO = ("referencia_contestacao",)
+
+
+def _dona_da_ancora(f, cv):
+    """A ocorrência que a âncora resolve (conjunto de versículos): a primeira ocorrência de f — ou versículo registrado
+    da relação (VERSOS_DA_RELACAO) — DEPOIS dela, no mesmo capítulo (26:8 «cum Rebecca uxore sua» -> 26:9). Nunca por
+    distância, nunca para trás."""
+    depois = sorted((oc for oc in _ocorrencias_de(f) if all(x[:2] == cv[:2] and x[2] > cv[2] for x in oc)), key=min)
+    return depois[0] if depois else frozenset()
+
+
 def _ancoras(f, ref):
     """Versículos-âncora de uma ocorrência (sujeito elíptico ou pronome resolvido por versículo vizinho): atributos de
-    âncora do molde e pontas do versículo anterior, no mesmo capítulo, até 10 versículos antes (2026-11-17, teste real:
-    «pai de Jacó» citava só 35:29 «Esau et Jacob filii sui», sem 35:28 «dies Isaac»)."""
+    âncora do molde e pontas do versículo anterior (2026-11-17, teste real: «pai de Jacó» citava só 35:29 «Esau et Jacob
+    filii sui», sem 35:28 «dies Isaac»).
+    (2026-12-10, pedido do usuário) só da ocorrência citada: a âncora vale para a ocorrência de f que ela resolve (a
+    primeira depois dela no mesmo capítulo) e só quando `ref` é (parte de) essa ocorrência — nunca por distância no
+    capítulo
+    («mãe de Benjamim» cita 35:24, e 35:16 é âncora do parto de 35:18, que a linha não cita)."""
     alvo = _ref_cv(ref)
     if not alvo:
         return []
@@ -506,7 +826,7 @@ def _ancoras(f, ref):
     out = []
     for r, e in cand:
         cv = _ref_cv(r)
-        if cv and cv[:2] == alvo[:2] and alvo[2] - 10 <= cv[2] < alvo[2] and (r, e) not in out:
+        if cv and _dona_da_ancora(f, cv) & {_ref_cv(v) for v in _versos_ref(ref)} and (r, e) not in out:
             out.append((r, e))
     return sorted(out, key=lambda x: _ordem(x[0]))
 
@@ -567,24 +887,58 @@ def _ocorrencias_de_fato(f):
     return sorted(pares.items(), key=lambda pr: _ordem(pr[0]))
 
 
-def _escolher_citacoes(fs, maximo=MAX_CITACOES):
+def _formas_do_foco(f, foco):
+    """Formas, na relação f, das pontas que são o foco da linha (o filho em «Filhos de X»); None sem foco na relação."""
+    if not foco:
+        return None
+    o, d = _formas_das_pontas(f)
+    formas = (o if f.origem in foco else set()) | (d if f.destino in foco else set())
+    return formas or None
+
+
+def _pares_do_foco(f, foco):
+    """Evidências das pontas do foco que trazem o nome dele, uma por versículo (30:8 «vocavitque eum Nephthali»)."""
+    formas = _formas_do_foco(f, foco) or set()
+    pontas = (f.pontas_origem if f.origem in foco else []) + (f.pontas_destino if f.destino in foco else [])
+    return [pr for pr in por_versiculo([(p.referencia, p.evidencia) for p in pontas if p.referencia and p.evidencia])
+            if _tem_forma(formas, pr[1])]
+
+
+def _escolher_citacoes(fs, maximo=MAX_CITACOES, foco=None):
     """(pares para o texto, todas as citações) de um item sustentado pelas relações fs: primeiro as ocorrências que não
     precisam de âncora (o nome está no próprio trecho), depois o verbo explícito, depois a ordem do texto; até
-    `maximo` versículos, exibidos na ordem do texto. Âncoras e as demais vão só para `todas` (rodapé)."""
+    `maximo` versículos, exibidos na ordem do texto. Âncoras e as demais vão só para `todas` (rodapé).
+    foco (2026-12-10, pedido do usuário): ids da pessoa de que a linha fala (o filho em «Filhos de Jacob»). Quando
+    nenhuma ocorrência traz o nome dela, mas uma ponta dela tem evidência com o nome num versículo próximo (30:8
+    «vocavitque eum Nephthali», depois do parto de 30:7 «Rursumque Bala concipiens, peperit»), essa evidência vira a
+    principal; o trecho sem o nome fica no rodapé como âncora (mesmo padrão de José: 30:24 no texto, 30:23 no rodapé)."""
     cand, todas = [], []
     for f in fs:
-        for r, e in _ocorrencias_de_fato(f):
+        formas = _formas_do_foco(f, foco)
+        ocorr = _ocorrencias_de_fato(f)
+        extra = []
+        if formas and not any(_tem_forma(formas, e) for _, e in ocorr):
+            # só a evidência que CONTINUA a ocorrência (mesmo capítulo, 1 ou 2 versículos depois: a nomeação logo após o
+            # parto); a anterior é âncora de nome e fica no rodapé (34:1 de Dina, com a marca de dedução de 34:7)
+            extra = [pr for pr in _pares_do_foco(f, foco) if pr[0] not in {r for r, _ in ocorr}
+                     and any(_ordem(pr[0])[0] == _ordem(r)[0] and 0 < _ordem(pr[0])[1] - _ordem(r)[1] <= 2
+                             for r, _ in ocorr)]
+        for r, e in ocorr + extra:
             anc = _ancoras(f, r)
-            cand.append(_chave_principal(f, e) + (bool(anc), PRIORIDADE_RELACAO.get(f.relacao, 1), _ordem(r), (r, e)))
+            sem_foco = bool(formas) and not _tem_forma(formas, e)
+            cand.append((sem_foco,) + _chave_principal(f, e) +
+                        (bool(anc), PRIORIDADE_RELACAO.get(f.relacao, 1), _ordem(r), (r, e)))
             todas += anc + [(r, e)]
-    if any(not c[0] for c in cand):   # trecho sem nenhuma ponta: só no rodapé (2026-11-26)
-        cand = [c for c in cand if not c[0]]
+    if any(not c[1] for c in cand):   # trecho sem nenhuma ponta: só no rodapé (2026-11-26)
+        cand = [c for c in cand if not c[1]]
     elif cand:   # nenhuma ocorrência tem ponta (sujeito elíptico): só a principal, pela evidência das pontas
         principal = min((pr for f in fs for pr in _principal(f, _ocorrencias_de_fato(f))),
                         key=lambda pr: (_chave_principal(fs[0], pr[1]), _ordem(pr[0])))
         return [principal], list(dict.fromkeys([principal] + todas))
+    if any(not c[0] for c in cand):   # (2026-12-10) com foco: só os trechos com o nome dele vão ao texto
+        cand = [c for c in cand if not c[0]]
     texto = []
-    for *_, par in sorted(cand, key=lambda c: c[:6]):
+    for *_, par in sorted(cand, key=lambda c: c[:7]):
         if par[0] not in {r for r, _ in texto}:
             texto.append(par)
         if len(texto) == maximo:
@@ -622,7 +976,7 @@ def _itens_filhos(pessoa, fatos, N, nome_grupo):
         if narr:
             # (2026-11-19) no texto: 1 citação do vínculo com o genitor (a principal), 1 por outro genitor e a da
             # nomeação, no máximo 3; âncoras e as demais só no rodapé (citacoes)
-            pares, todas = _escolher_citacoes(narr, 1)
+            pares, todas = _escolher_citacoes(narr, 1, foco={filho})
             outros, nomes_outros = {}, []
             for f in fatos:
                 v = vinculo_parental(f)
@@ -631,7 +985,7 @@ def _itens_filhos(pessoa, fatos, N, nome_grupo):
                         outros[v.genitor] = f
             for g, f in sorted(outros.items(), key=lambda kv: _ordem(kv[1].ocorrencias_fato()[0][0])):
                 nomes_outros.append(N(g))
-                t, a = _escolher_citacoes([f], 1)
+                t, a = _escolher_citacoes([f], 1, foco={filho})
                 pares, todas = pares + t, todas + a
             # uma citação por versículo, a mais longa (25:1 âncora do pai e da mãe; 25:2 prefixos da mesma lista)
             por_ref = {}
@@ -796,12 +1150,52 @@ INTENCOES_PARENTESCO = ("mae", "pai", "filhos", "filho_de", "conjuge", "filiacao
 
 
 def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=None, nomes_pt_lexico=None,
-             buscar_verso=None, glosas=None):
+             buscar_verso=None, glosas=None, formas_de=None, versiculos_fn=None):
     """[Conclusao] para a pergunta, a partir só dos fatos SUPPORTED e atributos de entidade recuperados.
     nomes_pt: id de LUGAR -> português; nomes_pt_lexico: nome do texto sem nó -> português (identificações);
     buscar_verso(nome base) -> (ref, trecho literal) | None, para nomes do texto sem nó no grafo (ex.: Putiphar).
-    glosas: id de nó que não é pessoa/lugar -> glosa em português (consulta/glosas_pt.json; só na resposta)."""
+    glosas: id de nó que não é pessoa/lugar -> glosa em português (consulta/glosas_pt.json; só na resposta).
+    formas_de(id) -> formas latinas do nó (léxico; para achar o trecho com os dois nomes, 2026-11-26).
+    versiculos_fn({ref}) -> {ref: texto}: nome da pessoa na citação de idade/morte (nome_na_citacao, 2026-12-04)."""
     p = pergunta
+
+    formas_pontas, refs_pontas = {}, {}
+    for f in fatos:
+        for lado, pontas in ((f.origem, f.pontas_origem), (f.destino, f.pontas_destino)):
+            formas_pontas.setdefault(lado, set()).update(pt.forma for pt in pontas if pt.forma)
+            for pt in pontas:
+                if pt.forma:
+                    refs_pontas.setdefault(lado, {}).setdefault(pt.forma, set()).add(pt.referencia)
+
+    def formas_no(i):
+        return formas_pontas.get(i, set()) | {i.split("@")[0]} | (set(formas_de(i)) if formas_de else set())
+
+    def so_em_no(i):
+        """(2026-12-04) formas que o nó só tem pelas pontas (outro nome: «Israël» de Jacob): valem só nos versículos
+        dessas pontas (nome_na_citacao(so_em=…))."""
+        proprias = {i.split("@")[0]} | (set(formas_de(i)) if formas_de else set())
+        base = lambda x: x.translate(str.maketrans("ëïüËÏÜ", "eiuEIU"))
+        return {fo: refs for fo, refs in refs_pontas.get(i, {}).items()
+                if fo not in proprias and base(fo) not in {base(x) for x in proprias}}
+
+    def com_os_dois_nomes(genitor, filhos, texto, todas):
+        """(2026-11-26, pedido do usuário: mãe de Gad -> 35:26 «Filii Zelphæ ancillæ Liæ: Gad») linha de pai/mãe: se a
+        citação principal não traz os dois nomes e alguma ocorrência de fato de uma filiação do mesmo filho traz (formas
+        do genitor e do filho no trecho), ela vira a principal; as demais vão para o rodapé."""
+        fg = set().union(*(formas_no(i) for i in genitor))
+        ff = set().union(*(formas_no(i) for i in filhos))
+        if any(_tem_forma(fg, e) and _tem_forma(ff, e) for _, e in texto):
+            return texto, todas
+        cand = []
+        for f in fatos:
+            v = vinculo_parental(f)
+            if v and v.filho in filhos and f.fato:
+                cand += [pr for pr in por_versiculo(f.ocorrencias_fato())
+                         if _tem_forma(fg, pr[1]) and _tem_forma(ff, pr[1])]
+        if not cand:
+            return texto, todas
+        principal = min(cand, key=lambda pr: _ordem(pr[0]))
+        return [principal], list(dict.fromkeys([principal] + list(todas) + list(texto)))
     pt, ptl = nomes_pt or {}, nomes_pt_lexico or {}
     ids_mencionados = [i for m in mencoes for i in m.ids]
     lexico_so = [(m.forma, lx) for m in mencoes for lx in m.formas_lexico]
@@ -915,6 +1309,13 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                         frase += (f" O nome é dado logo depois {cit(*nomeacao)}, mas o sujeito de «vocavit» está "
                                   "oculto: o texto não diz quem deu o nome.")
                         pares = pares + [nomeacao]
+                    elif any(m.group(1).startswith(x.split("@")[0][:4])   # «nomine Dinam» (o nome do filho, não o
+                             for _, e in pares + (                          # da mãe: 22:24 «nomine Roma, peperit Tabee»)
+                            [(a["referencia_filho"], a["evidencia_filho"])] if a.get("evidencia_filho") else [])
+                             for m in re.finditer(r"\bnomine\s+([A-ZÆŒ]\w+)", e)):
+                        # (2026-12-19, pedido do usuário) 30:21 «Post quem peperit filiam, nomine Dinam»: o nome vem no
+                        # próprio parto, sem verbo de nomeação nem nomeador; é nascimento, não nomeação
+                        frase += " O nome aparece no texto, mas o texto não diz quem o deu."
                     add_n(Conclusao(frase, citacoes=pares, relacoes=[f.chave]))
                     if nomeacao and x in NOMEADOR_PROVAVEL_REGISTRADO:
                         prov, just, cits_inf = NOMEADOR_PROVAVEL_REGISTRADO[x]
@@ -953,14 +1354,21 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                     if agentes and agente.split("@")[0] not in agentes:
                         continue   # a pergunta cita outro agente: este nome dado não é o que se pergunta
                     pares = list(zip(at.referencias, at.evidencias))[:1]
+                    # (2026-12-04) a citação principal com o nome da pessoa (41:45 «… Egressus est itaque Joseph»)
+                    pares, anc = nome_na_citacao(pares, formas_no(x), versiculos_fn, so_em=so_em_no(x), ident=x)
+                    extra = [anc] if anc else []
                     if agente.startswith("Pharao"):
                         add_n(Conclusao(f"O faraó deu a {N(x)} um nome em língua egípcia; o texto não traz o nome egípcio, "
-                                      f"só o traduz pelo sentido, “{at.valor}” {_txt_cits(pares)}.", citacoes=pares))
+                                      f"só o traduz pelo sentido, “{at.valor}” {_txt_cits(pares)}{txt_ancora(anc, N(x))}.",
+                                      citacoes=pares + extra))
                     else:
                         sentido = at.detalhes.get("sentido_literal")
                         add_n(Conclusao(f"{N(agente)} chamou {N(x)} de “{at.valor}”"
                                       + (f" (o texto explica: «{sentido}»)" if sentido else "")
-                                      + f" {_txt_cits(pares)}.", citacoes=pares))
+                                      + f" {_txt_cits(pares)}{txt_ancora(anc, N(x))}.", citacoes=pares + extra,
+                                      # (2026-12-10) âncora declarada do agente (35:16 «cum parturiret Rachel»)
+                                      ancoras=[r for r in [at.detalhes.get("ancora_referencia")]
+                                               if r and r not in {c for c, _ in pares}]))
 
     # cônjuge (UXOR_DE) e concubinato (CONCUBINA_DE, Gn 36:12 «Thamna concubina Eliphaz»; 2026-11-17)
     # (patriarcas, 2026-11-17) com as renomeações (Sarai/Sara, Abram/Abraham) e só ocorrências que contam como fato;
@@ -1006,8 +1414,13 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                     # texto: Rebeca 24:67 «accepit eam uxorem»), completando até 2; no máximo 3 no texto; âncoras e as
                     # demais só no rodapé
                     ocs = {f.chave: _ocorrencias_de_fato(f) for f in narr}
-                    texto = sorted({oc[0] for oc in ocs.values() if oc}, key=lambda pr: _ordem(pr[0]))[:MAX_CITACOES]
-                    for pr in sorted((pr for oc in ocs.values() for pr in oc), key=lambda pr: _ordem(pr[0])):
+                    # (2026-11-27, pedido do usuário) no corpo, só ocorrências cujo trecho tem o nome de uma das pontas
+                    # («Lia foi esposa de Jacob» cita 29:23 «Liam … introduxit ad eum», não 29:22 «fecit nuptias»); sem
+                    # nenhuma, a principal pela evidência das pontas; as demais só no rodapé
+                    com_nome = {f.chave: [pr for pr in ocs[f.chave] if _n_pontas(f, pr[1])] or _principal(f, ocs[f.chave])
+                                for f in narr}
+                    texto = sorted({oc[0] for oc in com_nome.values() if oc}, key=lambda pr: _ordem(pr[0]))[:MAX_CITACOES]
+                    for pr in sorted((pr for oc in com_nome.values() for pr in oc), key=lambda pr: _ordem(pr[0])):
                         if len(texto) >= 2:
                             break
                         if pr[0] not in {r for r, _ in texto}:
@@ -1103,6 +1516,10 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
         for x in alvo:
             sem_papel = [f for f in fatos if f.relacao in ("FILIA_DE", "FILIUS_DE") and f.origem == x
                          and not f.atributos.get("genitor")]
+            # (2026-12-04) a mãe (mulher pelo grafo, ou mãe por PEPERIT) não é filiação «divergente»: Dina filha de Lia
+            # (34:1) e de Jacob (34:7) são mãe e pai, não duas alternativas (Basemath 26:34 × 36:3 continua)
+            sem_papel = [f for f in sem_papel if not feminino(f.destino, fatos) and not any(
+                g.relacao == "PEPERIT" and g.origem == f.destino and g.destino == x for g in fatos)]
             if len({f.destino for f in sem_papel}) >= 2:
                 partes, citacoes = [], []
                 for f in sorted(sem_papel, key=lambda f: _ordem(_cits(f)[0][0]) if _cits(f) else (0, 0)):
@@ -1136,6 +1553,7 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
         out = []
         for g, fs in grupos.values():
             texto, todas = _escolher_citacoes(fs)
+            texto, todas = com_os_dois_nomes(set(renomes.get(g, (g,))) | {g}, set(pessoa), texto, todas)
             filho = N(vinculo_parental(fs[0]).filho)
             certo = any(f.relacao == "PATER_DE" or (f.relacao == "FILIUS_DE" and f.atributos.get("genitor"))
                         or f.atributos.get("sexo_genitor") == "masculino" for f in fs)
@@ -1169,6 +1587,7 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                     _filius_genitor(fatos, x, "mãe")
                 for g, fs in _por_genitor(maes):
                     texto, todas = _escolher_citacoes(fs)
+                    texto, todas = com_os_dois_nomes({g}, set(renomes.get(x, (x,))) | {x}, texto, todas)
                     add_p(Conclusao(f"{N(g)} é a mãe de {N(x)} {_txt_cits(texto)}.", citacoes=todas,
                                     relacoes=[f.chave for f in fs]))
                 pessoa = frozenset(set(renomes.get(x, (x,))) | {x})
@@ -1190,7 +1609,9 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                         quem = filhas.get(f.atributos["mae_literal"], f"«{f.atributos['mae_literal']}»")
                         add_p(Conclusao(f"A mãe de {N(x)} não tem nome no texto: é {quem} de {N(f.destino)} "
                                         f"{_txt_cits(pares)}.",
-                                        citacoes=([ancora] if all(ancora) else []) + pares))   # sem relacoes: o pai sai à parte
+                                        citacoes=([ancora] if all(ancora) else []) + pares,
+                                        # (2026-12-10) 19:36 «duæ filiæ Lot» resolve «major»/«minor»: âncora de nome
+                                        ancoras=[ancora[0]] if all(ancora) else []))   # sem relacoes: o pai sai à parte
                     if not descritas:
                         add_p(Conclusao(f"A mãe de {N(x)}: {NAO_REGISTRAM}.", negativa=True))
                     if x in MAE_PROVAVEL_REGISTRADA:   # Phares/Zara (38:27-30): nota marcada, sem FILIUS_DE Thamar
@@ -1209,6 +1630,7 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                         + [f for y in pessoa for f in _filius_genitor(fatos, y, "mãe")]
                     for g, fs in _por_genitor(maes):
                         texto, todas = _escolher_citacoes(fs)
+                        texto, todas = com_os_dois_nomes({g}, set(pessoa), texto, todas)
                         add_p(Conclusao(f"{N(g)} é a mãe de {N(vinculo_parental(fs[0]).filho)} {_txt_cits(texto)}.",
                                         citacoes=todas, relacoes=[f.chave for f in fs]))
                     if maes:
@@ -1247,9 +1669,17 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                 lista = nomes[0] if len(nomes) == 1 else ", ".join(nomes[:-1]) + " e " + nomes[-1]
                 # (teste real do v17) o limite cortava o fim da lista (10:18): com mais versículos que o limite, cita o
                 # primeiro e o último; os demais vão para o rodapé
-                no_texto = pares if len(pares) <= MAX_CITACOES else [pares[0], pares[-1]]
+                # (2026-12-10, pedido do usuário; mantém a decisão de 2026-11-20) os povos do meio são nomeados na
+                # linha, então os versículos deles são evidência DELA: «(Gn 10:15: «…») (Gn 10:16-17) (Gn 10:18: «…»)»
+                if len(pares) <= MAX_CITACOES:
+                    txt = _txt_cits(pares)
+                else:
+                    meio = [r for r, _ in pares[1:-1]]
+                    a, b = _ref_cv(meio[0]), _ref_cv(meio[-1])
+                    ref_meio = f"Gn {a[1]}:{a[2]}" + (f"-{b[2]}" if b != a and b[1] == a[1] else "")
+                    txt = f"{_txt_cits([pares[0]])} ({ref_meio}) {_txt_cits([pares[-1]])}"
                 add_p(Conclusao(f"{'Povos' if len(nomes) > 1 else 'Povo'} que descende{'m' if len(nomes) > 1 else ''} de "
-                                f"{N(x)}, segundo o texto (povos, não filhos): {lista} {_txt_cits(no_texto)}.",
+                                f"{N(x)}, segundo o texto (povos, não filhos): {lista} {txt}.",
                                 citacoes=pares, relacoes=[f.chave for f in povos]))
             # direção inversa (troca para o v17, 2026-11-20): o povo na pergunta -> o antepassado que o texto lhe dá
             for x in alvo:
@@ -1318,55 +1748,148 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
             if f.relacao == "GENUIT" and f.origem in alvo and f.atributos.get("idade_ao_gerar") \
                     and (len(alvo) < 2 or f.destino in alvo):
                 ev = f.atributos.get("idade_ao_gerar_evidencia") or f.evidencias[0]
-                pares = por_versiculo([(f.referencias[0], ev)])
+                # (2026-12-10) o versículo da ocorrência que traz a idade, não o 1º (Arphaxad: 10:24 sem idade × 11:12)
+                ref = next((r for r, e in zip(f.referencias, f.evidencias) if e in ev or ev in e), f.referencias[0])
+                pares = por_versiculo([(ref, ev)])
                 add(Conclusao(f"{N(f.origem)} gerou {N(f.destino)} aos {f.atributos['idade_ao_gerar']} anos "
                               f"{_txt_cits(pares)}.", citacoes=pares, relacoes=[f.chave]))
 
     # duração da vida
     for x in alvo:
         for a in getattr(ents.get(x), "atributos", []):
-            pares = list(zip(a.referencias, a.evidencias))[:1]
+            # (2026-12-10) intervalo versículo a versículo (Noé 9:28-29 saía «[citação não conferida]»)
+            pares = por_versiculo(list(zip(a.referencias, a.evidencias))[:1])
             if a.nome == "duracao_vida" and tem["viveu"] and not tem["gerou"] and a.fato:
-                add(Conclusao(f"{N(x)} viveu {a.valor} anos {_txt_cits(pares)}.", citacoes=pares))
+                pares, anc = nome_na_citacao(pares, formas_no(x), versiculos_fn, so_em=so_em_no(x), ident=x)
+                add(Conclusao(f"{N(x)} viveu {a.valor} anos {_txt_cits(pares)}{txt_ancora(anc, N(x))}.",
+                              citacoes=pares + ([anc] if anc else [])))
 
     # morte e sepultamento: primeiro o que a narração registra, depois a fala, por último o que falta
     negativas_lugar = set()
     if tem["morte"]:
         for x in alvo:
+            n_antes = len(out)
             e = ents.get(x)
             mortes = [a for a in getattr(e, "atributos", []) if a.nome == "morte"]
             sepult = [f for f in fatos if f.relacao == "SEPULTUS_IN" and f.origem == x and f.fato]
             lugares = [f for f in fatos if f.relacao == "MORTUUS_IN" and f.origem == x]
             narrada = [a for a in mortes if a.fato]
             sepult_fala = [f for f in fatos if f.relacao == "SEPULTUS_IN" and f.origem == x and f.fato is False]
-            if sepult:
+            # só a pergunta SÓ pelo sepultamento (não «Onde X morreu e foi sepultado?», a pergunta-modelo do perfil)
+            sep_q = (bool(PERGUNTA_SEPULTAMENTO.search(p)) and not re.search(r"morr|morte|falec", p, re.I)
+                     and bool(sepult or sepult_fala))
+            if sep_q:
+                # (2026-12-10, pedido do usuário) «Onde foi sepultada Sara?» POR CÓDIGO: cada sepultamento narrado por
+                # versículo (23:19, 25:10), a fala de personagem à parte mesmo havendo narração (49:31, fala de Jacó),
+                # âncoras do lugar e do falante só no rodapé (25:9, 49:29), onde fica o lugar pelo texto
+                tipo_s = "sepultamento"
+                # gênero: pelo grafo; sem marca no grafo, o particípio feminino literal do texto («sepulta est», 35:8
+                # Débora). «sepultus est» não decide: em 25:10 e 49:31 é de outra pessoa (Abraão, Isaac)
+                evs_s = " ".join(e for f in sepult + sepult_fala for e in f.evidencias)
+                fem = feminino(x, fatos) or bool(re.search(r"\bsepulta\b", evs_s, re.I))
+                sep = "sepultada" if fem else "sepultado"
+                for f in lugares:   # a morte primeiro, pelo versículo do verbo (23:2), 23:1 só no rodapé
+                    if f.fato:
+                        add(_conclusao_lugar_da_morte(f, N(x), _local_pt(f, pt, ptl), tipo_s))
+                # morte narrada no MESMO versículo do sepultamento (35:8, 35:19): uma frase só
+                refs_sep = {r for f in sepult for r, _ in por_versiculo(f.ocorrencias_fato())}
+                morte_junto = bool(narrada) and not any(l.fato for l in lugares) and \
+                    {r for r, _ in por_versiculo(list(zip(narrada[0].referencias, narrada[0].evidencias)))} <= refs_sep
+                if narrada and not any(l.fato for l in lugares) and not morte_junto:
+                    pares = por_versiculo(list(zip(narrada[0].referencias, narrada[0].evidencias))[:1])
+                    pares, anc = nome_na_citacao(pares, formas_no(x), versiculos_fn, so_em=so_em_no(x), ident=x)
+                    add(Conclusao(f"A narração registra a morte de {N(x)} {_txt_cits(pares)}"
+                                  f"{txt_ancora(anc, N(x))}.", citacoes=pares + ([anc] if anc else []), tipo=tipo_s))
+                for f in sepult:
+                    ident = f.atributos.get("identificacao")
+                    pares, ancs = [], []
+                    for r, e in por_versiculo(f.ocorrencias_fato()):
+                        if ident and ident not in e and not pares:
+                            e = f"{e}, {ident}"
+                        pares.append((r, e))
+                        a = _ancora_do_lugar(f, r, e)
+                        if a and a not in ancs:
+                            ancs.append(a)
+                    o_que = f"a morte de {N(x)} e que {'ela' if fem else 'ele'} foi" if morte_junto else \
+                        f"que {N(x)} foi"
+                    add(Conclusao(f"A narração registra {o_que} {sep} {_local_pt(f, pt, ptl)} "
+                                  f"{_txt_cits(pares)}.", citacoes=pares + ancs, relacoes=[f.chave], tipo=tipo_s,
+                                  ancoras=[r for r, _ in ancs]))
+                for f in sepult + sepult_fala:
+                    # relação toda em fala: ocorrencias_fato() devolve todas, e todas são fala
+                    de_fato = set() if f.fato is False else set(por_versiculo(f.ocorrencias_fato()))
+                    fala = [pr for pr in por_versiculo(list(zip(f.referencias, f.evidencias))) if pr not in de_fato]
+                    if not fala:
+                        continue
+                    falante = f.atributos.get("falante")
+                    quem = f"Segundo a fala de {N(falante)}" if falante else "Numa fala de personagem"
+                    ancs = [a for r, e in fala if (a := _ancora_do_lugar(f, r, e))]
+                    ancs += [a for a in ancoras_da_fala(fala) if a not in ancs]
+                    add(Conclusao(f"{quem} (não é narração), {N(x)} foi {sep} {_local_pt(f, pt, ptl)} "
+                                  f"{_txt_cits(fala)}.", citacoes=fala + ancs, relacoes=[f.chave], tipo=tipo_s,
+                                  ancoras=[r for r, _ in ancs]))
+                for d in dict.fromkeys(f.destino for f in sepult + sepult_fala):
+                    if d in LOCALIZACAO_PELO_TEXTO:
+                        onde, cits_l = LOCALIZACAO_PELO_TEXTO[d]
+                        art = ARTIGO_LUGAR.get(d)
+                        add(Conclusao(f"Onde fica, pelo texto: {(art + ' ') if art else ''}{nome(d, pt)} "
+                                      f"{justificativa_pt(onde, N)} "
+                                      f"{_txt_cits(cits_l)}.", citacoes=list(cits_l), tipo=tipo_s))
+            elif sepult:
                 f = sepult[0]
                 ref, ev = (f.ocorrencias_fato() or list(zip(f.referencias, f.evidencias)))[0]   # só narração
                 ident = f.atributos.get("identificacao")
                 pares = por_versiculo([(ref, f"{ev}, {ident}" if ident and ident not in ev else ev)])
                 o_que = "a morte de {} e o sepultamento".format(N(x)) if narrada else f"o sepultamento de {N(x)}"
+                anc = None
                 if narrada:   # cita também o versículo da morte, se for outro (25:8 morte × 25:9 sepultamento)
                     morte = por_versiculo(list(zip(narrada[0].referencias, narrada[0].evidencias))[:1])
                     refs = {r for r, _ in pares}
-                    pares = [m for m in morte if m[0] not in refs] + pares
-                add(Conclusao(f"A narração registra {o_que} {_local_pt(f, pt, ptl)} {_txt_cits(pares)}.",
-                              citacoes=pares, relacoes=[f.chave]))
+                    # (2026-12-04) a morte com o nome da pessoa (ou âncora marcada), como na linha só da morte
+                    morte, anc = nome_na_citacao([m for m in morte if m[0] not in refs], formas_no(x), versiculos_fn,
+                                                  so_em=so_em_no(x), ident=x)
+                    pares = morte + pares
+                relato = RELATO_DA_MORTE.get(x, []) if narrada else []   # (2026-12-17) só rodapé: 35:16-18
+                add(Conclusao(f"A narração registra {o_que} {_local_pt(f, pt, ptl)} {_txt_cits(pares)}"
+                              f"{txt_ancora(anc, N(x))}.", citacoes=pares + ([anc] if anc else []) + relato,
+                              relacoes=[f.chave], ancoras=[r for r, _ in relato]))
+            elif narrada and (narrada[0].detalhes or {}).get("agentes"):
+                # (v20) morte por ação de outro: quem matou e o lugar literal, dos detalhes do atributo no grafo
+                add(conclusao_morte_por_acao(x, narrada[0], N))
+                if PERGUNTA_MORTE.search(p) and not re.search(r"sepult|enterr", p, re.I):
+                    for fl in FALAS_SOBRE_A_MORTE.get(x, []):
+                        add(Conclusao(f"Segundo a {fala_de(fl['falante'], N)} (não é narração), "
+                                      f"{fl['frase'].replace('Caim', N('Cain')).replace('Abel', N('Abel'))} "
+                                      f"{_txt_cits([(fl['ref'], fl['trecho'])])}.",
+                                      citacoes=[(fl["ref"], fl["trecho"])] + fl["ancoras"],
+                                      ancoras=[r for r, _ in fl["ancoras"]]))
             elif narrada:
                 pares = por_versiculo(list(zip(narrada[0].referencias, narrada[0].evidencias))[:1])
-                add(Conclusao(f"A narração registra a morte de {N(x)} {_txt_cits(pares)}.", citacoes=pares))
-            if not sepult:
+                pares, anc = nome_na_citacao(pares, formas_no(x), versiculos_fn, so_em=so_em_no(x), ident=x)
+                add(Conclusao(f"A narração registra a morte de {N(x)} {_txt_cits(pares)}{txt_ancora(anc, N(x))}.",
+                              citacoes=pares + ([anc] if anc else [])))
+            if not sepult and not sep_q:
                 # sepultamento só em fala de personagem (patriarcas, 2026-11-17: Isaac, Rebecca, Lia em 49:31)
                 for f in sepult_fala:
                     pares = _principal(f, _cits(f))
                     falante = f.atributos.get("falante")
                     quem = f"Segundo a fala de {N(falante)}" if falante else "Numa fala de personagem"
                     sep = "sepultada" if feminino(x, fatos) else "sepultado"
+                    ancs = ancoras_da_fala(pares)
                     add(Conclusao(f"{quem} (não é narração), {N(x)} foi {sep} {_local_pt(f, pt, ptl)} "
-                                  f"{_txt_cits(pares)}.", citacoes=pares, relacoes=[f.chave]))
+                                  f"{_txt_cits(pares)}.", citacoes=pares + ancs, relacoes=[f.chave],
+                                  ancoras=[r for r, _ in ancs]))
             for f in lugares:
                 if f.fato:
-                    add(Conclusao(f"{N(x)} morreu {_local_pt(f, pt, ptl)} {_txt_cits(_com_pontas(f, _cits(f)))}.",
-                                  citacoes=_cits(f), relacoes=[f.chave]))
+                    if not sep_q:   # (no sepultamento, já dita no início)
+                        add(_conclusao_lugar_da_morte(f, N(x), _local_pt(f, pt, ptl)))
+                elif (x, f.referencias[0]) in FALAS_DA_MORTE and len(f.referencias) == 1:
+                    # (2026-12-17) 48:7: «fala de Jacob», o que a fala diz do lugar, âncoras do falante no rodapé
+                    fm = FALAS_DA_MORTE[(x, f.referencias[0])]
+                    pares = [(f.referencias[0], fm["trecho"])] + fm["ancoras"]
+                    add(Conclusao(f"Segundo a fala de {N(fm['falante'])} (não é narração), {N(x)} morreu "
+                                  f"{justificativa_pt(fm['onde'], N)} {_txt_cits(pares[:1])}.", citacoes=pares,
+                                  relacoes=[f.chave], ancoras=[r for r, _ in fm["ancoras"]]))
                 else:
                     add(Conclusao(f"Numa fala de personagem (não é narração), diz-se que {N(x)} morreu na "
                                   f"{N(f.destino)} {_txt_cits(_cits(f))}." if N(f.destino)[:1].islower() else
@@ -1382,11 +1905,25 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
             # (Sarai/Sara, Abram/Abraham) com lugar de morte registrado não gera negativa
             mesmo = {x} | {i for f in fatos if f.relacao == "RENAMED" and x in (f.origem, f.destino)
                            for i in (f.origem, f.destino)}
-            com_lugar = any(f.relacao == "MORTUUS_IN" and f.fato and f.origem in mesmo for f in fatos)
+            # (v20) morte por ação de outro com o lugar literal no grafo (4:8 «in agro», 34:25 «ingressi sunt urbem»)
+            com_lugar = any(f.relacao == "MORTUUS_IN" and f.fato and f.origem in mesmo for f in fatos) or any(
+                (a.detalhes or {}).get("lugar_literal") in LUGAR_DA_MORTE_PT for a in narrada)
+            # (2026-12-17, pedido do usuário) o texto situa a morte quando a narra no MESMO versículo do sepultamento
+            # narrado com lugar (35:19 Raquel, 35:8 Débora): diz-se o que o texto diz, sem a negativa
+            refs_sep_n = {r for f in sepult for r, _ in por_versiculo(f.ocorrencias_fato())}
+            if narrada and refs_sep_n and {r for r, _ in por_versiculo(
+                    list(zip(narrada[0].referencias, narrada[0].evidencias)))} <= refs_sep_n:
+                com_lugar = True
             if (tem["onde"] and e and not com_lugar and re.search(r"morr|morte|falec", p, re.I)
                     and not (mesmo - {x}) & negativas_lugar):
                 negativas_lugar.add(x)
                 add(Conclusao(f"O lugar exato da morte de {N(x)}: a narração não o registra como fato.", negativa=True))
+            # (2026-12-17, pedido do usuário) pergunta pela MORTE: as linhas desta pessoa respondem por código (tipo
+            # "morte"); a do sepultamento (sep_q) já tem tipo próprio
+            if PERGUNTA_MORTE.search(p) and not sep_q:
+                for c in out[n_antes:]:
+                    if not c.tipo:
+                        c.tipo = "morte"
 
     # quem foi sepultado num LUGAR mencionado (2026-11-17: «Quem foi sepultado na caverna dupla / em Macpela?»):
     # primeiro a narração, na ordem do texto; depois quem só aparece em fala de personagem, com o falante
@@ -1400,16 +1937,28 @@ def calcular(pergunta, mencoes, fatos, entidades, ids_expandidos=None, nomes_pt=
                 pares = [_principal(f, por_versiculo(f.ocorrencias_fato()))[0] for f in narr]
                 lista = ", ".join(f"{N(f.origem)} ({ref_curta(r)})" for f, (r, _) in zip(narr, pares))
                 add(Conclusao(f"Sepultados {_local_pt(narr[0], pt, ptl)} segundo a narração: {lista} "
-                              f"{_txt_cits(pares)}.", citacoes=pares, relacoes=[f.chave for f in narr]))
+                              f"{_txt_cits(pares)}.", citacoes=pares, relacoes=[f.chave for f in narr],
+                              tipo="sepultamento"))
             fala = [f for f in sep if f.fato is False]
             if fala:
                 # a evidência mais longa da mesma fala cobre todos os nomes (49:31: «… ibi et Lia condita jacet»)
                 pares = [max((c for f in fala for c in _cits(f)), key=lambda c: len(c[1]))]
+                # (2026-12-10) com os trechos cortados na oração do nome (TRECHOS_ATE_O_FIM_DA_FRASE), o trecho que
+                # cobre todos os nomes: da 1ª à última oração, dentro da evidência crua mais longa do mesmo versículo
+                ref0 = pares[0][0]
+                cru = max((e for f in fala for r, e in zip(f.referencias, f.evidencias) if r == ref0), key=len,
+                          default="")
+                pos = [(cru.find(e), cru.find(e) + len(e)) for f in fala for r, e in _cits(f)
+                       if r == ref0 and cru.find(e) >= 0]
+                if pos:
+                    pares = [(ref0, cru[min(a for a, _ in pos):max(b for _, b in pos)])]
                 falante = fala[0].atributos.get("falante")
                 quem = f"Segundo a fala de {N(falante)}" if falante else "Numa fala de personagem"
+                ancs = ancoras_da_fala(pares)
                 add(Conclusao(f"{quem} (não é narração), também foram sepultados {_local_pt(fala[0], pt, ptl)}: "
                               f"{', '.join(N(f.origem) for f in fala)} {_txt_cits(pares)}.",
-                              citacoes=pares, relacoes=[f.chave for f in fala]))
+                              citacoes=pares + ancs, relacoes=[f.chave for f in fala], tipo="sepultamento",
+                              ancoras=[r for r, _ in ancs]))
 
     # residência e deslocamento
     if tem["habitou"]:
@@ -1462,7 +2011,7 @@ def irmandades(ids, fatos, N):
         if f.relacao in ("FRATER_DE", "SOROR_DE") and (f.origem in ids or f.destino in ids):
             rel = "irmão" if f.relacao == "FRATER_DE" else "irmã"
             if f.fato is False:
-                pares = list(zip(f.referencias, f.evidencias))
+                pares = [(r, FALAS_DESDE_A_INTRODUCAO.get((r, e), e)) for r, e in zip(f.referencias, f.evidencias)]
                 falante = f.atributos.get("falante")
                 frase = (f"Segundo a fala de {N(falante) if falante else 'personagem'} (não é narração), {N(f.origem)} é "
                          f"{rel} de {N(f.destino)} {_txt_cits(pares)}")
@@ -1667,6 +2216,17 @@ def explicar_e_ordenar_nomeacoes(conclusoes, versiculos):
     for i, c in zip(idx, ordenadas):
         conclusoes[i] = c
     return conclusoes
+
+
+def tem_morte(conclusoes):
+    """(2026-12-17, pedido do usuário) «Onde morreu X?»: há ao menos uma linha positiva sobre a morte -> por código."""
+    return any(c.tipo == "morte" and not c.negativa for c in conclusoes)
+
+
+def tem_sepultamento(conclusoes):
+    """«Quem foi sepultado na dupla caverna?» (teste real, 2026-12-03: o modelo copiava a forma da pergunta, «caverna
+    dupla», e a conclusão dizia «dupla caverna»): resposta inteira por código, com o nome exibido do nó."""
+    return any(c.tipo == "sepultamento" for c in conclusoes)
 
 
 def tem_nomeacao(conclusoes):

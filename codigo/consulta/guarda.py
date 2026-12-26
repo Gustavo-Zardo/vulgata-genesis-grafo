@@ -16,7 +16,7 @@ A análise ignora o que está dentro das citações «…» (o latim citado não
 import re
 
 from consulta.equivalencias import vinculo_parental
-from consulta.nomes import reconhecer
+from consulta.nomes import normalizar, reconhecer
 from consulta.verificador import REF, verificar
 
 MARCAS_DE_FALA = re.compile(r"\bfala\b|\bdiz\b|\bdisse\b|\bdeclara|\bafirma|\brelata|\bconta\b|\bpalavras\b|"
@@ -104,11 +104,96 @@ def falta_distincao(resposta, contexto, apelidos=None):
     return motivos
 
 
-def avaliar(resposta, contexto, ids_grafo, apelidos=None, resolver_latim=None):
+# (2026-12-03, teste real de «O que é a árvore do conhecimento do bem e do mal?») ordem ou proibição afirmada: tem de
+# citar o versículo e marcar a modalidade (fala divina / fala de personagem), na mesma frase
+ORDEM_OU_PROIBICAO = re.compile(r"\b(?:proib\w*|proíb\w*|ordenou|ordena\w*|mandou|mandament\w*|ordem|"
+                                r"não\s+(?:dev\w+|pod\w+)\s+comer|não\s+com(?:er|as|a|essem|esse|ais)\b)", re.I)
+MARCA_DE_MODALIDADE = re.compile(r"\bfala\b|\bfalou\b|\bdisse\b|\bdiz\b|\bdizendo\b|\bpalavras\b|"
+                                 r"\bfala divina\b|\bem discurso\b", re.I)
+
+
+def ordem_sem_modalidade(resposta):
+    """[motivo] para frase que afirma ordem/proibição sem citar versículo ou sem marcar que é fala (2:17 «ne comedas»
+    é fala divina, não narração)."""
+    motivos = []
+    for frase in _frases(resposta):
+        livre = _sem_citacoes(frase)
+        if not ORDEM_OU_PROIBICAO.search(livre) or NEGACAO.search(livre):
+            continue
+        if not _refs(frase) or not MARCA_DE_MODALIDADE.search(livre):
+            motivos.append("afirma ordem ou proibição sem citar o versículo e sem marcar que é fala (diga «na fala "
+                           "de Deus, Gn C:V: «…»»)")
+    return motivos
+
+
+CRIOU = re.compile(r"\bcri(?:ou|ad[oa]s?|ar)\b", re.I)
+
+
+def verbo_de_criacao_trocado(resposta, contexto):
+    """[motivo] para «criou» em frase cujo versículo citado narra a criação com outro verbo (2:9 «Produxitque» = fez
+    brotar; 3:21 «Fecit» = fez), sem «creavit» no versículo."""
+    from consulta.conclusoes import verbo_criacao
+    motivos = []
+    for frase in _frases(resposta):
+        refs = [r for r in _refs(frase) if r in contexto.versiculos]
+        livre = _sem_citacoes(frase)
+        if not refs or not CRIOU.search(livre) or NEGACAO.search(livre):
+            continue
+        if any(re.search(r"\bcrea(?:vit|ta|tum|verat)", contexto.versiculos[r], re.I) for r in refs):
+            continue
+        verbos = {v[0]: v[2] for f in getattr(contexto, "fatos", []) if f.relacao == "CREATED"
+                  for r, e in zip(f.referencias, f.evidencias) if r in refs
+                  for v in [verbo_criacao(e, f.atributos.get("verbos") or ())] if v}
+        if verbos:
+            motivos.append("usa «criou» onde o texto usa " + ", ".join(f"«{k}» ({g})" for k, g in verbos.items())
+                           + "; use o verbo do texto")
+    return motivos
+
+
+def palavras_fora_do_trecho(resposta, contexto, ids_grafo, apelidos, resolver_latim, tipos, formas_fn):
+    """[motivo] para frase que cita versículo(s) e nomeia um lugar ou coisa (nome com maiúscula; pessoas ficam de fora
+    por causa dos pronomes) cuja forma latina não está em nenhum dos versículos citados nessa frase — o modelo
+    atribuía «Éden» a 2:9, que diz «paradisi». O apelido com formas_lexico vale por elas («Éden» = «Eden»)."""
+    from consulta.recuperacao import regex_forma
+    por_forma = {normalizar(a["forma"]): a for a in (apelidos or {}).values()}
+    por_forma.update({normalizar(v): a for a in (apelidos or {}).values() for v in a.get("variantes", [])})
+    pontas = {}
+    for f in getattr(contexto, "fatos", []):
+        for i, ps in ((f.origem, f.pontas_origem), (f.destino, f.pontas_destino)):
+            pontas.setdefault(i, set()).update(p.forma for p in ps if p.forma)
+    motivos = []
+    for frase in _frases(resposta):
+        refs = [r for r in _refs(frase) if r in contexto.versiculos]
+        livre = _sem_citacoes(frase)
+        if not refs or NEGACAO.search(livre):
+            continue
+        textos = " ".join(contexto.versiculos[r] for r in refs)
+        for m in reconhecer(livre, ids_grafo, apelidos, resolver_latim):
+            if not m.ids or not m.forma[:1].isupper() or "Deus" in m.ids \
+                    or any(tipos.get(i) in ("persona", None) for i in m.ids):
+                continue
+            ap = por_forma.get(normalizar(m.forma))
+            lexico = (ap or {}).get("formas_lexico") or []
+            formas = set()
+            for x in (lexico or m.ids):
+                formas |= set(formas_fn(x) if formas_fn else []) | {str(x).split("@")[0]}
+                formas |= set() if lexico else pontas.get(x, set())
+            if formas and not any(re.search(regex_forma(f), textos, re.I) for f in formas):
+                motivos.append(f"«{m.forma}» não está no trecho citado ("
+                               + ", ".join(r.replace("Genesis ", "Gn ") for r in refs)
+                               + "); não atribua ao texto palavra que ele não traz")
+    return motivos
+
+
+def avaliar(resposta, contexto, ids_grafo, apelidos=None, resolver_latim=None, tipos=None, formas_fn=None,
+            versiculos_texto=None):
     """[motivo] — vazio se a resposta passa."""
     if not (resposta or "").strip():   # o modelo devolveu texto vazio («?», teste real de 2026-11-19)
         return ["resposta vazia"]
     motivos = []
+    if versiculos_texto:   # (2026-12-04) «o texto não menciona X» só com zero ocorrências no texto latino
+        from consulta.ocorrencias import negacao_de_mencao
+        motivos += negacao_de_mencao(resposta, versiculos_texto)
     ver = verificar(resposta, contexto.versiculos)
     for r in ver.refs_fora_do_contexto:
         motivos.append(f"cita versículo fora do contexto ({r.replace('Genesis ', 'Gn ')})")
@@ -154,4 +239,8 @@ def avaliar(resposta, contexto, ids_grafo, apelidos=None, resolver_latim=None):
             ok = ids & mortes_fato or (tem_fala and (ids & mortes_fala or refs_fala))
             if not ok:
                 motivos.append("afirma lugar de morte ausente do grafo como fato (" + ", ".join(sorted(ids)) + ")")
+    motivos += ordem_sem_modalidade(resposta)
+    motivos += verbo_de_criacao_trocado(resposta, contexto)
+    if tipos is not None:   # (2026-12-03) palavra ausente do trecho citado
+        motivos += palavras_fora_do_trecho(resposta, contexto, ids_grafo, apelidos, resolver_latim, tipos, formas_fn)
     return list(dict.fromkeys(motivos))

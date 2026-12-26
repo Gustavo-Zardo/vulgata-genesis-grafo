@@ -1987,6 +1987,10 @@ def tipo_relacao_seguro(tipo):
 
 
 ATRIBUTOS_COM_DETALHES_NO_NEO4J = {"papel", "nome_dado", "outro_nome", "gentilico"}   # outro_nome: Gn 14 (2026-11-26)
+# (v20, 2026-12-17) detalhes por atributo, só as chaves listadas: morte por ação de outro (quem matou e o lugar literal);
+# as mortes antigas não têm essas chaves e a carga delas não muda
+DETALHES_NO_NEO4J_POR_ATRIBUTO = {"morte": {"agentes", "agentes_literal", "referencia_agentes", "lugar_literal",
+                                            "referencia_lugar", "verbo", "mortos_juntos"}}
 
 
 def propriedades_no_neo4j(no):
@@ -2004,6 +2008,10 @@ def propriedades_no_neo4j(no):
         if nome in ATRIBUTOS_COM_DETALHES_NO_NEO4J:
             for k, v in sorted((attr.get("detalhes") or {}).items()):
                 if isinstance(v, (str, int, float, bool)):
+                    props[f"{nome}_{k}"] = v
+        elif nome in DETALHES_NO_NEO4J_POR_ATRIBUTO:
+            for k, v in sorted((attr.get("detalhes") or {}).items()):
+                if k in DETALHES_NO_NEO4J_POR_ATRIBUTO[nome] and isinstance(v, (str, int, float, bool)):
                     props[f"{nome}_{k}"] = v
     return props
 

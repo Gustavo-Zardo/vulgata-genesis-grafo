@@ -45,7 +45,8 @@ RASCUNHO = {
     "Firmamento": ["Firmamentum"], "Céu": ["Cælum"], "Terra": ["Terra"], "Tubalcaim": ["Tubalcain"],
     "Naamá": ["Noema"], "Jó": ["Job"], "Uz": ["Us", "Hus"],   # Hus: 22:21 (v17) e 36:28
     # nomes do texto SEM nó no grafo (nenhuma relação SUPPORTED): servem só para recuperar trechos (formas_lexico)
-    "Putifar": ["Putiphar"], "Esaú": ["Esau"], "Faraó": ["Pharao", "Pharaonis"], "Belém": ["Bethlehem"],
+    "Putifar": ["Putiphar", "Putiphare"],   # 2026-11-27: os dois são «Putifar» na edição (epíteto distingue)
+    "Esaú": ["Esau"], "Faraó": ["Pharao", "Pharaonis"], "Belém": ["Bethlehem"],
     "Efrata": ["Ephrata"], "Hebrom": ["Hebron"],
 }
 
@@ -150,6 +151,22 @@ VARIANTES = {
     "Diná": ["Dina"], "Tamar": ["Thamar"], "Manassés": ["Manasses"], "Abraão": ["Abraao", "Abrahão"],
 }
 VARIANTES.update({pt: [pt + "s"] for pt in GENTILICOS_POVOS})   # plural dos povos de PATER_GENTIS (v17)
+# (2026-11-27) formas exibidas antes que saem: continuam como variantes de busca (Cineus = 10:17 até haver nó dos
+# Cinæi de 15:19; ver PENDENCIAS.md)
+VARIANTES.update({   # (2026-12-03) forma exibida antes / glosa anterior / expressão latina
+    "Arbea": ["Arbee"], "O Senhor providencia": ["Dominus videt"],
+    "Poço do que vive e do que me vê": ["Puteus viventis et videntis me"],
+    "Poço do que vive e do que vê": ["Viventis et videntis"],
+    "Animais que têm vida": ["Seres vivos"], "Animais viventes": ["Seres vivos da terra"],
+    "Animais terrestres": ["Animais da terra"], "Elemento árido": ["Terra seca"],
+    "Animais selváticos": ["Animais selvagens da terra"], "Grandes peixes": ["Grandes animais marinhos"],
+    "Conjunto das águas": ["Ajuntamentos das águas"],
+    "Árvore da ciência do bem e do mal": ["Árvore do conhecimento do bem e do mal", "Lignum scientiæ boni et mali"],
+    "Répteis animados e viventes": ["Répteis de alma vivente"], "Dupla caverna": ["Spelunca duplex"],
+    "Túnicas de peles": ["Túnicas de pele"], "Árvore da vida": ["Lignum vitæ"],
+})
+VARIANTES.update({"Sineu": ["Sineus", "Cineu", "Cineus"], "Uzal": ["Usal"], "Aradeu": ["Aradeus"],
+                  "Siros": ["Siro"], "Palestinos": ["Palestino"]})
 
 # Nomes principais aceitos em MINÚSCULA (decisão D2 do usuário, 2026-11-19): lista explícita; ficam fora os que são
 # palavras do português (PALAVRAS_PT). Os demais nomes continuam exigindo maiúscula.
@@ -196,7 +213,8 @@ EXIBICAO_DO_USUARIO = {   # formas aprovadas pelo usuário (revisado: true)
     "Quenaz": "Cenez", "Corá": "Coré", "Sidom": "Sidon", "Efrom": "Efron", "Selá": "Sela", "Diná": "Dina", "Reú": "Reu",
     "Melquisedeque": "Melquisedec", "Mambre": "Mambré", "Mamre": "Mambré",
     # lugares
-    "Berseba": "Bersabéia", "Gerar": "Gerara", "Manre": "Vale de Mambré",
+    "Berseba": "Bersabeia",   # 2026-12-03: edição de referência (21:31 «Bersabeia»)
+    "Gerar": "Gerara", "Manre": "Vale de Mambré",
     # rascunho das genealogias do v17 (forma da Vulgata)
     "Quedar": "Cedar", "Mibsão": "Mabsam", "Misma": "Masma", "Dumá": "Duma", "Massá": "Massa", "Hadade": "Hadar",
     "Quedemá": "Cedma", "Quemuel": "Camuel", "Quésede": "Cased", "Hazo": "Azau", "Pildas": "Feldas",
@@ -204,8 +222,113 @@ EXIBICAO_DO_USUARIO = {   # formas aprovadas pelo usuário (revisado: true)
     "Leumim": "Loomim", "Efá": "Efa", "Éfer": "Ofer", "Elda": "Eldaa", "Mizraim": "Mesraim", "Patrusim": "Fetrusim",
     "Moabe": "Moab", "Amom": "Amon", "Jabal": "Jabel", "Sabá": "Saba",
     # revisão dos 25 rascunhos (v17 e Gn 14) conferida pelo usuário com a Bíblia do Pe. Manuel de Matos Soares (2026-11-26)
-    "Sineu": "Cineus", "Arádio": "Aradeus", "Uzal": "Usal", "Obal": "Ebal", "Temá": "Tema",
+    # (2026-11-27, edição de referência com ortografia atualizada) Sinæi = «Sineu» e Uzal = «Uzal» (não mais «Cineus» e
+    # «Usal», que ficam como variantes de busca); Aradii = «Aradeu»
+    "Arádio": "Aradeu", "Obal": "Ebal", "Temá": "Tema",
+    # nomes exibidos ainda em forma latina (REVISAO_NOMES_FORMA_LATINA.md), aprovados pelo usuário em 2026-11-27:
+    # entradas existentes que mudam de forma (a antiga fica como variante de busca)
+    "Enoque": "Henoc", "Lameque": "Lamec", "Naor": "Nacor", "Zefô": "Sefo",
+    "Elamita": "Elamitas", "Moabita": "Moabitas", "Amonita": "Amonitas", "Sírio": "Siros",
+    # segunda leva (2026-11-27): a edição de referência vale em TUDO, inclusive nomes conhecidos (revoga a ressalva
+    # «Jacó, Rúben… não mudam»); entradas cuja chave coincide com a forma nova mudam de forma
+    "Rúben": "Ruben", "Salém": "Salem", "Filisteus": "Palestinos",
+    # (2026-12-10, pedido do usuário: uma só grafia de Hebron, pela edição de referência — Matos Soares 2026, 23:2,
+    # 23:19, 35:27, 37:14 «Hebron»); nome sem nó (formas_lexico), «Hebrom» fica como variante de busca
+    "Hebrom": "Hebron",
 }
+# Nomes exibidos ainda em forma latina (REVISAO_NOMES_FORMA_LATINA.md, grupos A e B), aprovados pelo usuário em
+# 2026-11-27 pela Bíblia do Pe. Matos Soares na edição com ortografia atualizada. Entradas NOVAS (forma -> bases
+# latinas), já revisadas; as formas latinas continuam reconhecidas pelo léxico.
+FORMA_LATINA_2026_11_27 = {
+    "Maviael": ["Maviael"], "Mosoc": ["Mosoch"], "Tiras": ["Thiras"], "Tubal": ["Thubal"], "Rifat": ["Riphath"],
+    "Togorma": ["Thogorma"], "Cetim": ["Cetthim"], "Tarsis": ["Tharsis"], "Fut": ["Phuth"], "Sabataca": ["Sabatacha"],
+    "Sabata": ["Sabatha"], "Neftuim": ["Nephthuim"], "Elam": ["Ælam"], "Geter": ["Gether"], "Us": ["Us"],
+    "Asarmot": ["Asarmoth"], "Salef": ["Saleph"], "Jesca": ["Jescha"], "Hus": ["Hus"], "Gaham": ["Gaham"],
+    "Maaca": ["Maacha"], "Tahas": ["Thahas"], "Judit": ["Judith"], "Maelet": ["Maheleth"], "Socot": ["Socoth"],
+    "Gatam": ["Gatham"], "Teman": ["Theman"], "Naat": ["Nahath"], "Manahat": ["Manahat"], "Charão": ["Charan"],
+    "Jetrão": ["Jethram"], "Acobor": ["Achobor"], "Carmi": ["Charmi"], "Falu": ["Phallu"], "Aod": ["Ahod"],
+    "Jaquin": ["Jachin"], "Soar": ["Sohar"], "Caat": ["Caath"], "Fua": ["Phua"], "Tola": ["Thola"],
+    "Jahelel": ["Jahelel"], "Sefion": ["Sephion"], "Melquiel": ["Melchiel"], "Becor": ["Bechor"], "Equi": ["Echi"],
+    "Mofim": ["Mophim"], "Ofim": ["Ophim"], "Maquir": ["Machir"],
+}
+# Nome EXIBIDO por id (os 75 da mesma revisão): vale também para homônimos (Henoc, Lamec, Nacor, Sefo, Tamna, Hus — a
+# marca «(de Gn C:V)» continua) e para os povos (gentílicos), que antes só saíam em português nas frases de povos.
+# O gerador confere que cada forma é a de uma entrada que aponta para o id (campo exibir_em da entrada).
+EXIBICAO_FORMA_LATINA = {
+    "Henoch@Gen4:17": "Henoc", "Lamech@Gen4:18": "Lamec", "Maviael": "Maviael", "Henoch@Gen5:18": "Henoc",
+    "Lamech@Gen5:25": "Lamec", "Mosoch": "Mosoc", "Thiras": "Tiras", "Thubal": "Tubal", "Riphath": "Rifat",
+    "Thogorma": "Togorma", "Cetthim": "Cetim", "Tharsis": "Tarsis", "Phuth": "Fut", "Sabatacha": "Sabataca",
+    "Sabatha": "Sabata", "Nephthuim": "Neftuim", "Hethæi": "Heteu", "Amorrhæi": "Amorreu", "Gergesæi": "Gergeseu",
+    "Jebusæi": "Jebuseu", "Aracæi": "Araceu", "Hevæi": "Heveu", "Sinæi": "Sineu", "Amathæi": "Amateu",
+    "Aradii": "Aradeu", "Samaræi": "Samareu", "Ælam": "Elam", "Gether": "Geter", "Us": "Us", "Asarmoth": "Asarmot",
+    "Saleph": "Salef", "Nachor@Gen11:22": "Nacor", "Nachor@Gen11:26": "Nacor", "Jescha": "Jesca",
+    "Elamitae": "Elamitas", "Moabitae": "Moabitas", "Ammonitae": "Amonitas", "Hus@Gen22:21": "Hus", "Syri": "Siros",
+    "Gaham": "Gaham", "Maacha": "Maaca", "Thahas": "Tahas", "Henoch@Gen25:4": "Henoc", "Judith": "Judit",
+    "Maheleth": "Maelet", "Socoth": "Socot", "Gatham": "Gatam", "Sepho@Gen36:11": "Sefo", "Theman": "Teman",
+    "Thamna@Gen36:12": "Tamna", "Nahath": "Naat", "Thamna@Gen36:22": "Tamna", "Manahat": "Manahat", "Sepho": "Sefo",
+    "Charan": "Charão", "Jethram": "Jetrão", "Hus@Gen36:28": "Hus", "Achobor": "Acobor", "Charmi": "Carmi",
+    "Henoch@Gen46:9": "Henoc", "Phallu": "Falu", "Ahod": "Aod", "Jachin": "Jaquin", "Sohar": "Soar", "Caath": "Caat",
+    "Phua": "Fua", "Thola": "Tola", "Jahelel": "Jahelel", "Sephion": "Sefion", "Melchiel": "Melquiel",
+    "Bechor": "Becor", "Echi": "Equi", "Mophim": "Mofim", "Ophim": "Ofim", "Machir": "Maquir",
+}
+# Segunda leva (usuário, 2026-11-27): ids cuja exibição real ainda difere da edição de referência (Matos Soares, ortografia
+# atualizada). Entradas NOVAS (forma -> bases); as entradas antigas (Jacó, Ló, Cam, Jafé, Dã, Harã, Madiã, Onã…) ficam
+# como estão e continuam na busca. «Sela» e «Salem» juntam-se às entradas existentes de mesma chave (Sela de 38:5; a
+# cidade de 14:18): nomes iguais de nós diferentes, distinguidos pela marca de MARCA_DE_EXIBICAO.
+# Putiphare = «Putifar» (decisão do usuário, 2026-11-27, opção b): os dois são «Putifar», cada um com o epíteto do texto
+# (EPITETO_DE_EXIBICAO); «Potífera» leva ao sacerdote e «Potifar» ao eunuco.
+SEGUNDA_LEVA_2026_11_27 = {
+    "Tubalcain": ["Tubalcain"], "Arão": ["Aram"], "Més": ["Mes"], "Jaré": ["Jare"], "Adurão": ["Aduram"],
+    "Sennaab": ["Sennaab"], "Sué": ["Sue"], "Nabajot": ["Nabaioth"], "Jelon": ["Ihelon"], "Cenes": ["Cenez"],
+    "Sama": ["Samma"], "Aia": ["Aja"], "Balaão": ["Balaan"], "Husão": ["Husam"], "Jamme": ["Jamne"], "Rôs": ["Ros"],
+    "Cainan": ["Cainan"], "Cham": ["Cham"], "Jafet": ["Japheth"], "Chus": ["Chus"], "Jectan": ["Jectan"],
+    "Lot": ["Lot"], "Haran": ["Haran"], "Madian": ["Madian"], "Jacob": ["Jacob"], "Dan": ["Dan"], "Disan": ["Disan"],
+    "Lotan": ["Lotan"], "Onan": ["Onan"], "Sela": ["Sella"], "Salem": ["Sallem"],
+    "Potifar": ["Putiphar"],
+}
+EXIBICAO_SEGUNDA_LEVA = {
+    "Sella": "Sela", "Sela": "Sela", "Tubalcain": "Tubalcain", "Aram": "Arão", "Mes": "Més", "Jare": "Jaré",
+    "Aduram": "Adurão", "Sennaab": "Sennaab", "Sue": "Sué", "Nabaioth": "Nabajot", "Ihelon": "Jelon", "Cenez": "Cenes",
+    "Samma": "Sama", "Aja": "Aia", "Balaan": "Balaão", "Aram@Gen36:28": "Arão", "Husam": "Husão", "Jamne": "Jamme",
+    "Ros": "Rôs", "Sallem": "Salem", "Salem": "Salem", "Cainan": "Cainan", "Cham": "Cham", "Japheth": "Jafet",
+    "Chus": "Chus", "Jectan": "Jectan", "Lot": "Lot", "Haran": "Haran", "Madian": "Madian", "Palaestini": "Palestinos",
+    "Jacob": "Jacob", "Ruben": "Ruben", "Dan": "Dan", "Disan": "Disan", "Lotan": "Lotan", "Onan": "Onan",
+}
+EXIBICAO_SEGUNDA_LEVA.update({"Putiphar": "Putifar", "Putiphare": "Putifar"})
+# (2026-12-03, usuário, «a edição em tudo»: os itens restantes de REVISAO_NOMES_EDICAO_2026.md) lugares exibidos pela
+# edição de referência (Matos Soares, ortografia atualizada) e apelidos de BUSCA para as glosas novas
+# (tools/gerar_glosas_pt.GLOSAS: a glosa continua decidindo a exibição desses nós). A forma exibida antes, a glosa
+# anterior e, nos lugares e na árvore, a expressão latina ficam como variantes de busca. Nahath («Naat») e Sidon ficam
+# como estão (exceções decididas pelo usuário). "@id" = só aquele nó (AnimaVivens × AnimaVivens@Gen1:24).
+EDICAO_2026_12_03 = {
+    "Arbea": ["Arbee"], "O Senhor providencia": ["DominusVidet"],
+    "Poço do que vive e do que me vê": ["PuteusViventisEtVidentisMe"],
+    "Poço do que vive e do que vê": ["ViventisEtVidentis"],
+    # glosas (só busca; nome comum, sem maiúscula obrigatória)
+    "Animais que têm vida": ["@AnimaVivens"], "Animais viventes": ["@AnimaVivens@Gen1:24"],
+    "Animais terrestres": ["AnimantiaTerrae"], "Elemento árido": ["Arida"], "Animais selváticos": ["BestiaeTerrae"],
+    "Grandes peixes": ["CeteGrandia"], "Conjunto das águas": ["CongregationesAquarum"],
+    "Árvore da ciência do bem e do mal": ["LignumScientiaeBoniEtMali"],
+    "Répteis animados e viventes": ["ReptileAnimaeViventis"], "Dupla caverna": ["SpeluncaDuplex"],
+    "Túnicas de peles": ["TunicaePelliceae"],
+}
+# (2026-12-03, perfil de coisa) apelidos de BUSCA para as glosas de mais de uma palavra que não tinham entrada (as de
+# uma palavra — dia, erva, aves… — ficam de fora: são palavras comuns do português)
+EDICAO_2026_12_03.update({"Árvore da vida": ["LignumVitae"], "Animais domésticos": ["Jumenta"],
+                          "Répteis da terra": ["ReptileTerrae"], "Aves do céu": ["VolatiliaCaeli"]})
+COMUNS_EDICAO_2026_12_03 = set(EDICAO_2026_12_03) - {"Arbea"}
+EXIBICAO_EDICAO_2026_12_03 = {
+    "Arbee": "Arbea", "DominusVidet": "O Senhor providencia",
+    "PuteusViventisEtVidentisMe": "Poço do que vive e do que me vê", "ViventisEtVidentis": "Poço do que vive e do que vê",
+}
+EXIBICAO_POR_ID = {**EXIBICAO_FORMA_LATINA, **EXIBICAO_SEGUNDA_LEVA, **EXIBICAO_EDICAO_2026_12_03}
+# Epíteto do próprio texto, sempre junto do nome exibido, para pessoas diferentes com o mesmo nome português (2026-11-27):
+# id -> (epíteto, versículo, trecho latino conferido no versículo)
+EPITETO_DE_EXIBICAO = {"Putiphar": ("eunuco do faraó", "Genesis 39:1", "Putiphar eunuchus Pharaonis"),
+                       "Putiphare": ("sacerdote de Heliópolis", "Genesis 41:45", "Putiphare sacerdotis Heliopoleos")}
+# Nós DIFERENTES (bases latinas diferentes) com o mesmo nome exibido: marca do versículo da primeira aparição no texto,
+# como nos homônimos («Sela (de Gn 4:19)»; tirada quando só um deles está no trecho). Conferido no versículo.
+MARCA_DE_EXIBICAO = {"Sella": "Genesis 4:19", "Sela": "Genesis 38:5", "Salem": "Genesis 14:18", "Sallem": "Genesis 46:24"}
 # os 25 rascunhos do v17 e de Gn 14 aprovados pelo usuário em 2026-11-26 (22 como propostos; 3 com a forma acima)
 RASCUNHOS_APROVADOS = {"Jubal", "Casluim", "Gergeseu", "Jebuseu", "Araceu", "Sineu", "Amateu", "Arádio", "Samareu", "Uzal",
                        "Abimael", "Obal", "Ofir", "Elamita", "Aner", "Escol", "Moabita", "Amonita", "Buz", "Assurim",
@@ -260,8 +383,20 @@ def gerar():
     assert not duplicadas, f"entrada do v17 repete entrada existente: {duplicadas}"
     duplicadas = {normalizar(k) for k in GN14_V19} & {normalizar(k) for k in (*RASCUNHO, *NOVOS, *GENEALOGIAS_V17)}
     assert not duplicadas, f"entrada de Gn 14 repete entrada existente: {duplicadas}"
+    antigas = {normalizar(EXIBICAO.get(k, k)) for k in (*RASCUNHO, *NOVOS, *GENEALOGIAS_V17, *GN14_V19)}
+    duplicadas = {normalizar(k) for k in FORMA_LATINA_2026_11_27} & antigas
+    assert not duplicadas, f"entrada da revisão de forma latina repete entrada existente: {duplicadas}"
+    antigas |= {normalizar(k) for k in FORMA_LATINA_2026_11_27}
+    duplicadas = {normalizar(k) for k in SEGUNDA_LEVA_2026_11_27} & antigas
+    assert duplicadas == {"sela", "salem"}, f"segunda leva: junções não previstas: {duplicadas}"
+    antigas |= {normalizar(k) for k in SEGUNDA_LEVA_2026_11_27}
+    duplicadas = {normalizar(k) for k in EDICAO_2026_12_03} & antigas
+    assert not duplicadas, f"edição 2026-12-03: entrada repete existente: {duplicadas}"
     todas = ([(pt, b, False) for pt, b in RASCUNHO.items()] + [(pt, b, True) for pt, b in NOVOS.items()]
-             + [(pt, b, True) for pt, b in GENEALOGIAS_V17.items()] + [(pt, b, True) for pt, b in GN14_V19.items()])
+             + [(pt, b, True) for pt, b in GENEALOGIAS_V17.items()] + [(pt, b, True) for pt, b in GN14_V19.items()]
+             + [(pt, b, True) for pt, b in FORMA_LATINA_2026_11_27.items()]
+             + [(pt, b, True) for pt, b in SEGUNDA_LEVA_2026_11_27.items()]
+             + [(pt, b, True) for pt, b in EDICAO_2026_12_03.items()])
     faltam = set(EXIBICAO) - {pt for pt, _, _ in todas}
     assert not faltam, f"EXIBICAO com forma antiga inexistente: {faltam}"
     # forma exibida católica (2026-11-26): renomeia e junta as entradas que passam a ter a mesma chave
@@ -302,7 +437,7 @@ def gerar():
         if not alvo and not lexico:
             fora.append(pt)
             continue
-        comum = any(o in COMUNS or o in GENTILICOS_POVOS for o in origens)
+        comum = any(o in COMUNS or o in GENTILICOS_POVOS or o in COMUNS_EDICAO_2026_12_03 for o in origens)
         entrada = {"forma": pt, "ids": alvo, "formas_lexico": lexico,
                    "exige_maiuscula": not comum, "revisado": revisado}
         if not comum and any(aceita_minuscula(o) for o in origens + [pt]) \
@@ -322,19 +457,40 @@ def gerar():
         if nota:
             entrada["nota"] = nota
         apelidos[normalizar(pt)] = entrada
+    # nome exibido por id (2026-11-27): a forma tem de ser a de uma entrada que aponta para o id
+    for i, f in EXIBICAO_POR_ID.items():
+        assert i in ids, f"EXIBICAO_POR_ID: id sem nó no grafo: {i}"
+        e = apelidos.get(normalizar(f))
+        assert e and e["forma"] == f and i in e["ids"], f"EXIBICAO_POR_ID: {i} = {f} sem entrada que aponte para o id"
+        e.setdefault("exibir_em", []).append(i)
+    versos = {f"{v['livro']} {v['capitulo']}:{v['versiculo']}": v["texto"] for v in json.loads(
+        (ROOT / "ingestao" / "versiculos_biblia.json").read_text(encoding="utf-8"))["versiculos"]
+        if v["livro"] == "Genesis"}
+    for i, ref in MARCA_DE_EXIBICAO.items():
+        assert i in EXIBICAO_POR_ID and re.search(rf"\b{i}\b", versos[ref]), f"MARCA_DE_EXIBICAO: {i} não está em {ref}"
+        e = apelidos[normalizar(EXIBICAO_POR_ID[i])]
+        e.setdefault("marcas", {})[i] = ref.replace("Genesis ", "Gn ")
+    for i, (ep, ref, trecho) in EPITETO_DE_EXIBICAO.items():
+        assert i in EXIBICAO_POR_ID and trecho in versos[ref], f"EPITETO_DE_EXIBICAO: {trecho!r} não está em {ref}"
+        apelidos[normalizar(EXIBICAO_POR_ID[i])].setdefault("epitetos", {})[i] = ep
+    for e in apelidos.values():
+        if "exibir_em" in e:
+            e["exibir_em"] = sorted(e["exibir_em"])
     assert {EXIBICAO.get(k, k) for k in VARIANTES} <= {e["forma"] for e in apelidos.values()}, \
         "variante de entrada inexistente"
     assert {EXIBICAO.get(k, k) for k in MINUSCULA_CANDIDATOS} <= {e["forma"] for e in apelidos.values()}, \
         "candidato de minúscula sem entrada"
     novas = sorted(e["forma"] for e in apelidos.values() if not e["revisado"])
     return {"status": f"{sum(e['revisado'] for e in apelidos.values())} entradas revisadas pelo usuário (2026-11-10, "
-                      f"{NOVOS_REVISADOS_EM}, 2026-11-17 e 2026-11-26 — nomes exibidos católicos); {len(novas)} a revisar (revisado: "
+                      f"{NOVOS_REVISADOS_EM}, 2026-11-17, 2026-11-26 e 2026-11-27 — nomes exibidos católicos); {len(novas)} a revisar (revisado: "
                       f"false; genealogias do v17 e Gn 14 do v19)",
             "regra": "Só camada de consulta (reconhecer nomes em português na pergunta); NUNCA no grafo. "
                      "Chave = forma normalizada (minúsculas, sem acento). ids = nós do grafo; formas_lexico = nomes "
                      "do texto sem nó no grafo (só recuperação de trechos). variantes = grafias comuns aprovadas (D6, "
                      "2026-11-19); aceita_minuscula = nome principal reconhecido também em minúscula (D2, 2026-11-19; "
-                     "fora os que são palavras do português).",
+                     "fora os que são palavras do português); exibir_em = ids cujo nome exibido é esta forma, também "
+                     "homônimos e povos (2026-11-27); marcas = versículo que distingue nós diferentes com o mesmo nome exibido; epitetos = epíteto do texto sempre junto do "
+                     "nome exibido (Putifar).",
             "minuscula_excluidos": {pt: sentido for pt, sentido in excluidos_minuscula()},
             "gerado_por": "tools/gerar_apelidos_pt.py", "total": len(apelidos),
             "sem_no_no_grafo": sorted(fora), "novas_a_revisar": novas, "apelidos": apelidos}

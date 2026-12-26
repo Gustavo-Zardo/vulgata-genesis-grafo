@@ -1,6 +1,6 @@
 {
  "chunks": 211,
- "citacoes": 709,
+ "citacoes": 710,
  "entidades": 389,
  "entidades_por_rotulo": {
   "Gens": 15,
@@ -9,7 +9,7 @@
   "Persona": 314
  },
  "no_chunk": 1530,
- "relacoes": 502,
+ "relacoes": 503,
  "relacoes_por_tipo": {
   "AEDIFICAVIT": 1,
   "ANCILLA_DE": 4,
@@ -17,7 +17,7 @@
   "COMMANDS_EXISTENCE_OF": 12,
   "CONCUBINA_DE": 3,
   "CREATED": 20,
-  "FILIA_DE": 12,
+  "FILIA_DE": 13,
   "FILIUS_DE": 218,
   "FRATER_DE": 9,
   "GENUIT": 66,

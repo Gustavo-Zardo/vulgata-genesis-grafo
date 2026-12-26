@@ -662,7 +662,8 @@ FRATER_AMPLO = [
       ("Genesis 29:15", "Num quia frater meus es", "Laban")],
      [("Genesis 29:13", "venisse Jacob filium sororis suæ")], "{a} como filho da irmã de {b}"),
 ]
-NOTA_FRATER = ("Em Gênesis, “frater” também se usa para parentes próximos: Abrão e Ló (13:8; 14:14), Jacó e Labão "
+# nomes exibidos da segunda leva (2026-11-27): Lot, Jacob
+NOTA_FRATER = ("Em Gênesis, “frater” também se usa para parentes próximos: Abrão e Lot (13:8; 14:14), Jacob e Labão "
                "(29:12; 29:15).")
 
 

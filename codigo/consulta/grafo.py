@@ -15,7 +15,11 @@ from consulta.modelo import entidade_de_props, fato_de_props
 ROOT = Path(__file__).resolve().parent.parent
 from consulta.caminhos import dado  # noqa: E402
 
-CHECKPOINT_OFICIAL = dado("baseline/checkpoint_GEN_1_50_v19.json", "grafo/checkpoint_GEN_1_50_v19.json")
+# (v20, 2026-12-17) a consulta lê o v20 (a Pipe nova depende dele no Neo4j): a cópia de baseline/ (feita pelo usuário);
+# até a cópia, o gerado em pipeline_gen_1_24_recalculo_v20/ (mesmo arquivo, sha256 conferido por teste)
+CHECKPOINT_OFICIAL = dado("baseline/checkpoint_GEN_1_50_v20.json", "grafo/checkpoint_GEN_1_50_v20.json")
+if not CHECKPOINT_OFICIAL.exists() and (ROOT / "pipeline_gen_1_24_recalculo_v20" / "checkpoint_GEN_1_50_v20.json").exists():
+    CHECKPOINT_OFICIAL = ROOT / "pipeline_gen_1_24_recalculo_v20" / "checkpoint_GEN_1_50_v20.json"
 
 
 class Grafo:

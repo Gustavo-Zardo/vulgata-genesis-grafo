@@ -7,6 +7,7 @@ A sintaxe interna do grafo ("X REL Y — modalidade") NÃO vai ao modelo. Cada f
 literal. Orçamento: corta primeiro trechos, depois versículos, depois fatos de menor prioridade (conclusões nunca).
 """
 
+import re
 from dataclasses import dataclass, field
 
 from consulta.conclusoes import cit, lugar_com, nome, nome_com_glosa, por_versiculo, ref_curta
@@ -74,11 +75,53 @@ PREP_LUGAR = {"HABITAVIT_IN": "em", "MIGRAVIT_AD": "para", "MIGRAVIT_DE": "de", 
 
 def texto_do_fato(f, pt=None, glosas=None):
     modelo = FRASES.get(f.relacao, "{o} — {d}")
+    if f.relacao == "CREATED":   # (2026-12-03) o verbo do texto: 2:9 «Produxitque» = fez brotar, não «criou»
+        from consulta.conclusoes import verbo_criacao
+        verbos = [v[2] for e in f.evidencias for v in [verbo_criacao(e, f.atributos.get("verbos") or ())] if v]
+        if verbos and "criou" not in verbos:   # com «creavit» em alguma ocorrência, «criou» continua
+            modelo = "{o} " + " e ".join(dict.fromkeys(verbos)) + " {d}"
     d = nome_com_glosa(f.destino, pt, glosas)
     prep = PREP_LUGAR.get(f.relacao)
     if prep:
         modelo, d = modelo.replace(f"{prep} {{d}}", "{d}"), lugar_com(prep, f.destino, pt, d)
     return modelo.format(o=nome_com_glosa(f.origem, pt, glosas), d=d)
+
+
+def _formas_pontas(f):
+    return {p.forma for p in f.pontas_origem + f.pontas_destino if p.forma}
+
+
+def _tem(formas, ev):
+    return any(re.search(rf"(?<![\wÀ-ÿ]){re.escape(x)}(?![\wÀ-ÿ])", ev or "") for x in formas)
+
+
+def principal_com_ponta(f, pares):
+    """(2026-12-04, regra geral do usuário) se NENHUM trecho citado traz a forma de alguma ponta (30:23 «Quæ concepit,
+    et peperit»), a evidência de ponta com nome noutro versículo vira a citação principal (30:24 «vocavit nomen ejus
+    Joseph»: prefere a de várias palavras, depois o destino) e o trecho sem nomes é rebaixado (rodapé).
+    Devolve (pares, rebaixados)."""
+    formas = _formas_pontas(f)
+    if not pares or not formas or any(_tem(formas, e) for _, e in pares):
+        return pares, []
+    cand = [(len(p.evidencia.split()) < 2, i, p) for i, p in
+            enumerate(list(f.pontas_destino) + list(f.pontas_origem))
+            if p.evidencia and p.referencia and _tem({p.forma}, p.evidencia)]
+    if not cand:
+        return pares, []
+    p = min(cand, key=lambda x: x[:2])[2]
+    return [(p.referencia, p.evidencia)], list(pares)
+
+
+def rodape_rebaixado(fatos):
+    """{ref principal: [refs rebaixadas]} dos fatos com principal promovida (para o rodapé das respostas do modelo)."""
+    out = {}
+    for f in fatos:
+        so_fato = (f.relacao in RELACOES_SO_FATO or _misto(f)) and f.fato
+        pares = por_versiculo(f.ocorrencias_fato() if so_fato else list(zip(f.referencias, f.evidencias)))
+        novos, reb = principal_com_ponta(f, pares)
+        for r, _ in novos:
+            out.setdefault(r, []).extend(x for x, _ in reb if x != r)
+    return out
 
 
 def frase_do_fato(f, pt=None, glosas=None):
@@ -90,22 +133,43 @@ def frase_do_fato(f, pt=None, glosas=None):
     so_fato = (f.relacao in RELACOES_SO_FATO or _misto(f)) and f.fato
     pares = f.ocorrencias_fato() if so_fato else list(zip(f.referencias, f.evidencias))
     pares = por_versiculo(pares)   # nunca intervalo: o verificador confere versículo a versículo (2026-11-14)
+    refs_originais = {r for r, _ in pares}
+    pares, rebaixados = principal_com_ponta(f, pares)
     citas = " ".join(cit(r, e) for r, e in pares)
+    citadas = {r for r, _ in pares}
     extra = []
     for p in f.pontas_origem + f.pontas_destino:
-        if so_fato and p.referencia not in {r for r, _ in pares}:
+        if so_fato and p.referencia not in refs_originais:
+            continue
+        if p.referencia in citadas:   # (2026-12-04) nunca repetir o versículo da citação principal (41:45)
             continue
         if p.fonte != "evidencia_relacao" and p.evidencia not in f.evidencias:
             extra.append(f"{p.forma}: {ref_curta(p.referencia)} «{p.evidencia}»")
-    sufixo = f"; menções em outros versículos — {'; '.join(dict.fromkeys(extra))}" if extra else ""
+    sufixo = ""
+    if rebaixados:
+        sufixo += "; trecho do verbo, sem os nomes (vai ao rodapé) — " + "; ".join(
+            f"{ref_curta(r)} «{e}»" for r, e in rebaixados)
+    if extra:
+        sufixo += f"; menções em outros versículos — {'; '.join(dict.fromkeys(extra))}"
     if f.fato is False:
         texto = f"Numa fala de personagem (não é narração): {texto}"
     return f"{texto} {citas}{sufixo}."
 
 
-def frase_do_atributo(e, a, pt=None):
+# atributos de pessoa cuja citação passa por conclusoes.nome_na_citacao (a classe toda, 2026-12-04: 41:45 nome_dado)
+ATRIBUTOS_DE_PESSOA = ("duracao_vida", "morte", "nome_dado", "papel", "gentilico")
+
+
+def frase_do_atributo(e, a, pt=None, versiculos_fn=None, formas=()):
     pares = por_versiculo(list(zip(a.referencias, a.evidencias)))   # nunca intervalo (v14: morte de Abraham 25:7-8)
+    anc = None
+    if a.nome in ATRIBUTOS_DE_PESSOA and versiculos_fn:   # (2026-12-04) nome na citação ou âncora marcada
+        from consulta.conclusoes import nome_na_citacao
+        pares, anc = nome_na_citacao(pares, set(formas) | {e.id.split("@")[0]}, versiculos_fn, ident=e.id)
     citas = " ".join(cit(r, ev) for r, ev in pares)
+    if anc:
+        from consulta.conclusoes import txt_ancora
+        citas += txt_ancora(anc, nome(e.id, pt))
     if a.nome == "duracao_vida":
         base = f"{nome(e.id, pt)} viveu {a.valor} anos"
     elif a.nome == "morte":
@@ -136,6 +200,7 @@ class Contexto:
     refs_so_fala: set = field(default_factory=set)     # refs sustentadas só por falas de personagem
     nomes_falantes: dict = field(default_factory=dict)  # {falante (atributo): nome exibido} (2026-11-19)
     trechos_busca: list = field(default_factory=list)   # todos os trechos da busca, antes do corte por tamanho (reserva)
+    rebaixados: dict = field(default_factory=dict)      # {ref principal promovida: [refs só para o rodapé]} (2026-12-04)
 
 
 def _prioridade(f, intencoes, ids_mencionados):
@@ -151,6 +216,11 @@ def _expandir(ref):
         a, b = versos.split("-")
         return [f"{livro_cap}:{n}" for n in range(int(a), int(b) + 1)]
     return [ref]
+
+
+def _verso_fn(versiculos_de):
+    """versiculos_de([refs]) -> {ref: texto}, aceitando conjunto (nome_na_citacao)."""
+    return lambda refs: versiculos_de(sorted(refs)) or {}
 
 
 def montar(pergunta, mencoes, entidades, fatos, trechos, versiculos_de, intencoes=(), max_fatos=40,
@@ -192,7 +262,11 @@ def montar(pergunta, mencoes, entidades, fatos, trechos, versiculos_de, intencoe
     for e in entidades:
         for a in e.atributos:
             linhas_fato.append(("Fatos narrados" if a.fato else "Falas de personagens",
-                                frase_do_atributo(e, a, nomes_pt)))
+                                frase_do_atributo(e, a, nomes_pt, _verso_fn(versiculos_de),
+                                                  {p.forma for f in fatos for p, lado in
+                                                   [(q, f.origem) for q in f.pontas_origem] +
+                                                   [(q, f.destino) for q in f.pontas_destino]
+                                                   if lado == e.id and p.forma})))
             refs.extend(a.referencias)
             (refs_fato if a.fato else refs_fala).update(a.referencias)
     for c in conclusoes:
@@ -231,4 +305,5 @@ def montar(pergunta, mencoes, entidades, fatos, trechos, versiculos_de, intencoe
     nomes_falantes = {x: (nomes_pt or {}).get(x) or (nomes_pt_lexico or {}).get(x) or nome(x) for x in falantes}
     return Contexto(texto=texto, fatos=fatos, versiculos=disponiveis, trechos=trechos_usados, refs=refs_unicas,
                     conclusoes=list(conclusoes), secoes=s, refs_so_fala=refs_fala - refs_fato,
-                    nomes_falantes=nomes_falantes, trechos_busca=list(trechos))
+                    nomes_falantes=nomes_falantes, trechos_busca=list(trechos),
+                    rebaixados=rodape_rebaixado(fatos))

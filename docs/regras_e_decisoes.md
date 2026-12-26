@@ -87,8 +87,17 @@ vale com evidência literal da edição; as que revogaram outras estão indicada
   marcada como inferência.
 - Em perguntas de parentesco, só homônimos que são pessoas. Com várias pessoas de mesmo nome, uma linha por pessoa,
   com o epíteto do texto quando houver («Seir, o horreu (36:20)»).
-- **Nomes exibidos:** forma das Bíblias católicas traduzidas da Vulgata (Pe. Matos Soares, Ave-Maria); na dúvida, a
-  mais próxima do latim. As formas hebraicas e protestantes ficam só como variantes de busca: Segor, não Zoar; Zelfa,
-  não Zilpa.
+- **Nomes exibidos — hierarquia** (decisão do usuário, 2026-12-03). Decidem só traduções da Vulgata; o nível de baixo
+  só entra quando o de cima não resolve (não é votação):
+  1. Pe. Matos Soares, edição com ortografia atualizada (Baixe Livros, 2026, rev. Elder Franca) — sempre;
+  2. Pe. Matos Soares, edição de 1932 — só quando a de 2026 tem erro evidente ou diverge de si mesma;
+  3. Pe. Antônio Pereira de Figueiredo (traduzida da Vulgata, domínio público) — só quando a Matos Soares não dá o nome
+     (pronome, paráfrase).
+
+  As Bíblias católicas traduzidas das línguas originais (Ave-Maria, CNBB, Pastoral, Jerusalém) entram só como variantes
+  de busca e nunca decidem a exibição; delas guardamos só nomes próprios, nunca texto. As formas hebraicas e
+  protestantes também ficam só como variantes de busca: Segor, não Zoar; Zelfa, não Zilpa. Exceções já decididas pelo
+  usuário: Naat (36:13) e Sidon (10:15) ficam como estão. As glosas dos nós que não são nomes próprios (árvore da ciência
+  do bem e do mal, dupla caverna…) também seguem o nível 1; a forma anterior continua na busca.
 - Nesta versão, o texto de outros livros não entra nas respostas. Para nomes ausentes de Gênesis, só a primeira ocorrência na
   Vulgata (ex.: «Moyses», Êxodo 2:10), sem texto.

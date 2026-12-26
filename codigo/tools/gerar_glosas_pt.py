@@ -19,19 +19,30 @@ SAIDA = ROOT / "consulta" / "glosas_pt.json"
 # id do nó -> glosa (português). A expressão latina continua sendo o nome do nó e a citação literal.
 GLOSAS = {
     "Cælum": "céu", "Terra": "terra", "Lux": "luz", "Tenebræ": "trevas", "Diem": "dia", "Noctem": "noite",
-    "Firmamentum": "firmamento", "Arida": "terra seca", "CongregationesAquarum": "ajuntamentos das águas",
+    "Firmamentum": "firmamento", "Arida": "elemento árido", "CongregationesAquarum": "conjunto das águas",
     "Maria": "mares", "Aquæ": "águas", "Herba": "erva", "Lignum": "árvore", "Luminaria": "luzeiros",
-    "CeteGrandia": "grandes animais marinhos", "AnimaVivens": "seres vivos", "Volatile": "aves",
-    "BestiaeTerrae": "animais selvagens da terra", "Jumenta": "animais domésticos", "ReptileTerrae": "répteis da terra",
+    "CeteGrandia": "grandes peixes", "AnimaVivens": "animais que têm vida", "Volatile": "aves",
+    "BestiaeTerrae": "animais selváticos", "Jumenta": "animais domésticos", "ReptileTerrae": "répteis da terra",
     "Homo": "homem", "Paradisus": "paraíso", "LignumVitae": "árvore da vida",
-    "LignumScientiaeBoniEtMali": "árvore do conhecimento do bem e do mal", "AnimantiaTerrae": "animais da terra",
-    "VolatiliaCaeli": "aves do céu", "Mulier": "mulher", "TunicaePelliceae": "túnicas de pele", "Altare": "altar",
+    "LignumScientiaeBoniEtMali": "árvore da ciência do bem e do mal", "AnimantiaTerrae": "animais terrestres",
+    "VolatiliaCaeli": "aves do céu", "Mulier": "mulher", "TunicaePelliceae": "túnicas de peles", "Altare": "altar",
     # ordens criadoras sem Fiat (2026-11-14): nós novos
-    "ReptileAnimaeViventis": "répteis de alma vivente", "AnimaVivens@Gen1:24": "seres vivos da terra",
+    "ReptileAnimaeViventis": "répteis animados e viventes", "AnimaVivens@Gen1:24": "animais viventes",
     "Stellae": "estrelas",   # 1:16 «et stellas» (decisão do usuário, 2026-11-14)
     # Lugar com glosa por decisão do usuário (2026-11-17): a «spelunca duplex» (23:19, 25:9, 49:29-31, 50:13) não tem
     # nome próprio na Vulgata; a resposta diz «caverna dupla» (apelidos: caverna dupla, gruta dupla, Macpela)
-    "SpeluncaDuplex": "caverna dupla",
+    "SpeluncaDuplex": "dupla caverna",
+}
+# (2026-12-03, usuário, «a edição em tudo»: REVISAO_NOMES_EDICAO_2026.md, seção E) as glosas seguem a edição de
+# referência (Matos Soares, ortografia atualizada); a glosa anterior continua como variante de busca
+# (tools/gerar_apelidos_pt.EDICAO_2026_12_03).
+GLOSAS_ANTERIORES = {
+    "AnimaVivens": "seres vivos", "AnimaVivens@Gen1:24": "seres vivos da terra", "AnimantiaTerrae": "animais da terra",
+    "Arida": "terra seca", "BestiaeTerrae": "animais selvagens da terra", "CeteGrandia": "grandes animais marinhos",
+    "CongregationesAquarum": "ajuntamentos das águas",
+    "LignumScientiaeBoniEtMali": "árvore do conhecimento do bem e do mal",
+    "ReptileAnimaeViventis": "répteis de alma vivente", "SpeluncaDuplex": "caverna dupla",
+    "TunicaePelliceae": "túnicas de pele",
 }
 # Exceções EXPLÍCITAS à regra «só nós que não são pessoa nem lugar» (decisão do usuário, 2026-11-17)
 LUGARES_COM_GLOSA = frozenset({"SpeluncaDuplex"})
@@ -66,9 +77,11 @@ def gerar():
                      "lugares. O nome do nó e a citação latina continuam valendo; a glosa só traduz para a resposta.",
             "gerado_por": "tools/gerar_glosas_pt.py",
             "status": "revisadas pelo usuário (2026-11-14): 31 de nó + 3 por versículo, e «estrelas» (Stellae); "
-                      "«caverna dupla» (SpeluncaDuplex, lugar, exceção explícita, 2026-11-17)",
+                      "«caverna dupla» (SpeluncaDuplex, lugar, exceção explícita, 2026-11-17); 11 glosas pela edição "
+                      "de referência (2026-12-03, a anterior em glosa_anterior)",
             "sem_glosa": faltam,
             "glosas": {i: {"glosa": GLOSAS[i], "revisado": i in REVISADAS,
+                           **({"glosa_anterior": GLOSAS_ANTERIORES[i]} if i in GLOSAS_ANTERIORES else {}),
                            **({"por_referencia": POR_REFERENCIA[i]} if i in POR_REFERENCIA else {})}
                        for i in sorted(GLOSAS)}}
 

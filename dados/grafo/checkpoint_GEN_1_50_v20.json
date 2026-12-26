@@ -7911,7 +7911,7 @@
      "label": "Entity",
      "aliases": [],
      "tipos_ocorrencias": {
-      "persona": 3
+      "persona": 4
      }
     },
     {
@@ -8641,7 +8641,33 @@
      "duracao_validacao_s": 0.0
     }
    ],
-   "atributos_entidade": [],
+   "atributos_entidade": [
+    {
+     "entidade": "Abel",
+     "atributo": "morte",
+     "valor": true,
+     "evidencias": [
+      "Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum"
+     ],
+     "referencias_versiculo": [
+      "Genesis 4:8"
+     ],
+     "modalidades": [
+      "narrada"
+     ],
+     "origem": "deterministic_explicito_morte",
+     "metodo_validacao": "deterministic_explicit_morte",
+     "tipo_entidade": "persona",
+     "detalhes": {
+      "agentes": "Cain",
+      "agentes_literal": "consurrexit Cain adversus fratrem suum Abel",
+      "referencia_agentes": "Genesis 4:8",
+      "lugar_literal": "in agro",
+      "referencia_lugar": "Genesis 4:8",
+      "verbo": "interfecit"
+     }
+    }
+   ],
    "eventos_coordenados": [],
    "erros_normalizacao": [],
    "concluido_em": "2026-11-10T04:39:51.314249+00:00",
@@ -28093,7 +28119,8 @@
       "Jectan genuit Elmodad"
      ],
      "origens_candidata": [
-      "deterministic_genuit"
+      "deterministic_genuit",
+      "deterministic_explicito_genuit"
      ],
      "tipo_origem": "persona",
      "tipo_destino": "persona",
@@ -28104,7 +28131,9 @@
      "atributos": {
       "sexo_genitor": "masculino",
       "sexo_genitor_referencia": "Genesis 10:25",
-      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan"
+      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan",
+      "referencia_fecho": "Genesis 10:29",
+      "evidencia_fecho": "omnes isti, filii Jectan"
      },
      "referencias_versiculo": [
       "Genesis 10:26"
@@ -28151,7 +28180,8 @@
       "Jectan genuit Elmodad, et Saleph"
      ],
      "origens_candidata": [
-      "deterministic_genuit"
+      "deterministic_genuit",
+      "deterministic_explicito_genuit"
      ],
      "tipo_origem": "persona",
      "tipo_destino": "persona",
@@ -28162,7 +28192,9 @@
      "atributos": {
       "sexo_genitor": "masculino",
       "sexo_genitor_referencia": "Genesis 10:25",
-      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan"
+      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan",
+      "referencia_fecho": "Genesis 10:29",
+      "evidencia_fecho": "omnes isti, filii Jectan"
      },
      "referencias_versiculo": [
       "Genesis 10:26"
@@ -28209,7 +28241,8 @@
       "Jectan genuit Elmodad, et Saleph, et Asarmoth"
      ],
      "origens_candidata": [
-      "deterministic_genuit"
+      "deterministic_genuit",
+      "deterministic_explicito_genuit"
      ],
      "tipo_origem": "persona",
      "tipo_destino": "persona",
@@ -28220,7 +28253,9 @@
      "atributos": {
       "sexo_genitor": "masculino",
       "sexo_genitor_referencia": "Genesis 10:25",
-      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan"
+      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan",
+      "referencia_fecho": "Genesis 10:29",
+      "evidencia_fecho": "omnes isti, filii Jectan"
      },
      "referencias_versiculo": [
       "Genesis 10:26"
@@ -28267,7 +28302,8 @@
       "Jectan genuit Elmodad, et Saleph, et Asarmoth, Jare"
      ],
      "origens_candidata": [
-      "deterministic_genuit"
+      "deterministic_genuit",
+      "deterministic_explicito_genuit"
      ],
      "tipo_origem": "persona",
      "tipo_destino": "persona",
@@ -28278,7 +28314,9 @@
      "atributos": {
       "sexo_genitor": "masculino",
       "sexo_genitor_referencia": "Genesis 10:25",
-      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan"
+      "sexo_genitor_evidencia": "et nomen fratris ejus Jectan",
+      "referencia_fecho": "Genesis 10:29",
+      "evidencia_fecho": "omnes isti, filii Jectan"
      },
      "referencias_versiculo": [
       "Genesis 10:26"
@@ -54569,7 +54607,7 @@
    ],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:41.663494+00:00"
+   "concluido_em": "2026-12-18T01:25:46.366629+00:00"
   },
   "ccd92272f84c91df9f67": {
    "chunk_index": 79,
@@ -61889,7 +61927,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.195684+00:00",
+   "concluido_em": "2026-12-18T01:25:46.783317+00:00",
    "llm_nunca_rodou": true
   },
   "26dbe9325833157a31ad": {
@@ -63207,7 +63245,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.207405+00:00",
+   "concluido_em": "2026-12-18T01:25:46.791465+00:00",
    "llm_nunca_rodou": true
   },
   "305b91aa4f0c0edc447d": {
@@ -63538,7 +63576,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.213940+00:00",
+   "concluido_em": "2026-12-18T01:25:46.796302+00:00",
    "llm_nunca_rodou": true
   },
   "9d8319ee2d1a4d46f652": {
@@ -63636,7 +63674,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.217505+00:00",
+   "concluido_em": "2026-12-18T01:25:46.798739+00:00",
    "llm_nunca_rodou": true
   },
   "19a069223840bad52f2b": {
@@ -63658,7 +63696,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.218984+00:00",
+   "concluido_em": "2026-12-18T01:25:46.799623+00:00",
    "llm_nunca_rodou": true
   },
   "2ff3425fdfc2c7e74703": {
@@ -63894,7 +63932,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.223613+00:00",
+   "concluido_em": "2026-12-18T01:25:46.802949+00:00",
    "llm_nunca_rodou": true
   },
   "f1ddb882be872e20373c": {
@@ -63916,7 +63954,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.226972+00:00",
+   "concluido_em": "2026-12-18T01:25:46.805213+00:00",
    "llm_nunca_rodou": true
   },
   "5262af79f37dcf5d03a6": {
@@ -63938,7 +63976,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.230496+00:00",
+   "concluido_em": "2026-12-18T01:25:46.807575+00:00",
    "llm_nunca_rodou": true
   },
   "4a7e112ef4feaa56736f": {
@@ -63960,7 +63998,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.233809+00:00",
+   "concluido_em": "2026-12-18T01:25:46.810887+00:00",
    "llm_nunca_rodou": true
   },
   "68449e25008fe8a23a86": {
@@ -64245,7 +64283,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.237013+00:00",
+   "concluido_em": "2026-12-18T01:25:46.813080+00:00",
    "llm_nunca_rodou": true
   },
   "cec1f484893acd9d048e": {
@@ -64420,7 +64458,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.240635+00:00",
+   "concluido_em": "2026-12-18T01:25:46.815579+00:00",
    "llm_nunca_rodou": true
   },
   "b81c8eec7dae5241c802": {
@@ -64442,7 +64480,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.243620+00:00",
+   "concluido_em": "2026-12-18T01:25:46.817698+00:00",
    "llm_nunca_rodou": true
   },
   "4f4a693bbc75c82ec0da": {
@@ -64464,7 +64502,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.246878+00:00",
+   "concluido_em": "2026-12-18T01:25:46.819902+00:00",
    "llm_nunca_rodou": true
   },
   "6397fe807af902720fad": {
@@ -64486,7 +64524,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.251398+00:00",
+   "concluido_em": "2026-12-18T01:25:46.823290+00:00",
    "llm_nunca_rodou": true
   },
   "79a501ec580105bb4f12": {
@@ -64509,7 +64547,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.255350+00:00",
+   "concluido_em": "2026-12-18T01:25:46.825978+00:00",
    "llm_nunca_rodou": true
   },
   "b54e92d2abef78582c08": {
@@ -64606,7 +64644,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.258433+00:00",
+   "concluido_em": "2026-12-18T01:25:46.828267+00:00",
    "llm_nunca_rodou": true
   },
   "ade7c7537355c38c569d": {
@@ -64763,7 +64801,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.262286+00:00",
+   "concluido_em": "2026-12-18T01:25:46.830974+00:00",
    "llm_nunca_rodou": true
   },
   "7b3ab808c9d5b171adfb": {
@@ -65055,7 +65093,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.266741+00:00",
+   "concluido_em": "2026-12-18T01:25:46.834158+00:00",
    "llm_nunca_rodou": true
   },
   "7f7e197d846c43dfbd44": {
@@ -65077,7 +65115,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.269417+00:00",
+   "concluido_em": "2026-12-18T01:25:46.836019+00:00",
    "llm_nunca_rodou": true
   },
   "b16f2739cb6310d652f8": {
@@ -65099,7 +65137,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.272681+00:00",
+   "concluido_em": "2026-12-18T01:25:46.838400+00:00",
    "llm_nunca_rodou": true
   },
   "09b241e076e40234e2c6": {
@@ -65121,7 +65159,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.275818+00:00",
+   "concluido_em": "2026-12-18T01:25:46.840594+00:00",
    "llm_nunca_rodou": true
   },
   "b08764ffb6b13a881607": {
@@ -65283,7 +65321,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.280245+00:00",
+   "concluido_em": "2026-12-18T01:25:46.843720+00:00",
    "llm_nunca_rodou": true
   },
   "d917f02433cda0a381dc": {
@@ -65587,7 +65625,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.285480+00:00",
+   "concluido_em": "2026-12-18T01:25:46.847571+00:00",
    "llm_nunca_rodou": true
   },
   "2c7a3347b55725ac44c6": {
@@ -66000,7 +66038,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.291049+00:00",
+   "concluido_em": "2026-12-18T01:25:46.851447+00:00",
    "llm_nunca_rodou": true
   },
   "73b08eb2a539ce1f68f1": {
@@ -66360,7 +66398,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.295377+00:00",
+   "concluido_em": "2026-12-18T01:25:46.854553+00:00",
    "llm_nunca_rodou": true
   },
   "dc350baa0358470c541e": {
@@ -66650,7 +66688,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.300616+00:00",
+   "concluido_em": "2026-12-18T01:25:46.858183+00:00",
    "llm_nunca_rodou": true
   },
   "2c573e1a23eab132bd65": {
@@ -67138,7 +67176,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.307047+00:00",
+   "concluido_em": "2026-12-18T01:25:46.862743+00:00",
    "llm_nunca_rodou": true
   },
   "8d185b683050e4dc1d30": {
@@ -67161,7 +67199,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.310529+00:00",
+   "concluido_em": "2026-12-18T01:25:46.865250+00:00",
    "llm_nunca_rodou": true
   },
   "b1ad091a071ea9adf77b": {
@@ -67183,7 +67221,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.314522+00:00",
+   "concluido_em": "2026-12-18T01:25:46.867954+00:00",
    "llm_nunca_rodou": true
   },
   "2f49959a634aa94205ea": {
@@ -67205,7 +67243,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.316514+00:00",
+   "concluido_em": "2026-12-18T01:25:46.869259+00:00",
    "llm_nunca_rodou": true
   },
   "960cf43804f3ec996015": {
@@ -67227,7 +67265,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.319917+00:00",
+   "concluido_em": "2026-12-18T01:25:46.872589+00:00",
    "llm_nunca_rodou": true
   },
   "49d04f922cb0a435a7a4": {
@@ -67250,7 +67288,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.323325+00:00",
+   "concluido_em": "2026-12-18T01:25:46.874954+00:00",
    "llm_nunca_rodou": true
   },
   "e79ef97f5acfabda4af7": {
@@ -67272,7 +67310,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.326283+00:00",
+   "concluido_em": "2026-12-18T01:25:46.876961+00:00",
    "llm_nunca_rodou": true
   },
   "fda3d0c70cb7fdb3a7ed": {
@@ -67294,7 +67332,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.329721+00:00",
+   "concluido_em": "2026-12-18T01:25:46.879339+00:00",
    "llm_nunca_rodou": true
   },
   "d9e821a3d88bfe329cf3": {
@@ -67316,7 +67354,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.333069+00:00",
+   "concluido_em": "2026-12-18T01:25:46.881661+00:00",
    "llm_nunca_rodou": true
   },
   "bd779da4218dd5dfa7a7": {
@@ -67339,7 +67377,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.336579+00:00",
+   "concluido_em": "2026-12-18T01:25:46.884980+00:00",
    "llm_nunca_rodou": true
   },
   "e9ddeca896e732f19ae3": {
@@ -67361,7 +67399,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.339615+00:00",
+   "concluido_em": "2026-12-18T01:25:46.887018+00:00",
    "llm_nunca_rodou": true
   },
   "c772857c90f7dc5a5220": {
@@ -67383,7 +67421,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.343158+00:00",
+   "concluido_em": "2026-12-18T01:25:46.890199+00:00",
    "llm_nunca_rodou": true
   },
   "538e34576f9708ef64bf": {
@@ -67405,7 +67443,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.346744+00:00",
+   "concluido_em": "2026-12-18T01:25:46.893640+00:00",
    "llm_nunca_rodou": true
   },
   "76aa05d9e1641040e865": {
@@ -67428,7 +67466,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.350085+00:00",
+   "concluido_em": "2026-12-18T01:25:46.895891+00:00",
    "llm_nunca_rodou": true
   },
   "d65aa3c68567e59714d2": {
@@ -67525,7 +67563,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.355252+00:00",
+   "concluido_em": "2026-12-18T01:25:46.899626+00:00",
    "llm_nunca_rodou": true
   },
   "a1928aba716fb60617c5": {
@@ -67547,7 +67585,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.358721+00:00",
+   "concluido_em": "2026-12-18T01:25:46.902018+00:00",
    "llm_nunca_rodou": true
   },
   "65f881d887a942068bba": {
@@ -67569,7 +67607,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.362380+00:00",
+   "concluido_em": "2026-12-18T01:25:46.905480+00:00",
    "llm_nunca_rodou": true
   },
   "b5533daf49a2618cb1e5": {
@@ -67666,7 +67704,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.365582+00:00",
+   "concluido_em": "2026-12-18T01:25:46.907755+00:00",
    "llm_nunca_rodou": true
   },
   "a2ffa61e4b76d28d9cfe": {
@@ -67688,7 +67726,7 @@
      "label": "Entity",
      "aliases": [],
      "tipos_ocorrencias": {
-      "persona": 1
+      "persona": 2
      }
     },
     {
@@ -67710,6 +67748,14 @@
     },
     {
      "id": "Hemor",
+     "label": "Entity",
+     "aliases": [],
+     "tipos_ocorrencias": {
+      "persona": 1
+     }
+    },
+    {
+     "id": "Jacob",
      "label": "Entity",
      "aliases": [],
      "tipos_ocorrencias": {
@@ -67828,6 +67874,64 @@
      "justificativa": "Relacao validada deterministicamente por detector explicito (deterministic_explicito_filius_de).",
      "evidencia_decisiva": "Sichem filius Hemor",
      "duracao_validacao_s": 0.0
+    },
+    {
+     "origem": "Dina",
+     "relacao": "FILIA_DE",
+     "destino": "Jacob",
+     "referencias": [
+      "Genesis 34:1-8"
+     ],
+     "pdf_pages": [
+      41,
+      42
+     ],
+     "versiculos": [
+      [
+       7,
+       7
+      ]
+     ],
+     "evidencias": [
+      "violata filia Jacob"
+     ],
+     "origens_candidata": [
+      "deterministic_explicito_filia_de"
+     ],
+     "tipo_origem": "persona",
+     "tipo_destino": "persona",
+     "modalidades": [
+      "narrada"
+     ],
+     "fato": true,
+     "atributos": {
+      "referencia_ancora": "Genesis 34:1",
+      "evidencia_ancora": "Dina filia Liæ"
+     },
+     "referencias_versiculo": [
+      "Genesis 34:7"
+     ],
+     "pontas": {
+      "origem": {
+       "forma": "Dina",
+       "referencia": "Genesis 34:1",
+       "evidencia": "Dina filia Liæ",
+       "fonte": "atributo_detector"
+      },
+      "destino": {
+       "forma": "Jacob",
+       "referencia": "Genesis 34:7",
+       "evidencia": "violata filia Jacob",
+       "fonte": "evidencia_relacao"
+      }
+     },
+     "deterministica_literal": true,
+     "metodo_validacao": "deterministic_explicit_filia_de",
+     "classificacao": "SUPPORTED",
+     "confianca": 1.0,
+     "justificativa": "Relacao validada deterministicamente por detector explicito (deterministic_explicito_filia_de).",
+     "evidencia_decisiva": "violata filia Jacob",
+     "duracao_validacao_s": 0.0
     }
    ],
    "atributos_entidade": [],
@@ -67835,7 +67939,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.369826+00:00",
+   "concluido_em": "2026-12-18T01:25:46.911684+00:00",
    "llm_nunca_rodou": true
   },
   "121df17e8e63dd08204e": {
@@ -67857,7 +67961,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.373103+00:00",
+   "concluido_em": "2026-12-18T01:25:46.914746+00:00",
    "llm_nunca_rodou": true
   },
   "ddb3a6d005e956229b25": {
@@ -67879,7 +67983,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.376159+00:00",
+   "concluido_em": "2026-12-18T01:25:46.916776+00:00",
    "llm_nunca_rodou": true
   },
   "276cc74907ebaa32573b": {
@@ -67894,14 +67998,85 @@
    },
    "status": "CONCLUIDO",
    "duracao_extracao_s": 0.0,
-   "nodes": [],
+   "nodes": [
+    {
+     "id": "Hemor",
+     "label": "Entity",
+     "aliases": [],
+     "tipos_ocorrencias": {
+      "persona": 1
+     }
+    },
+    {
+     "id": "Sichem@Gen33:19",
+     "label": "Entity",
+     "aliases": [],
+     "nome_exibicao": "Sichem",
+     "tipos_ocorrencias": {
+      "persona": 1
+     }
+    }
+   ],
    "relationships": [],
-   "atributos_entidade": [],
+   "atributos_entidade": [
+    {
+     "entidade": "Hemor",
+     "atributo": "morte",
+     "valor": true,
+     "evidencias": [
+      "Hemor et Sichem pariter necaverunt"
+     ],
+     "referencias_versiculo": [
+      "Genesis 34:26"
+     ],
+     "modalidades": [
+      "narrada"
+     ],
+     "origem": "deterministic_explicito_morte",
+     "metodo_validacao": "deterministic_explicit_morte",
+     "tipo_entidade": "persona",
+     "detalhes": {
+      "agentes": "Simeon; Levi",
+      "agentes_literal": "duo filii Jacob, Simeon et Levi fratres Dinæ, gladiis, ingressi sunt urbem confidenter",
+      "referencia_agentes": "Genesis 34:25",
+      "lugar_literal": "ingressi sunt urbem",
+      "referencia_lugar": "Genesis 34:25",
+      "verbo": "necaverunt",
+      "mortos_juntos": "Hemor; Sichem@Gen33:19"
+     }
+    },
+    {
+     "entidade": "Sichem@Gen33:19",
+     "atributo": "morte",
+     "valor": true,
+     "evidencias": [
+      "Hemor et Sichem pariter necaverunt"
+     ],
+     "referencias_versiculo": [
+      "Genesis 34:26"
+     ],
+     "modalidades": [
+      "narrada"
+     ],
+     "origem": "deterministic_explicito_morte",
+     "metodo_validacao": "deterministic_explicit_morte",
+     "tipo_entidade": "persona",
+     "detalhes": {
+      "agentes": "Simeon; Levi",
+      "agentes_literal": "duo filii Jacob, Simeon et Levi fratres Dinæ, gladiis, ingressi sunt urbem confidenter",
+      "referencia_agentes": "Genesis 34:25",
+      "lugar_literal": "ingressi sunt urbem",
+      "referencia_lugar": "Genesis 34:25",
+      "verbo": "necaverunt",
+      "mortos_juntos": "Hemor; Sichem@Gen33:19"
+     }
+    }
+   ],
    "eventos_coordenados": [],
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.379500+00:00",
+   "concluido_em": "2026-12-18T01:25:46.919174+00:00",
    "llm_nunca_rodou": true
   },
   "527abdfcf7e5be12b79c": {
@@ -68019,7 +68194,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.384038+00:00",
+   "concluido_em": "2026-12-18T01:25:46.922435+00:00",
    "llm_nunca_rodou": true
   },
   "84c40ec017a7660052cb": {
@@ -68116,7 +68291,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.387189+00:00",
+   "concluido_em": "2026-12-18T01:25:46.924570+00:00",
    "llm_nunca_rodou": true
   },
   "52b85c3186f1ea7f114b": {
@@ -69431,7 +69606,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.396506+00:00",
+   "concluido_em": "2026-12-18T01:25:46.931774+00:00",
    "llm_nunca_rodou": true
   },
   "b8826ed3ecca55919f13": {
@@ -70261,7 +70436,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.401837+00:00",
+   "concluido_em": "2026-12-18T01:25:46.935332+00:00",
    "llm_nunca_rodou": true
   },
   "be8551e42873b06c15b1": {
@@ -71143,7 +71318,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.409891+00:00",
+   "concluido_em": "2026-12-18T01:25:46.941272+00:00",
    "llm_nunca_rodou": true
   },
   "a8b5e47225ef17daa936": {
@@ -72205,7 +72380,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.419872+00:00",
+   "concluido_em": "2026-12-18T01:25:46.949637+00:00",
    "llm_nunca_rodou": true
   },
   "cb13091c40b00f53ff01": {
@@ -73413,7 +73588,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.431676+00:00",
+   "concluido_em": "2026-12-18T01:25:46.958179+00:00",
    "llm_nunca_rodou": true
   },
   "16e8d81deee051ff1917": {
@@ -74288,7 +74463,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.440555+00:00",
+   "concluido_em": "2026-12-18T01:25:46.964226+00:00",
    "llm_nunca_rodou": true
   },
   "9e74f4af67b0ea6df254": {
@@ -75237,7 +75412,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.448747+00:00",
+   "concluido_em": "2026-12-18T01:25:46.970172+00:00",
    "llm_nunca_rodou": true
   },
   "f1f449f4e5eeedc354c2": {
@@ -75259,7 +75434,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.450373+00:00",
+   "concluido_em": "2026-12-18T01:25:46.971238+00:00",
    "llm_nunca_rodou": true
   },
   "f95b5876a0b7b5cbed1b": {
@@ -75488,7 +75663,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.454608+00:00",
+   "concluido_em": "2026-12-18T01:25:46.974243+00:00",
    "llm_nunca_rodou": true
   },
   "20ddb99a5b0f8b6b21f1": {
@@ -75511,7 +75686,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.457984+00:00",
+   "concluido_em": "2026-12-18T01:25:46.976626+00:00",
    "llm_nunca_rodou": true
   },
   "c7783bd649609a720f50": {
@@ -75533,7 +75708,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.461325+00:00",
+   "concluido_em": "2026-12-18T01:25:46.978987+00:00",
    "llm_nunca_rodou": true
   },
   "601f31638b3a4ab283c3": {
@@ -75555,7 +75730,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.464657+00:00",
+   "concluido_em": "2026-12-18T01:25:46.981306+00:00",
    "llm_nunca_rodou": true
   },
   "14618b242bef721290fd": {
@@ -75607,7 +75782,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.466910+00:00",
+   "concluido_em": "2026-12-18T01:25:46.982856+00:00",
    "llm_nunca_rodou": true
   },
   "53cc5bd364ef867c701c": {
@@ -75706,7 +75881,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.471200+00:00",
+   "concluido_em": "2026-12-18T01:25:46.986675+00:00",
    "llm_nunca_rodou": true
   },
   "e33077c54d56fe90d198": {
@@ -75728,7 +75903,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.475087+00:00",
+   "concluido_em": "2026-12-18T01:25:46.989336+00:00",
    "llm_nunca_rodou": true
   },
   "d2d1df88fd78a41856db": {
@@ -75750,7 +75925,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.478823+00:00",
+   "concluido_em": "2026-12-18T01:25:46.991914+00:00",
    "llm_nunca_rodou": true
   },
   "212a08fb71f8327f57a0": {
@@ -75772,7 +75947,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.481661+00:00",
+   "concluido_em": "2026-12-18T01:25:46.994762+00:00",
    "llm_nunca_rodou": true
   },
   "8870e04f959ef8f050bc": {
@@ -75825,7 +76000,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.485239+00:00",
+   "concluido_em": "2026-12-18T01:25:46.997199+00:00",
    "llm_nunca_rodou": true
   },
   "1b20bfed2f3dd092ebee": {
@@ -75847,7 +76022,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.488529+00:00",
+   "concluido_em": "2026-12-18T01:25:46.999585+00:00",
    "llm_nunca_rodou": true
   },
   "cd707071122c6c7c2bbf": {
@@ -75869,7 +76044,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.491218+00:00",
+   "concluido_em": "2026-12-18T01:25:47.001366+00:00",
    "llm_nunca_rodou": true
   },
   "7653d687558283847af1": {
@@ -75891,7 +76066,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.494259+00:00",
+   "concluido_em": "2026-12-18T01:25:47.003412+00:00",
    "llm_nunca_rodou": true
   },
   "e8b18ec5f76531f62f57": {
@@ -75914,7 +76089,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.497528+00:00",
+   "concluido_em": "2026-12-18T01:25:47.005554+00:00",
    "llm_nunca_rodou": true
   },
   "2e2c61cb0a04e646ea5d": {
@@ -75936,7 +76111,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.500281+00:00",
+   "concluido_em": "2026-12-18T01:25:47.007467+00:00",
    "llm_nunca_rodou": true
   },
   "ea4caf47b98aa53b96e7": {
@@ -75958,7 +76133,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.503362+00:00",
+   "concluido_em": "2026-12-18T01:25:47.010311+00:00",
    "llm_nunca_rodou": true
   },
   "06675ae5fd1ae2e82344": {
@@ -75980,7 +76155,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.506186+00:00",
+   "concluido_em": "2026-12-18T01:25:47.012230+00:00",
    "llm_nunca_rodou": true
   },
   "5952c3769d8ffacf9f0b": {
@@ -76002,7 +76177,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.509082+00:00",
+   "concluido_em": "2026-12-18T01:25:47.014173+00:00",
    "llm_nunca_rodou": true
   },
   "c79bfff477ad3eddae31": {
@@ -76025,7 +76200,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.512078+00:00",
+   "concluido_em": "2026-12-18T01:25:47.016228+00:00",
    "llm_nunca_rodou": true
   },
   "e51e886d08473e95ffa5": {
@@ -76047,7 +76222,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.515176+00:00",
+   "concluido_em": "2026-12-18T01:25:47.018250+00:00",
    "llm_nunca_rodou": true
   },
   "2022759ef3948b67bc67": {
@@ -76198,7 +76373,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.597855+00:00",
+   "concluido_em": "2026-12-18T01:25:47.085050+00:00",
    "llm_nunca_rodou": true
   },
   "cf97c5d721bcf0f16cdf": {
@@ -76576,7 +76751,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.603583+00:00",
+   "concluido_em": "2026-12-18T01:25:47.090445+00:00",
    "llm_nunca_rodou": true
   },
   "2d71e3b02679b7a35bab": {
@@ -76598,7 +76773,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.604767+00:00",
+   "concluido_em": "2026-12-18T01:25:47.091268+00:00",
    "llm_nunca_rodou": true
   },
   "ff1dc0a316771f08af25": {
@@ -76621,7 +76796,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.608025+00:00",
+   "concluido_em": "2026-12-18T01:25:47.093566+00:00",
    "llm_nunca_rodou": true
   },
   "d20f0f6fffd5ef466ce5": {
@@ -76643,7 +76818,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.611294+00:00",
+   "concluido_em": "2026-12-18T01:25:47.095916+00:00",
    "llm_nunca_rodou": true
   },
   "6e33e76aef4ff27825a9": {
@@ -76665,7 +76840,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.614549+00:00",
+   "concluido_em": "2026-12-18T01:25:47.098133+00:00",
    "llm_nunca_rodou": true
   },
   "ecc2639c50a43c0b3049": {
@@ -76687,7 +76862,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.617891+00:00",
+   "concluido_em": "2026-12-18T01:25:47.100399+00:00",
    "llm_nunca_rodou": true
   },
   "132f5183539d550d61bf": {
@@ -76710,7 +76885,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.621210+00:00",
+   "concluido_em": "2026-12-18T01:25:47.102767+00:00",
    "llm_nunca_rodou": true
   },
   "8d68e3b0fbd4c915d347": {
@@ -76732,7 +76907,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.624817+00:00",
+   "concluido_em": "2026-12-18T01:25:47.105295+00:00",
    "llm_nunca_rodou": true
   },
   "f28cdc0db4a794a890fb": {
@@ -76754,7 +76929,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.628447+00:00",
+   "concluido_em": "2026-12-18T01:25:47.107833+00:00",
    "llm_nunca_rodou": true
   },
   "3fbca49abeda2e771c1e": {
@@ -76776,7 +76951,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.631966+00:00",
+   "concluido_em": "2026-12-18T01:25:47.110167+00:00",
    "llm_nunca_rodou": true
   },
   "e51355ecf406acbd4765": {
@@ -76799,7 +76974,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.635682+00:00",
+   "concluido_em": "2026-12-18T01:25:47.112699+00:00",
    "llm_nunca_rodou": true
   },
   "764080495a603bc37258": {
@@ -76821,7 +76996,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.637298+00:00",
+   "concluido_em": "2026-12-18T01:25:47.113726+00:00",
    "llm_nunca_rodou": true
   },
   "3f02d70d7d0c9e125db9": {
@@ -76843,7 +77018,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.640678+00:00",
+   "concluido_em": "2026-12-18T01:25:47.116103+00:00",
    "llm_nunca_rodou": true
   },
   "99bf9de564e682ae8a9f": {
@@ -76865,7 +77040,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.644078+00:00",
+   "concluido_em": "2026-12-18T01:25:47.118428+00:00",
    "llm_nunca_rodou": true
   },
   "e89047c55a4cc4d2dcc5": {
@@ -76888,7 +77063,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.647598+00:00",
+   "concluido_em": "2026-12-18T01:25:47.120812+00:00",
    "llm_nunca_rodou": true
   },
   "0c1c93aabf478645ec74": {
@@ -76910,7 +77085,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.650890+00:00",
+   "concluido_em": "2026-12-18T01:25:47.124023+00:00",
    "llm_nunca_rodou": true
   },
   "88d32690aec94962c170": {
@@ -76932,7 +77107,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.652382+00:00",
+   "concluido_em": "2026-12-18T01:25:47.124978+00:00",
    "llm_nunca_rodou": true
   },
   "163e8a2514a8685d9eaf": {
@@ -76954,7 +77129,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.656074+00:00",
+   "concluido_em": "2026-12-18T01:25:47.128653+00:00",
    "llm_nunca_rodou": true
   },
   "1477372e2b00cf1a319c": {
@@ -76976,7 +77151,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.659601+00:00",
+   "concluido_em": "2026-12-18T01:25:47.131555+00:00",
    "llm_nunca_rodou": true
   },
   "714df703494a76530879": {
@@ -76999,7 +77174,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.663102+00:00",
+   "concluido_em": "2026-12-18T01:25:47.134372+00:00",
    "llm_nunca_rodou": true
   },
   "3d2ebb9d20de1ccc46ec": {
@@ -77021,7 +77196,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.665329+00:00",
+   "concluido_em": "2026-12-18T01:25:47.135828+00:00",
    "llm_nunca_rodou": true
   },
   "1364018f3c781ce994df": {
@@ -77118,7 +77293,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.669292+00:00",
+   "concluido_em": "2026-12-18T01:25:47.138550+00:00",
    "llm_nunca_rodou": true
   },
   "29e5173929584bdf8076": {
@@ -79443,7 +79618,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.690246+00:00",
+   "concluido_em": "2026-12-18T01:25:47.152878+00:00",
    "llm_nunca_rodou": true
   },
   "f231307233933b13c55b": {
@@ -81422,7 +81597,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.706571+00:00",
+   "concluido_em": "2026-12-18T01:25:47.164197+00:00",
    "llm_nunca_rodou": true
   },
   "4472f76c5a7e12925104": {
@@ -81445,7 +81620,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.710457+00:00",
+   "concluido_em": "2026-12-18T01:25:47.166852+00:00",
    "llm_nunca_rodou": true
   },
   "257bfc46abebd3cbf13d": {
@@ -81467,7 +81642,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.712113+00:00",
+   "concluido_em": "2026-12-18T01:25:47.167960+00:00",
    "llm_nunca_rodou": true
   },
   "194d07c1fee8c6335fa2": {
@@ -81489,7 +81664,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.715590+00:00",
+   "concluido_em": "2026-12-18T01:25:47.170227+00:00",
    "llm_nunca_rodou": true
   },
   "645881bd52db5b5ccec5": {
@@ -81511,7 +81686,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.718781+00:00",
+   "concluido_em": "2026-12-18T01:25:47.172367+00:00",
    "llm_nunca_rodou": true
   },
   "796e587fcc2e24b1ee3c": {
@@ -81534,7 +81709,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.722617+00:00",
+   "concluido_em": "2026-12-18T01:25:47.175054+00:00",
    "llm_nunca_rodou": true
   },
   "0d3812b101a7df141ada": {
@@ -81659,7 +81834,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.727644+00:00",
+   "concluido_em": "2026-12-18T01:25:47.178677+00:00",
    "llm_nunca_rodou": true
   },
   "91190beea944922c7561": {
@@ -81836,7 +82011,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.731925+00:00",
+   "concluido_em": "2026-12-18T01:25:47.181578+00:00",
    "llm_nunca_rodou": true
   },
   "58b6247816ea9357d9cc": {
@@ -81859,7 +82034,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.735786+00:00",
+   "concluido_em": "2026-12-18T01:25:47.184235+00:00",
    "llm_nunca_rodou": true
   },
   "469947f874357b337c6e": {
@@ -81881,7 +82056,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.739024+00:00",
+   "concluido_em": "2026-12-18T01:25:47.186457+00:00",
    "llm_nunca_rodou": true
   },
   "8dad91566bb881647796": {
@@ -81903,7 +82078,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.742284+00:00",
+   "concluido_em": "2026-12-18T01:25:47.189558+00:00",
    "llm_nunca_rodou": true
   },
   "5b1d5f66bfc718599bff": {
@@ -81926,7 +82101,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.745334+00:00",
+   "concluido_em": "2026-12-18T01:25:47.191560+00:00",
    "llm_nunca_rodou": true
   },
   "c6e8aad3fe25b765749d": {
@@ -81948,7 +82123,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.748138+00:00",
+   "concluido_em": "2026-12-18T01:25:47.193439+00:00",
    "llm_nunca_rodou": true
   },
   "ae01967ef43adf33d2dd": {
@@ -82462,7 +82637,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.753720+00:00",
+   "concluido_em": "2026-12-18T01:25:47.197398+00:00",
    "llm_nunca_rodou": true
   },
   "3205e96648ab30700b4c": {
@@ -82484,7 +82659,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.757066+00:00",
+   "concluido_em": "2026-12-18T01:25:47.199783+00:00",
    "llm_nunca_rodou": true
   },
   "38419a62706ea8e72f18": {
@@ -82583,7 +82758,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.760604+00:00",
+   "concluido_em": "2026-12-18T01:25:47.202148+00:00",
    "llm_nunca_rodou": true
   },
   "253f6a3fa6e5610f9fde": {
@@ -82707,7 +82882,7 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.765014+00:00",
+   "concluido_em": "2026-12-18T01:25:47.205461+00:00",
    "llm_nunca_rodou": true
   },
   "51244e6bda57f23c2d6c": {
@@ -82783,14 +82958,14 @@
    "falhas_llm": [],
    "reprocessar_llm": true,
    "erros_normalizacao": [],
-   "concluido_em": "2026-11-26T05:49:42.766281+00:00",
+   "concluido_em": "2026-12-18T01:25:47.206255+00:00",
    "llm_nunca_rodou": true
   }
  },
  "oficial": {
-  "nome": "checkpoint_GEN_1_50_v19",
-  "gerado_em": "2026-11-26T05:49:43+00:00",
-  "fonte": "Gen 1–24: run 2026-11-10 (pipeline_gen_1_24) recalculado sem LLM com os detectores atuais; Gen 25–50: só camada determinística (reprocessar_llm / llm_nunca_rodou); + rodada dos patriarcas (2026-11-17); + auditoria das ocorrências do LLM (2026-11-19); + molde explícito de 25:2 (2026-11-19, PROPOSTA_USO_REAL.md D1); + genealogias restantes (2026-11-20, REVISAO_GENEALOGIAS.md); + irmandade só em fala (2026-11-24, PROPOSTA_VERIFICACAO.md D-V5); + reis de Gn 14 (2026-11-26, REVISAO_GN14.md): REX_DE de 14:1-2/14:9/14:18, Segor outro_nome «Bala», Mambre FRATER_DE Escol/Aner, gentílicos, residência em relativa 14:12/14:13",
+  "nome": "checkpoint_GEN_1_50_v20",
+  "gerado_em": "2026-12-18T01:25:47+00:00",
+  "fonte": "Gen 1–24: run 2026-11-10 (pipeline_gen_1_24) recalculado sem LLM com os detectores atuais; Gen 25–50: só camada determinística (reprocessar_llm / llm_nunca_rodou); + rodada dos patriarcas (2026-11-17); + auditoria das ocorrências do LLM (2026-11-19); + molde explícito de 25:2 (2026-11-19, PROPOSTA_USO_REAL.md D1); + genealogias restantes (2026-11-20, REVISAO_GENEALOGIAS.md); + irmandade só em fala (2026-11-24, PROPOSTA_VERIFICACAO.md D-V5); + reis de Gn 14 (2026-11-26, REVISAO_GN14.md): REX_DE de 14:1-2/14:9/14:18, Segor outro_nome «Bala», Mambre FRATER_DE Escol/Aner, gentílicos, residência em relativa 14:12/14:13; + v20 (2026-12-17, mudanças aprovadas pelo usuário): Dina FILIA_DE Jacob (34:7, âncora 34:1), fecho de 10:29 nas 4 arestas GENUIT de 10:26, morte por ação de outro de Abel (4:8) e de Hemor e Siquém (34:26)",
   "indice": "ingestao/indice_chunks_gen_1_24.json (Gen 1:1–24:67, texto corrigido)",
   "politica": "SUPPORTED só com detector; só-LLM aceita = CANDIDATA; conflito de tipo = vale o detector; ids sem trema; detector literal não é removido por rejeição do LLM",
   "pendente": "Genesis 22:17-24: LLM falhou (reprocessar_llm) — só detectores"

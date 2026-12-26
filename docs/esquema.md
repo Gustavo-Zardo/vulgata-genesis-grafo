@@ -1,4 +1,4 @@
-# Esquema dos dados (versão 1.0.0 = checkpoint v19)
+# Esquema dos dados (checkpoint v20)
 
 Todos os arquivos estão em UTF-8. Os CSVs usam vírgula como separador e aspas quando precisam. Nas colunas de lista, os
 itens vêm separados por `|`. As colunas marcadas como JSON trazem um objeto ou uma lista JSON. As referências seguem a
@@ -8,12 +8,12 @@ forma `Genesis C:V` ou `Genesis C:V-W`, esta quando a evidência atravessa vers�
 
 | Arquivo | Conteúdo |
 |---|---|
-| `dados/grafo/checkpoint_GEN_1_50_v19.json` | o grafo completo, como foi gerado (sha256 em `SHA256SUMS`) |
+| `dados/grafo/checkpoint_GEN_1_50_v20.json` | o grafo completo, como foi gerado (sha256 em `SHA256SUMS`) |
 | `dados/grafo/nos.csv` | 389 entidades |
-| `dados/grafo/arestas.csv` | 502 relações (todas SUPPORTED, todas de detector) |
-| `dados/grafo/ocorrencias.csv` | 561 ocorrências: uma linha por versículo em que cada relação é atestada |
-| `dados/grafo/atributos.csv` | 60 atributos de entidade (morte, duração da vida, papel, nome de lugar…) |
-| `dados/neo4j/carga_v19.cypher` | carga do mesmo grafo para o Neo4j 5, com os versículos e as citações (`CITADA_EM`) |
+| `dados/grafo/arestas.csv` | 503 relações (todas SUPPORTED, todas de detector) |
+| `dados/grafo/ocorrencias.csv` | 562 ocorrências: uma linha por versículo em que cada relação é atestada |
+| `dados/grafo/atributos.csv` | 63 atributos de entidade (morte, duração da vida, papel, nome de lugar…) |
+| `dados/neo4j/carga_v20.cypher` | carga do mesmo grafo para o Neo4j 5, com os versículos e as citações (`CITADA_EM`) |
 | `dados/texto/versiculos_gen_1_50.json` | os 1530 versículos de Gênesis: `texto` (usado) e, quando difere, `texto_pdf` |
 | `dados/texto/correcoes_ingestao.csv` | os 130 versículos em que `texto` ≠ `texto_pdf` (artefatos de extração, ver `FONTE.md`) |
 | `dados/texto/chunks_gen_1_50.json` | os 211 trechos de até 8 versículos usados na extração e na busca |
@@ -107,7 +107,7 @@ Atributos:
 | NOMINAVIT | deu o nome a (pessoa) | named (a person) | 16 |
 | PATER_GENTIS | é antepassado do povo | is ancestor of the people | 13 |
 | COMMANDS_EXISTENCE_OF | ordena que exista («Fiat», «Producat»…) | commands into existence | 12 |
-| FILIA_DE | é filha de | is daughter of | 12 |
+| FILIA_DE | é filha de | is daughter of | 13 |
 | FRATER_DE | é irmão de | is brother of | 9 |
 | SEPULTUS_IN | foi sepultado em | was buried in | 8 |
 | SOROR_DE | é irmã de (só em fala, D-V5) | is sister of (in speech only) | 8 |

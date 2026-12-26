@@ -939,3 +939,39 @@ MOLDES += [
      [("HABITAVIT_IN", "Lot", "Sodoma", "l", "s", {})]),
 ]
 TIPOS = sorted({item[0] for _, itens in MOLDES for item in itens})
+
+# ---------------------------------------------------------------------------------------------------------------
+# v20 (mudanças aprovadas pelo usuário, 2026-12-17). Nada mais muda no grafo.
+# (a) 34:7 «violata filia Jacob»: Dina FILIA_DE Jacob, narrada; o nome de Dina vem da âncora 34:1 «Dina filia Liæ».
+# (b) 10:26 «Qui Jectan genuit Elmodad, et Saleph, et Asarmoth, Jare»: o fecho de 10:29 «omnes isti, filii Jectan» como
+#     apoio das 4 arestas GENUIT (mesma evidência do detector GENUIT; o molde só acrescenta o fecho).
+# (c) morte por ação de outro, narrada (atributo `morte`, como as mortes do grafo): 4:8 Abel (morto por Cain, «in agro»)
+#     e 34:26 Hemor e Siquém (mortos por Simeão e Levi, 34:25, na cidade em que entraram: «ingressi sunt urbem»).
+#     Detalhes literais em chaves novas (agentes, agentes_literal, referencia_agentes, lugar_literal, referencia_lugar,
+#     verbo, mortos_juntos): vão ao Neo4j (DETALHES_NO_NEO4J_POR_ATRIBUTO do pipeline); as mortes antigas não mudam.
+MOLDES += [
+    (_rx("violata", "filia", r"(?P<j>Jacob),", "rem", "illicitam"),
+     [("FILIA_DE", "Dina", "Jacob", None, "j", _anc("Genesis 34:1", "Dina filia Liæ"))]),
+    (_rx("Qui", r"(?P<j>Jectan)", "genuit", r"(?P<f1>Elmodad),", "et", r"(?P<f2>Saleph),", "et", r"(?P<f3>Asarmoth),",
+         r"(?P<f4>Jare),"),
+     [("GENUIT", "Jectan", filho, "j", g, dict(_SEXO_JECTAN, **_fecho("Genesis 10:29", "omnes isti, filii Jectan")))
+      for g, filho in (("f1", "Elmodad"), ("f2", "Saleph"), ("f3", "Asarmoth"), ("f4", "Jare"))]),
+]
+TIPOS = sorted({item[0] for _, itens in MOLDES for item in itens})
+_MORTE_ABEL = {"agentes": "Cain", "agentes_literal": "consurrexit Cain adversus fratrem suum Abel",
+               "referencia_agentes": "Genesis 4:8", "lugar_literal": "in agro", "referencia_lugar": "Genesis 4:8",
+               "verbo": "interfecit"}
+_MORTE_SICHEM = {"agentes": "Simeon; Levi",
+                 "agentes_literal": "duo filii Jacob, Simeon et Levi fratres Dinæ, gladiis, ingressi sunt urbem "
+                                    "confidenter",
+                 "referencia_agentes": "Genesis 34:25", "lugar_literal": "ingressi sunt urbem",
+                 "referencia_lugar": "Genesis 34:25", "verbo": "necaverunt",
+                 "mortos_juntos": "Hemor; Sichem@Gen33:19"}   # «Hemor et Sichem pariter necaverunt» (34:26)
+ATRIBUTOS += [
+    (_rx("Cumque", "essent", "in", "agro,", "consurrexit", "Cain", "adversus", "fratrem", "suum", "Abel,", "et",
+         r"(?P<m>interfecit\s+eum)\."),
+     [("Abel", "morte", True, None, "m", {"detalhes": _MORTE_ABEL})]),
+    (_rx(r"(?P<h>Hemor)", "et", r"(?P<s>Sichem)", "pariter", r"(?P<m>necaverunt),"),
+     [("Hemor", "morte", True, None, "m", {"detalhes": _MORTE_SICHEM}),
+      ("Sichem@Gen33:19", "morte", True, None, "m", {"detalhes": _MORTE_SICHEM})]),
+]

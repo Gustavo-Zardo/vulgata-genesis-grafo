@@ -5,7 +5,14 @@ Versionamento:
 - **minor:** checkpoint novo com relações ou atributos novos;
 - **patch:** correção de dados, metadados ou documentação.
 
+## 1.1.1 — 2026-12-27
+
+- Metadados: DOI da 1.1.0 ([10.5281/zenodo.25702219](https://doi.org/10.5281/zenodo.25702219)) no README (pt e en), no `CITATION.cff` e neste
+  histórico; dados, grafo, código, respostas e avaliação idênticos à 1.1.0.
+
 ## 1.1.0 — 2026-12-25
+
+- DOI desta versão: [10.5281/zenodo.25702219](https://doi.org/10.5281/zenodo.25702219).
 
 Gênesis fica **congelado** nesta versão: daqui em diante, só correção de fato errado. Ajustes de estilo ficam para a
 etapa do Êxodo.

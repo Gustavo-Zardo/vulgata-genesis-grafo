@@ -13,10 +13,10 @@ Vulgatam Clementinam*, editio electronica, ed. Michael Tweedale (London, 2005). 
 
 A character's speech does **not** count as fact.
 
-- **Version:** 1.1.0 (graph = checkpoint v20; Genesis is now frozen: from here on, only corrections of wrong facts; changes since 1.0.1 in the [CHANGELOG](CHANGELOG.md); sha256 in `SHA256SUMS`)
+- **Version:** 1.1.1 (= 1.1.0 with the 1.1.0 DOI in the metadata; graph = checkpoint v20; Genesis is now frozen: from here on, only corrections of wrong facts; changes since 1.0.1 in the [CHANGELOG](CHANGELOG.md); sha256 in `SHA256SUMS`)
 - **Author:** Gustavo Guimarães Zardo
 - **Repository:** <https://github.com/Gustavo-Zardo/vulgata-genesis-grafo>
-- **DOI (all versions):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); version 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582)
+- **DOI (all versions):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); version 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582); version 1.1.0: [10.5281/zenodo.25702219](https://doi.org/10.5281/zenodo.25702219)
 
 ## Why this project
 
@@ -107,8 +107,8 @@ load `dados/neo4j/carga_v20.cypher` into an empty database.
 ## Suggested citation
 
 > Gustavo Guimarães Zardo (2026). *Grafo de conhecimento de Gênesis 1–50 (Vulgata Clementina, ed. Tweedale)*
-> (version 1.1.0) [dataset and code]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
+> (version 1.1.1) [dataset and code]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
 
-This is the concept DOI: it always resolves to the latest version. To cite 1.0.0 exactly, use
-<https://doi.org/10.5281/zenodo.24563582>. Please also cite the source: *Biblia Sacra juxta Vulgatam Clementinam*, editio electronica, ed.
+This is the concept DOI: it always resolves to the latest version. To cite a version exactly, use its DOI: 1.0.0
+<https://doi.org/10.5281/zenodo.24563582>; 1.1.0 <https://doi.org/10.5281/zenodo.25702219>. Please also cite the source: *Biblia Sacra juxta Vulgatam Clementinam*, editio electronica, ed.
 Michael Tweedale (London, 2005), Clementine Text Project (public domain).

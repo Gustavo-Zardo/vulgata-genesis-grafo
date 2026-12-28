@@ -13,10 +13,10 @@ Clementinam*, editio electronica, ed. Michael Tweedale (Londres, 2005). Cada rel
 
 Fala de personagem **não** conta como fato.
 
-- **Versão:** 1.1.0 (grafo = checkpoint v20; Gênesis congelado: daqui em diante, só correção de fato errado; mudanças desde a 1.0.1 no [CHANGELOG](CHANGELOG.md); sha256 em `SHA256SUMS`)
+- **Versão:** 1.1.1 (= 1.1.0 com o DOI da 1.1.0 nos metadados; grafo = checkpoint v20; Gênesis congelado: daqui em diante, só correção de fato errado; mudanças desde a 1.0.1 no [CHANGELOG](CHANGELOG.md); sha256 em `SHA256SUMS`)
 - **Autor:** Gustavo Guimarães Zardo
 - **Repositório:** <https://github.com/Gustavo-Zardo/vulgata-genesis-grafo>
-- **DOI (todas as versões):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); versão 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582)
+- **DOI (todas as versões):** [10.5281/zenodo.24563581](https://doi.org/10.5281/zenodo.24563581); versão 1.0.0: [10.5281/zenodo.24563582](https://doi.org/10.5281/zenodo.24563582); versão 1.1.0: [10.5281/zenodo.25702219](https://doi.org/10.5281/zenodo.25702219)
 
 ## Por que este projeto
 
@@ -135,10 +135,10 @@ o grafo **não** cobre está em [docs/limitacoes_e_cobertura.md](docs/limitacoes
 ## Citação sugerida
 
 > Gustavo Guimarães Zardo (2026). *Grafo de conhecimento de Gênesis 1–50 (Vulgata Clementina, ed. Tweedale)*
-> (versão 1.1.0) [conjunto de dados e código]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
+> (versão 1.1.1) [conjunto de dados e código]. Zenodo. <https://doi.org/10.5281/zenodo.24563581>
 
-O DOI acima é o do conceito: aponta sempre para a versão mais recente. Para citar exatamente a 1.0.0, use
-<https://doi.org/10.5281/zenodo.24563582>. Cite também a fonte: *Biblia Sacra juxta Vulgatam Clementinam*, editio electronica, ed. Michael
+O DOI acima é o do conceito: aponta sempre para a versão mais recente. Para citar exatamente uma versão, use o DOI dela: 1.0.0
+<https://doi.org/10.5281/zenodo.24563582>; 1.1.0 <https://doi.org/10.5281/zenodo.25702219>. Cite também a fonte: *Biblia Sacra juxta Vulgatam Clementinam*, editio electronica, ed. Michael
 Tweedale (Londres, 2005), Clementine Text Project (domínio público).
 
 ## Contato
